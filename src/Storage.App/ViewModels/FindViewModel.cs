@@ -251,10 +251,11 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         try
         {
             _locationsById = (await _locationRepository.GetAllAsync()).ToDictionary(l => l.Id);
-            _allTags = (await _tagRepository.GetAllWithItemCountsAsync())
-                .OrderBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
+            var tagCounts = (await _tagRepository.GetAllWithItemCountsAsync())
+                .OrderBy(t => t.Tag.Name, StringComparer.CurrentCultureIgnoreCase)
                 .ToList();
-            BrowseTags = new ObservableCollection<TagRow>(_allTags.Select(t => new TagRow(t, IsFirst: false)));
+            _allTags = tagCounts.Select(t => t.Tag).ToList();
+            BrowseTags = new ObservableCollection<TagRow>(tagCounts.Select(t => new TagRow(t.Tag, t.ItemCount, IsFirst: false)));
             Recent = RecentRows(PrunedRecent());
 
             if (_pendingPlaceId is int id)

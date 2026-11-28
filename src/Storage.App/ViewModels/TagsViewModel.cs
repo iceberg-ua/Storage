@@ -90,21 +90,19 @@ public partial class TagsViewModel : ObservableObject
             return;
 
         // Rebuilt rather than removed from, so whichever row is now first loses its divider.
-        Tags = Rows(Tags.Where(r => r != row).Select(r => r.Tag));
+        Tags = Rows(Tags.Where(r => r != row).Select(r => new TagCount(r.Tag, r.ItemCount)));
     }
 
-    private static ObservableCollection<TagRow> Rows(IEnumerable<Tag> tags) =>
-        new(tags.Select((t, i) => new TagRow(t, IsFirst: i == 0)));
+    private static ObservableCollection<TagRow> Rows(IEnumerable<TagCount> tags) =>
+        new(tags.Select((t, i) => new TagRow(t.Tag, t.ItemCount, IsFirst: i == 0)));
 }
 
 /// <summary>
 /// One row of the Tags tab: the tag, and how many items it is on, in words. The divider
 /// sits above each row but the first, so none is left against the card's bottom edge.
 /// </summary>
-public sealed record TagRow(Tag Tag, bool IsFirst)
+public sealed record TagRow(Tag Tag, int ItemCount, bool IsFirst)
 {
-    public int ItemCount => Tag.Items.Count;
-
     public string CountText => ItemCount == 1 ? "1 item" : $"{ItemCount} items";
 
     public bool HasDivider => !IsFirst;
