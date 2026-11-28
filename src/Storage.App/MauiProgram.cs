@@ -46,6 +46,13 @@ public static class MauiProgram
 		// a page the gaps added up. Without it, lines sit as the mockups draw them.
 		Microsoft.Maui.Handlers.LabelHandler.Mapper.AppendToMapping("NoFontPadding", (handler, _) =>
 			handler.PlatformView.SetIncludeFontPadding(false));
+
+		// Jakarta has no Cyrillic; each weight falls back to the same weight of Manrope
+		// instead of Android's regular-only system font. Registered after ConfigureFonts,
+		// so this replaces MAUI's manager and wraps it.
+		builder.Services.AddSingleton<IFontManager>(services =>
+			new Platforms.Android.CyrillicFallbackFontManager(
+				new FontManager(services.GetRequiredService<IFontRegistrar>(), services)));
 #elif IOS || MACCATALYST
 		// The same on iOS, where an Entry draws a rounded border of its own instead.
 		Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("NoUnderline", (handler, _) =>
