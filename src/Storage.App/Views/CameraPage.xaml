@@ -49,9 +49,12 @@
 
             <!-- Where to aim: four corners around the middle of the preview. A dark copy,
                  wider, underneath the white one: on a bright wall or a sheet of paper the
-                 white alone disappeared; the dark edge keeps it readable on any scene. -->
-            <Path WidthRequest="240"
-                  HeightRequest="240"
+                 white alone disappeared; the dark edge keeps it readable on any scene.
+                 Its box is 6 larger and its path moved by 3, so the half of the wider
+                 stroke outside the white one is not clipped away: the same corners as
+                 the white Path below, which must change with it. -->
+            <Path WidthRequest="246"
+                  HeightRequest="246"
                   HorizontalOptions="Center"
                   VerticalOptions="Center"
                   Aspect="None"
@@ -60,7 +63,7 @@
                   StrokeLineCap="Round"
                   InputTransparent="True"
                   AutomationProperties.IsInAccessibleTree="False"
-                  Data="M1.5 36V13.5A12 12 0 0 1 13.5 1.5H36 M204 1.5H226.5A12 12 0 0 1 238.5 13.5V36 M1.5 204V226.5A12 12 0 0 0 13.5 238.5H36 M204 238.5H226.5A12 12 0 0 0 238.5 226.5V204" />
+                  Data="M4.5 39V16.5A12 12 0 0 1 16.5 4.5H39 M207 4.5H229.5A12 12 0 0 1 241.5 16.5V39 M4.5 207V229.5A12 12 0 0 0 16.5 241.5H39 M207 241.5H229.5A12 12 0 0 0 241.5 229.5V207" />
             <Path WidthRequest="240"
                   HeightRequest="240"
                   HorizontalOptions="Center"
