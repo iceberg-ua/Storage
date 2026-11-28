@@ -47,7 +47,20 @@
         <Grid x:Name="LiveLayer" IsVisible="False" RowDefinitions="*,Auto">
             <camera:CameraView x:Name="Camera" />
 
-            <!-- Where to aim: four corners around the middle of the preview. -->
+            <!-- Where to aim: four corners around the middle of the preview. A dark copy,
+                 wider, underneath the white one: on a bright wall or a sheet of paper the
+                 white alone disappeared; the dark edge keeps it readable on any scene. -->
+            <Path WidthRequest="240"
+                  HeightRequest="240"
+                  HorizontalOptions="Center"
+                  VerticalOptions="Center"
+                  Aspect="None"
+                  Stroke="#59000000"
+                  StrokeThickness="6"
+                  StrokeLineCap="Round"
+                  InputTransparent="True"
+                  AutomationProperties.IsInAccessibleTree="False"
+                  Data="M1.5 36V13.5A12 12 0 0 1 13.5 1.5H36 M204 1.5H226.5A12 12 0 0 1 238.5 13.5V36 M1.5 204V226.5A12 12 0 0 0 13.5 238.5H36 M204 238.5H226.5A12 12 0 0 0 238.5 226.5V204" />
             <Path WidthRequest="240"
                   HeightRequest="240"
                   HorizontalOptions="Center"
