@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Storage.App.Services;
+using Storage.Core.Data;
 using Storage.Core.Repositories;
 
 namespace Storage.App.ViewModels;
@@ -31,15 +32,22 @@ public partial class LocationsViewModel : ObservableObject
     [ObservableProperty]
     private bool _isLoaded;
 
-    public LocationsViewModel(ILocationRepository locationRepository, LocationDeletion deletion)
+    private readonly LoadTracker _loads;
+
+    public LocationsViewModel(ILocationRepository locationRepository, LocationDeletion deletion, DataChanges changes)
     {
         _locationRepository = locationRepository;
         _deletion = deletion;
+        _loads = new LoadTracker(changes);
     }
+
+    /// <summary>On every appearance; reads only if something was saved since the last load.</summary>
+    public Task AppearAsync() => _loads.IsStale ? LoadLocationsCommand.ExecuteAsync(null) : Task.CompletedTask;
 
     [RelayCommand]
     private async Task LoadLocationsAsync()
     {
+        var version = _loads.Start();
         IsLoading = true;
         try
         {
@@ -48,6 +56,7 @@ public partial class LocationsViewModel : ObservableObject
             Summary = FormatSummary(await _locationRepository.CountAsync(), cards.Count);
 
             IsLoaded = true;
+            _loads.Loaded(version);
         }
         catch (Exception ex)
         {

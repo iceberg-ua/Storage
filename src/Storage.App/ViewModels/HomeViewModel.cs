@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Storage.App.Services;
+using Storage.Core.Data;
 using Storage.Core.Models;
 using Storage.Core.Repositories;
 
@@ -43,17 +44,25 @@ public partial class HomeViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(HasNoPlaces))]
     private bool _isLoaded;
 
-    public HomeViewModel(IItemRepository itemRepository, ILocationRepository locationRepository)
+    private readonly LoadTracker _loads;
+
+    public HomeViewModel(IItemRepository itemRepository, ILocationRepository locationRepository, DataChanges changes)
     {
         _itemRepository = itemRepository;
         _locationRepository = locationRepository;
+        _loads = new LoadTracker(changes);
     }
 
-    // Every appearance: whatever was added, moved or deleted on another screen shows
-    // here the moment the user comes back.
+    /// <summary>
+    /// On every appearance: whatever was added, moved or deleted on another screen shows
+    /// here the moment the user comes back, and nothing is read if nothing was.
+    /// </summary>
+    public Task AppearAsync() => _loads.IsStale ? LoadCommand.ExecuteAsync(null) : Task.CompletedTask;
+
     [RelayCommand]
     private async Task LoadAsync()
     {
+        var version = _loads.Start();
         try
         {
             var itemCount = await _itemRepository.CountAsync();
@@ -64,6 +73,7 @@ public partial class HomeViewModel : ObservableObject
             Places = new ObservableCollection<PlaceTile>(
                 (await _locationRepository.GetTopLevelCardsAsync()).Select(c => new PlaceTile(c)));
             IsLoaded = true;
+            _loads.Loaded(version);
         }
         catch (Exception ex)
         {

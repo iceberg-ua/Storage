@@ -21,7 +21,7 @@ public partial class FindPage : ContentPage
         IdleHeader.BindingContext = _viewModel;
     }
 
-    // Every appearance, so an item edited or added elsewhere shows as it is now. LoadAsync
+    // Every appearance, so an item edited or added elsewhere shows as it is now. The load
     // catches its own failures, since an exception escaping this async void handler would
     // end the app.
     protected override async void OnAppearing()
@@ -33,6 +33,6 @@ public partial class FindPage : ContentPage
         if (_viewModel.TakeFocusRequest())
             Input.Focus();
 
-        await _viewModel.LoadCommand.ExecuteAsync(null);
+        await _viewModel.AppearAsync();
     }
 }

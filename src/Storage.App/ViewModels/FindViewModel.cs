@@ -4,6 +4,7 @@ using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Storage.App.Services;
+using Storage.Core.Data;
 using Storage.Core.Models;
 using Storage.Core.Repositories;
 using StorageLocation = Storage.Core.Models.Location;
@@ -79,6 +80,8 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
     private bool _skipDebounce;
     private int? _pendingPlaceId;
     private int? _pendingTagId;
+    private bool _searchRequested;
+    private readonly LoadTracker _loads;
 
     // Each search gets a number; a slower, older one that finishes after a newer one
     // started does not overwrite its results. A page loaded for an older search is
@@ -214,13 +217,15 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         ILocationRepository locationRepository,
         ITagRepository tagRepository,
         PlacePicker placePicker,
-        LocationDeletion deletion)
+        LocationDeletion deletion,
+        DataChanges changes)
     {
         _itemRepository = itemRepository;
         _locationRepository = locationRepository;
         _tagRepository = tagRepository;
         _placePicker = placePicker;
         _deletion = deletion;
+        _loads = new LoadTracker(changes);
     }
 
     // "reset" starts afresh (the tab page lives on between visits), "in" sets a place,
@@ -228,12 +233,23 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
     // "pushed" shows Back.
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
+        // Each of these changes what to search for, so the next appearance searches again
+        // even when nothing in the database changed.
         if (query.ContainsKey("reset"))
+        {
             Reset();
+            _searchRequested = true;
+        }
         if (query.TryGetValue("in", out var place) && int.TryParse(Convert.ToString(place), out var placeId))
+        {
             _pendingPlaceId = placeId;
+            _searchRequested = true;
+        }
         if (query.TryGetValue("tag", out var tagValue) && int.TryParse(Convert.ToString(tagValue), out var tagId))
+        {
             _pendingTagId = tagId;
+            _searchRequested = true;
+        }
         if (query.TryGetValue("tab", out var tab))
             ShowingItems = Convert.ToString(tab) != "places";
         if (query.ContainsKey("focus"))
@@ -260,19 +276,33 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         return requested;
     }
 
-    // Every appearance: an item edited or added elsewhere should show as it now is.
-    [RelayCommand]
-    private async Task LoadAsync()
+    /// <summary>
+    /// Every appearance. Reads again only if something was saved since the last read, so
+    /// an item edited or added elsewhere shows as it now is and a plain tab switch costs
+    /// nothing. A place, tag or reset asked for by another page is applied either way.
+    /// </summary>
+    public Task AppearAsync() =>
+        _loads.IsStale || _searchRequested ? LoadAsync(reread: _loads.IsStale) : Task.CompletedTask;
+
+    // Pull to refresh, and after a delete from here: always from the database.
+    private Task ReloadAsync() => LoadAsync(reread: true);
+
+    private async Task LoadAsync(bool reread)
     {
+        var version = _loads.Start();
+        _searchRequested = false;
         try
         {
-            _locationsById = (await _locationRepository.GetAllAsync()).ToDictionary(l => l.Id);
-            var tagCounts = (await _tagRepository.GetAllWithItemCountsAsync())
-                .OrderBy(t => t.Tag.Name, StringComparer.CurrentCultureIgnoreCase)
-                .ToList();
-            _allTags = tagCounts.Select(t => t.Tag).ToList();
-            BrowseTags = new ObservableCollection<TagRow>(tagCounts.Select(t => new TagRow(t.Tag, t.ItemCount, IsFirst: false)));
-            Recent = RecentRows(PrunedRecent());
+            if (reread)
+            {
+                _locationsById = (await _locationRepository.GetAllAsync()).ToDictionary(l => l.Id);
+                var tagCounts = (await _tagRepository.GetAllWithItemCountsAsync())
+                    .OrderBy(t => t.Tag.Name, StringComparer.CurrentCultureIgnoreCase)
+                    .ToList();
+                _allTags = tagCounts.Select(t => t.Tag).ToList();
+                BrowseTags = new ObservableCollection<TagRow>(tagCounts.Select(t => new TagRow(t.Tag, t.ItemCount, IsFirst: false)));
+                Recent = RecentRows(PrunedRecent());
+            }
 
             if (_pendingPlaceId is int id)
             {
@@ -297,7 +327,8 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
                 }
             }
 
-            RefreshFilters();
+            if (reread)
+                RefreshFilters();
         }
         catch (Exception ex)
         {
@@ -305,7 +336,10 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
             return;
         }
 
-        await SearchAsync();
+        // Counted as loaded only once the search went through too, so a failed one is
+        // tried again on the next appearance.
+        if (await SearchAsync() && reread)
+            _loads.Loaded(version);
     }
 
     // The chips hold the instances read when they were set. Re-read them, so a rename
@@ -330,7 +364,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         IsRefreshing = true;
         try
         {
-            await LoadAsync();
+            await ReloadAsync();
         }
         finally
         {
@@ -351,7 +385,9 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         _skipDebounce = false;
     }
 
-    private async Task SearchAsync()
+    // False when it failed (and said so). One overtaken by a newer search counts as done:
+    // the newer one answers for it.
+    private async Task<bool> SearchAsync()
     {
         var version = ++_searchVersion;
         var term = Text.Trim();
@@ -377,7 +413,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
                 : await _itemRepository.CountMatchesAsync(query with { WithinLocationId = null }) - total;
 
             if (version != _searchVersion)
-                return;
+                return true;
 
             IsIdle = term.Length == 0 && place is null && tags.Count == 0;
             _shownSearch = IsIdle
@@ -412,7 +448,10 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
             // or end the app, and the list would silently stop updating.
             if (version == _searchVersion)
                 await ShowFailureAsync(ex);
+            return false;
         }
+
+        return true;
     }
 
     // The list's RemainingItemsThreshold: the next page of the search on screen.
@@ -635,7 +674,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
     private async Task DeletePlaceAsync(FindPlaceRow row)
     {
         if (await _deletion.ConfirmAndDeleteAsync(row.Location.Id, row.Location.Name))
-            await LoadAsync();
+            await ReloadAsync();
     }
 
     [RelayCommand]
