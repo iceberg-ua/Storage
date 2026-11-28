@@ -234,13 +234,13 @@ public class TagRepositoryTests : IDisposable
         var saw = await _itemRepo.AddAsync(new Item { Name = "Saw" });
 
         await _tagRepo.SetItemTagsAsync(drill.Id, ["tools"]);
-        await _tagRepo.SetItemTagsAsync(saw.Id, ["tools", "blades"]);
+        await _tagRepo.SetItemTagsAsync(saw.Id, ["tools", "Blades"]);
         await _tagRepo.AddAsync("unused", TagPalette.Default);
 
         var tags = await _tagRepo.GetAllWithItemCountsAsync();
 
         Assert.Equal(
-            [("blades", 1), ("tools", 2), ("unused", 0)],
+            [("Blades", 1), ("tools", 2), ("unused", 0)],
             tags.Select(t => (t.Tag.Name, t.ItemCount)));
         Assert.All(tags, t => Assert.Empty(t.Tag.Items));
     }
