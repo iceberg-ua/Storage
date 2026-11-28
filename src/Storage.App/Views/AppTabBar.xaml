@@ -39,7 +39,8 @@
         </VerticalStackLayout>
 
         <!-- The camera: a new item, from wherever you are. Ringed in the canvas colour so
-             it reads as lifted off the bar. -->
+             it reads as lifted off the bar. Its top 10 above the bar's edge, centre 22
+             below it, as the mockup's slot (centred, then pulled up 30) puts it. -->
         <controls:IconButton x:Name="SnapButton"
                              Grid.Column="2"
                              Glyph="{x:Static controls:Icons.Camera}"
@@ -51,7 +52,7 @@
                              StrokeShape="RoundRectangle 32"
                              WidthRequest="64"
                              HeightRequest="64"
-                             Margin="0,-30,0,0"
+                             Margin="0,-10,0,0"
                              VerticalOptions="Start"
                              HorizontalOptions="Center"
                              Shadow="{StaticResource AccentShadow}"
