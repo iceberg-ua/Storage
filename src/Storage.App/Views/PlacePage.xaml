@@ -91,15 +91,12 @@
              underneath the message. -->
         <Grid Grid.Row="0"
               IsVisible="{Binding IsMissing, Converter={StaticResource InvertedBoolConverter}}">
+            <!-- No EmptyView: on Android, with a two-column grid and a header, an empty
+                 list lays the header and the empty view out as two cells side by side.
+                 The header carries the "nothing here" line instead. -->
             <CollectionView Margin="14,0"
                             ItemsSource="{Binding Items}"
                             ItemTemplate="{StaticResource ItemTile}">
-                <CollectionView.EmptyView>
-                    <Label Text="Nothing stored here itself yet. Tap New item here to add something."
-                           Style="{StaticResource Caption}"
-                           HorizontalTextAlignment="Center"
-                           Margin="32,16" />
-                </CollectionView.EmptyView>
                 <CollectionView.ItemsLayout>
                     <GridItemsLayout Orientation="Vertical" Span="2" />
                 </CollectionView.ItemsLayout>

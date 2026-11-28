@@ -52,13 +52,10 @@ public sealed class PlaceTile
 
     public bool HasNoPicture => !HasOwnPhoto && Photo1 is null;
 
-    /// <summary>"64 items · 3 inside": everything below it, and how many locations directly inside.</summary>
-    public string Meta
-    {
-        get
-        {
-            var items = Card.ItemCount == 1 ? "1 item" : $"{Card.ItemCount} items";
-            return Card.ChildCount == 0 ? items : $"{items} · {Card.ChildCount} inside";
-        }
-    }
+    /// <summary>
+    /// "64 items · 4 sub-locations", as the mockup's "4 sub-places": everything below it,
+    /// and how many locations directly inside. "0 items" rather than nothing for an empty
+    /// one, so the card's second line is never blank.
+    /// </summary>
+    public string Meta => LocationCounts.Describe(Card.ItemCount, Card.ChildCount) ?? "0 items";
 }

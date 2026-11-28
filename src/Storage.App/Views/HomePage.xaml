@@ -53,12 +53,12 @@
                         <Button Grid.Column="1"
                                 Text="See all"
                                 Style="{StaticResource TextButton}"
-                                Margin="0,-9"
+                                Margin="0,-9,-4,-9"
                                 Command="{Binding SeeAllItemsCommand}" />
                     </Grid>
 
                     <CollectionView ItemsSource="{Binding RecentItems}"
-                                    HeightRequest="180"
+                                    HeightRequest="174"
                                     Margin="0,0,-20,0"
                                     HorizontalScrollBarVisibility="Never">
                         <CollectionView.ItemsLayout>
@@ -118,7 +118,7 @@
                         <Button Grid.Column="1"
                                 Text="+ New location"
                                 Style="{StaticResource TextButton}"
-                                Margin="0,-9"
+                                Margin="0,-9,-4,-9"
                                 Command="{Binding NewLocationCommand}" />
                     </Grid>
 

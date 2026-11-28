@@ -55,13 +55,13 @@ public class NumericStepper : ContentView
         _entry.Unfocused += (_, _) => SyncEntryText();
 
         // Minus is the quiet one; plus, the common direction, carries the accent.
-        var decrement = CreateStepButton("−", "Decrease quantity", () => Value--);
-        decrement.SetAppThemeColor(Button.BackgroundColorProperty, Resource("SurfaceSunken"), Resource("SurfaceSunkenDark"));
-        decrement.SetAppThemeColor(Button.TextColorProperty, Resource("Ink"), Resource("InkDark"));
+        var decrement = CreateStepButton(Icons.Minus, "Decrease quantity", () => Value--);
+        decrement.SetAppThemeColor(BackgroundColorProperty, Resource("SurfaceSunken"), Resource("SurfaceSunkenDark"));
+        decrement.SetAppThemeColor(IconButton.TextColorProperty, Resource("Ink"), Resource("InkDark"));
 
-        var increment = CreateStepButton("+", "Increase quantity", () => Value++);
-        increment.SetAppThemeColor(Button.BackgroundColorProperty, Resource("Primary"), Resource("PrimaryDark"));
-        increment.SetAppThemeColor(Button.TextColorProperty, Colors.White, Resource("PrimaryDarkText"));
+        var increment = CreateStepButton(Icons.Plus, "Increase quantity", () => Value++);
+        increment.SetAppThemeColor(BackgroundColorProperty, Resource("Primary"), Resource("PrimaryDark"));
+        increment.SetAppThemeColor(IconButton.TextColorProperty, Colors.White, Resource("PrimaryDarkText"));
 
         var row = new HorizontalStackLayout { Spacing = 4, VerticalOptions = LayoutOptions.Center };
         row.Add(decrement);
@@ -101,17 +101,20 @@ public class NumericStepper : ContentView
         set => SetValue(MaximumProperty, value);
     }
 
-    private static Button CreateStepButton(string text, string description, Action onClicked)
+    // Drawn icons, not "−" and "+" as text: the font sets those glyphs low in the line,
+    // so in a 44 square they sat visibly below centre.
+    private static IconButton CreateStepButton(string glyph, string description, Action onClicked)
     {
-        var button = new Button
+        var button = new IconButton
         {
-            Text = text,
-            FontSize = 20,
+            Glyph = glyph,
+            IconSize = 18,
+            IconWeight = 2.4,
             WidthRequest = 44,
             HeightRequest = 44,
-            MinimumHeightRequest = 44,
-            CornerRadius = 12,
-            Padding = 0
+            Padding = 0,
+            StrokeThickness = 0,
+            StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 12 }
         };
         SemanticProperties.SetDescription(button, description);
 

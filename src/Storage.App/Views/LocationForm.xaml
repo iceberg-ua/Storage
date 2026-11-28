@@ -50,10 +50,11 @@
                     </Border>
 
                     <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                        <!-- 1.11 of the font's own 1.26 em line is the mockup's CSS 1.4. -->
                         <Label Text="Shown at the top of the location and on its card"
                                Style="{StaticResource Caption}"
                                FontSize="12"
-                               LineHeight="1.4" />
+                               LineHeight="1.11" />
                         <HorizontalStackLayout Spacing="6">
                             <controls:IconButton Glyph="{x:Static controls:Icons.Camera}"
                                                  Style="{StaticResource SoftPill}"

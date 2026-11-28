@@ -119,7 +119,11 @@
              main content of the page. -->
         <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
             <HorizontalStackLayout Spacing="8">
-                <HorizontalStackLayout BindableLayout.ItemsSource="{Binding SubPlaces}" Spacing="8">
+                <!-- Hidden when empty: an empty stack still takes a spacing slot, which
+                     pushed "+ Location inside" 8 dp in from the margin. -->
+                <HorizontalStackLayout BindableLayout.ItemsSource="{Binding SubPlaces}"
+                                       Spacing="8"
+                                       IsVisible="{Binding SubPlaces.Count, Converter={StaticResource CountToBoolConverter}}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="models:LocationSummary">
                             <Border Style="{StaticResource ChoiceChip}"
@@ -158,6 +162,12 @@
                 </Border>
             </HorizontalStackLayout>
         </ScrollView>
+
+        <Label Text="Nothing stored here itself yet. Tap New item here to add something."
+               Style="{StaticResource Caption}"
+               HorizontalTextAlignment="Center"
+               Margin="26,16"
+               IsVisible="{Binding HasNoItems}" />
     </VerticalStackLayout>
 
 </ContentView>

@@ -20,10 +20,9 @@
             <VerticalStackLayout>
 
                 <Grid>
-                    <!-- Full width: on this page the photo is the fastest way to confirm
-                         this is the thing you were looking for. AspectFit, not
-                         AspectFill — a crop can hide the very detail that tells two
-                         similar items apart. -->
+                    <!-- Full width and filled, edge to edge behind the buttons and under
+                         the sheet's rounded top, as the mockup draws it. Fitting the photo
+                         instead left grey bands above it and in the sheet's corners. -->
                     <Grid HeightRequest="380"
                           IsVisible="{Binding HasPhotos}"
                           BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceSunken}, Dark={StaticResource SurfaceSunkenDark}}">
@@ -36,7 +35,7 @@
                             <CarouselView.ItemTemplate>
                                 <DataTemplate x:DataType="models:ItemPhoto">
                                     <Image Source="{Binding FileName, Converter={StaticResource PhotoSourceConverter}}"
-                                           Aspect="AspectFit"
+                                           Aspect="AspectFill"
                                            SemanticProperties.Description="{Binding Source={RelativeSource AncestorType={x:Type vm:ItemDetailViewModel}}, Path=Name, StringFormat='Photo of {0}'}" />
                                 </DataTemplate>
                             </CarouselView.ItemTemplate>
@@ -150,23 +149,29 @@
                                        Style="{StaticResource Title}"
                                        SemanticProperties.Description="{Binding Quantity, StringFormat='Quantity {0}'}" />
                             </VerticalStackLayout>
-                            <Button Grid.Column="1"
-                                    Text="−"
-                                    Style="{StaticResource RoundIconButton}"
-                                    FontSize="22"
-                                    BackgroundColor="{AppThemeBinding Light={StaticResource Canvas}, Dark={StaticResource CanvasDark}}"
-                                    BorderColor="{AppThemeBinding Light={StaticResource Hairline}, Dark={StaticResource HairlineDark}}"
-                                    BorderWidth="1"
-                                    Command="{Binding DecreaseQuantityCommand}"
-                                    SemanticProperties.Description="Decrease quantity" />
-                            <Button Grid.Column="2"
-                                    Text="+"
-                                    Style="{StaticResource RoundIconButton}"
-                                    FontSize="22"
-                                    TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource PrimaryDarkText}}"
-                                    BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
-                                    Command="{Binding IncreaseQuantityCommand}"
-                                    SemanticProperties.Description="Increase quantity" />
+                            <!-- Drawn icons rather than "−" and "+" as text, which the
+                                 font sets below the middle of a round button. -->
+                            <controls:IconButton Grid.Column="1"
+                                                 Glyph="{x:Static controls:Icons.Minus}"
+                                                 IconSize="18"
+                                                 IconWeight="2.4"
+                                                 Style="{StaticResource RoundIcon}"
+                                                 Shadow="{x:Null}"
+                                                 BackgroundColor="{AppThemeBinding Light={StaticResource Canvas}, Dark={StaticResource CanvasDark}}"
+                                                 Stroke="{AppThemeBinding Light={StaticResource Hairline}, Dark={StaticResource HairlineDark}}"
+                                                 StrokeThickness="1"
+                                                 Command="{Binding DecreaseQuantityCommand}"
+                                                 SemanticProperties.Description="Decrease quantity" />
+                            <controls:IconButton Grid.Column="2"
+                                                 Glyph="{x:Static controls:Icons.Plus}"
+                                                 IconSize="18"
+                                                 IconWeight="2.4"
+                                                 Style="{StaticResource RoundIcon}"
+                                                 Shadow="{x:Null}"
+                                                 TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource PrimaryDarkText}}"
+                                                 BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                                                 Command="{Binding IncreaseQuantityCommand}"
+                                                 SemanticProperties.Description="Increase quantity" />
                         </Grid>
                     </Border>
 
@@ -176,22 +181,27 @@
                                 IsVisible="{Binding HasTags}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="models:Tag">
-                                <Border Style="{StaticResource Chip}"
-                                        Margin="0,0,8,8"
-                                        BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}">
-                                    <Label Text="{Binding Name}"
-                                           FontFamily="JakartaBold"
-                                           FontSize="13"
-                                           VerticalOptions="Center"
-                                           TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
-                                </Border>
+                                <!-- Padding, not the chip's Margin: FlexLayout on Android counts a
+                                     child's margin twice, which doubled the 8 dp gap. -->
+                                <ContentView Padding="0,0,8,8">
+                                    <Border Style="{StaticResource Chip}"
+                                            BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}">
+                                        <Label Text="{Binding Name}"
+                                               FontFamily="JakartaBold"
+                                               FontSize="13"
+                                               VerticalOptions="Center"
+                                               TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
+                                    </Border>
+                                </ContentView>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </FlexLayout>
 
                     <VerticalStackLayout Spacing="6" IsVisible="{Binding HasDescription}">
                         <Label Text="Description" Style="{StaticResource Caption}" FontFamily="JakartaSemiBold" FontSize="12" />
-                        <Label Text="{Binding Description}" LineHeight="1.5" />
+                        <!-- Android scales the font's own line height, 1.26 em for Plus Jakarta
+                             Sans, where CSS scales the size: 1.19 here is the mockup's 1.5. -->
+                        <Label Text="{Binding Description}" FontSize="15" LineHeight="1.19" />
                     </VerticalStackLayout>
 
                     <Label Text="{Binding CreatedAt, StringFormat='Added {0:d MMM yyyy}'}"

@@ -51,9 +51,10 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <Border Grid.Row="2" Style="{StaticResource SaveBar}">
+        <Grid Grid.Row="2" Style="{StaticResource SaveBar}">
+            <BoxView Style="{StaticResource SaveBarLine}" />
             <Button Text="{Binding SaveText}" Command="{Binding SaveLocationCommand}" />
-        </Border>
+        </Grid>
 
     </Grid>
 

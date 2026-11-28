@@ -32,7 +32,15 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
 
     /// <summary>The items stored here itself, newest first; those in sub-locations are behind their chips.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNoItems))]
     private ObservableCollection<Item> _items = [];
+
+    /// <summary>Loaded, and nothing stored here itself; not before the first load, so it does not flash by.</summary>
+    public bool HasNoItems => IsLoaded && Items.Count == 0;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNoItems))]
+    private bool _isLoaded;
 
     [ObservableProperty]
     private string _name = string.Empty;
@@ -107,6 +115,7 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
 
             SubPlaces = new ObservableCollection<LocationSummary>(
                 await _locationRepository.GetChildSummariesAsync(LocationId));
+            IsLoaded = true;
         }
         catch (Exception ex)
         {

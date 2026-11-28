@@ -19,6 +19,22 @@ public partial class FindPage : ContentPage
         // The idle header sits inside a list; pointed at the view model directly, as on
         // a location's page, rather than found by a lookup from inside the header.
         IdleHeader.BindingContext = _viewModel;
+
+        // At rest the list leads with recent searches and tags; while searching it has no
+        // header at all. Swapped rather than hidden: a hidden header kept its height.
+        _viewModel.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(FindViewModel.IsIdle))
+                UpdateHeader();
+        };
+        UpdateHeader();
+    }
+
+    private void UpdateHeader()
+    {
+        var header = _viewModel.IsIdle ? IdleHeader : null;
+        if (!ReferenceEquals(ItemList.Header, header))
+            ItemList.Header = header;
     }
 
     // Every appearance, so an item edited or added elsewhere shows as it is now. The load

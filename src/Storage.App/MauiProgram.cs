@@ -39,6 +39,13 @@ public static class MauiProgram
 			handler.PlatformView.BackgroundTintList = noTint);
 		Microsoft.Maui.Handlers.EditorHandler.Mapper.AppendToMapping("NoUnderline", (handler, _) =>
 			handler.PlatformView.BackgroundTintList = noTint);
+
+		// A TextView adds room above and below each line for the font's tallest marks.
+		// Plus Jakarta Sans reaches far, so every label stood a few dp taller than the
+		// same text in the mockups, where CSS sets a line by its ascent and descent; down
+		// a page the gaps added up. Without it, lines sit as the mockups draw them.
+		Microsoft.Maui.Handlers.LabelHandler.Mapper.AppendToMapping("NoFontPadding", (handler, _) =>
+			handler.PlatformView.SetIncludeFontPadding(false));
 #elif IOS || MACCATALYST
 		// The same on iOS, where an Entry draws a rounded border of its own instead.
 		Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("NoUnderline", (handler, _) =>

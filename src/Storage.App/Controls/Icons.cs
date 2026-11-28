@@ -12,6 +12,7 @@ public static class Icons
     public static readonly string Back = "M15 5l-7 7 7 7";
     public static readonly string Close = "M6 6l12 12M18 6L6 18";
     public static readonly string Plus = "M12 5v14M5 12h14";
+    public static readonly string Minus = "M5 12h14";
     public static readonly string ChevronRight = "M9 6l6 6-6 6";
     public static readonly string ChevronDown = "M6 9l6 6 6-6";
     public static readonly string Check = "M5 12l5 5 9-10";

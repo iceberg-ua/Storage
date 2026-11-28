@@ -366,6 +366,27 @@ public class RepositoryTests : IDisposable
         Assert.Null((await LocationOf(shelf.Id)).ParentId);
     }
 
+    [Fact]
+    public async Task GetItemCountsCountsOnlyWhatIsDirectlyInEachLocation()
+    {
+        var locationRepo = new LocationRepository(_db);
+        var itemRepo = new ItemRepository(_db);
+
+        var garage = await locationRepo.AddAsync(new Location { Name = "Garage" });
+        var shelf = await locationRepo.AddAsync(new Location { Name = "Shelf", ParentId = garage.Id });
+        var empty = await locationRepo.AddAsync(new Location { Name = "Empty" });
+        await itemRepo.AddAsync(new Item { Name = "Drill", LocationId = garage.Id });
+        await itemRepo.AddAsync(new Item { Name = "Tyres", LocationId = shelf.Id });
+        await itemRepo.AddAsync(new Item { Name = "Pump", LocationId = shelf.Id });
+        await itemRepo.AddAsync(new Item { Name = "Loose" });
+
+        var counts = await locationRepo.GetItemCountsAsync();
+
+        Assert.Equal(1, counts[garage.Id]);
+        Assert.Equal(2, counts[shelf.Id]);
+        Assert.False(counts.ContainsKey(empty.Id));
+    }
+
     private Task<Location> LocationOf(int id) => _context.Locations.AsNoTracking().SingleAsync(l => l.Id == id);
 
     private Task<Item> ItemOf(int id) => _context.Items.AsNoTracking().SingleAsync(i => i.Id == id);

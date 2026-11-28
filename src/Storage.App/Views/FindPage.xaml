@@ -13,34 +13,37 @@
     <ContentPage.Resources>
         <!-- A tag filter in force: the tag's own fill, and a cross to take it off. -->
         <DataTemplate x:Key="TagFilterChip" x:DataType="models:Tag">
-            <Border Style="{StaticResource Chip}"
-                    HeightRequest="34"
-                    Padding="12,0,5,0"
-                    Margin="0,0,8,8"
-                    StrokeShape="RoundRectangle 17"
-                    BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}">
-                <HorizontalStackLayout Spacing="4" VerticalOptions="Center">
-                    <Label Text="{Binding Name, StringFormat='tag: {0}'}"
-                           FontFamily="JakartaBold"
-                           FontSize="14"
-                           VerticalOptions="Center"
-                           TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
-                    <controls:IconButton Glyph="{x:Static controls:Icons.Close}"
-                                         IconSize="12"
-                                         IconWeight="3"
-                                         Style="{StaticResource BaseIconButton}"
-                                         WidthRequest="24"
-                                         HeightRequest="24"
-                                         MinimumWidthRequest="24"
-                                         MinimumHeightRequest="24"
-                                         StrokeShape="RoundRectangle 12"
-                                         BackgroundColor="#33FFFFFF"
-                                         TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}"
-                                         Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FindViewModel}}, Path=RemoveTagFilterCommand}"
-                                         CommandParameter="{Binding .}"
-                                         SemanticProperties.Description="{Binding Name, StringFormat='Remove the tag filter {0}'}" />
-                </HorizontalStackLayout>
-            </Border>
+            <!-- Padding, not the chip's Margin: FlexLayout on Android counts a
+                 child's margin twice, which doubled the 8 dp gap. -->
+            <ContentView Padding="0,0,8,8">
+                <Border Style="{StaticResource Chip}"
+                        HeightRequest="34"
+                        Padding="12,0,5,0"
+                        StrokeShape="RoundRectangle 17"
+                        BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}">
+                    <HorizontalStackLayout Spacing="4" VerticalOptions="Center">
+                        <Label Text="{Binding Name, StringFormat='tag: {0}'}"
+                               FontFamily="JakartaBold"
+                               FontSize="14"
+                               VerticalOptions="Center"
+                               TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
+                        <controls:IconButton Glyph="{x:Static controls:Icons.Close}"
+                                             IconSize="12"
+                                             IconWeight="3"
+                                             Style="{StaticResource BaseIconButton}"
+                                             WidthRequest="24"
+                                             HeightRequest="24"
+                                             MinimumWidthRequest="24"
+                                             MinimumHeightRequest="24"
+                                             StrokeShape="RoundRectangle 12"
+                                             BackgroundColor="#33FFFFFF"
+                                             TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}"
+                                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FindViewModel}}, Path=RemoveTagFilterCommand}"
+                                             CommandParameter="{Binding .}"
+                                             SemanticProperties.Description="{Binding Name, StringFormat='Remove the tag filter {0}'}" />
+                    </HorizontalStackLayout>
+                </Border>
+            </ContentView>
         </DataTemplate>
 
         <!-- A filter to add: a dashed outline, as in the mockup. -->
@@ -223,7 +226,8 @@
                      Command="{Binding RefreshCommand}">
             <Grid>
                 <!-- Items: the matches, or at rest the whole inventory under recent searches and tags. -->
-                <CollectionView ItemsSource="{Binding ItemResults}"
+                <CollectionView x:Name="ItemList"
+                                ItemsSource="{Binding ItemResults}"
                                 IsVisible="{Binding ShowingItems}"
                                 RemainingItemsThreshold="10"
                                 RemainingItemsThresholdReachedCommand="{Binding LoadMoreItemsCommand}"
@@ -232,10 +236,12 @@
                         <!-- BindingContext set in code-behind: a RelativeSource lookup from
                              inside a CollectionView header is unreliable on Android, so the
                              commands below find the view model on this element instead. -->
+                        <!-- Taken out of the list while searching, by the page, not hidden:
+                             on Android a hidden header kept its height and left a blank
+                             screen's worth of space above the results. -->
                         <VerticalStackLayout x:Name="IdleHeader"
                                              Padding="20,6,20,12"
-                                             Spacing="22"
-                                             IsVisible="{Binding IsIdle}">
+                                             Spacing="22">
 
                             <VerticalStackLayout Spacing="10">
                                 <Label Text="Narrow it down" Style="{StaticResource Caption}" FontFamily="JakartaBold" SemanticProperties.HeadingLevel="Level2" />
@@ -364,29 +370,32 @@
                                 <FlexLayout BindableLayout.ItemsSource="{Binding BrowseTags}" Wrap="Wrap" Margin="0,0,0,-8">
                                     <BindableLayout.ItemTemplate>
                                         <DataTemplate x:DataType="vm:TagRow">
-                                            <Border Style="{StaticResource Chip}"
-                                                    HeightRequest="36"
-                                                    StrokeShape="RoundRectangle 18"
-                                                    Margin="0,0,8,8"
-                                                    BackgroundColor="{Binding Tag.Color, Converter={StaticResource HexToColorConverter}}"
-                                                    SemanticProperties.Description="{Binding Description, StringFormat='Show items tagged {0}'}">
-                                                <Border.GestureRecognizers>
-                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FindViewModel}}, Path=AddTagFilterCommand}"
-                                                                          CommandParameter="{Binding Tag}" />
-                                                </Border.GestureRecognizers>
-                                                <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
-                                                    <Label Text="{Binding Tag.Name}"
-                                                           FontFamily="JakartaBold"
-                                                           FontSize="14"
-                                                           VerticalOptions="Center"
-                                                           TextColor="{Binding Tag.Color, Converter={StaticResource HexToTextColorConverter}}" />
-                                                    <Label Text="{Binding ItemCount}"
-                                                           FontSize="14"
-                                                           Opacity="0.85"
-                                                           VerticalOptions="Center"
-                                                           TextColor="{Binding Tag.Color, Converter={StaticResource HexToTextColorConverter}}" />
-                                                </HorizontalStackLayout>
-                                            </Border>
+                                            <!-- Padding, not the chip's Margin: FlexLayout on Android counts a
+                                                 child's margin twice, which doubled the 8 dp gap. -->
+                                            <ContentView Padding="0,0,8,8">
+                                                <Border Style="{StaticResource Chip}"
+                                                        HeightRequest="36"
+                                                        StrokeShape="RoundRectangle 18"
+                                                        BackgroundColor="{Binding Tag.Color, Converter={StaticResource HexToColorConverter}}"
+                                                        SemanticProperties.Description="{Binding Description, StringFormat='Show items tagged {0}'}">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FindViewModel}}, Path=AddTagFilterCommand}"
+                                                                              CommandParameter="{Binding Tag}" />
+                                                    </Border.GestureRecognizers>
+                                                    <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                                                        <Label Text="{Binding Tag.Name}"
+                                                               FontFamily="JakartaBold"
+                                                               FontSize="14"
+                                                               VerticalOptions="Center"
+                                                               TextColor="{Binding Tag.Color, Converter={StaticResource HexToTextColorConverter}}" />
+                                                        <Label Text="{Binding ItemCount}"
+                                                               FontSize="14"
+                                                               Opacity="0.85"
+                                                               VerticalOptions="Center"
+                                                               TextColor="{Binding Tag.Color, Converter={StaticResource HexToTextColorConverter}}" />
+                                                    </HorizontalStackLayout>
+                                                </Border>
+                                            </ContentView>
                                         </DataTemplate>
                                     </BindableLayout.ItemTemplate>
                                 </FlexLayout>
