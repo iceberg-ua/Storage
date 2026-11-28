@@ -61,6 +61,11 @@ public partial class App : Application
 			// file per photo, which would otherwise hop back to the UI thread each time.
 			var thumbnails = await Task.Run(() => photoService.CreateMissingThumbnailsAsync(referenced));
 
+			// Files, not rows, so no write the tabs count; a tab already loaded would keep
+			// showing full photos until something else changed.
+			if (thumbnails > 0)
+				_serviceProvider.GetRequiredService<DataChanges>().Notify();
+
 			logger.LogInformation(
 				"Photo sweep finished: {Removed} orphan(s) removed, {Thumbnails} thumbnail(s) made, {Referenced} referenced.",
 				removed, thumbnails, referenced.Count);

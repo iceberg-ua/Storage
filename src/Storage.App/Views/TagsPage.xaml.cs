@@ -18,6 +18,6 @@ public partial class TagsPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await _viewModel.LoadTagsCommand.ExecuteAsync(null);
+        await _viewModel.AppearAsync();
     }
 }

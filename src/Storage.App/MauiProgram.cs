@@ -49,12 +49,16 @@ public static class MauiProgram
 		var dbPath = Path.Combine(FileSystem.AppDataDirectory, "storage.db");
 		// A factory, not one shared context: each repository call takes a context of its
 		// own, so pages loading at the same time don't collide on it.
-		builder.Services.AddDbContextFactory<StorageDbContext>(options =>
+		builder.Services.AddSingleton<DataChanges>();
+		builder.Services.AddDbContextFactory<StorageDbContext>((services, options) =>
 			options
 				.UseSqlite($"Data Source={dbPath}")
-				// Gives every connection the unicode_lower function that search relies
-				// on to ignore case outside the ASCII range.
-				.AddInterceptors(new UnicodeLowerInterceptor()));
+				.AddInterceptors(
+					// Gives every connection the unicode_lower function that search relies
+					// on to ignore case outside the ASCII range.
+					new UnicodeLowerInterceptor(),
+					// Counts every write, so the tabs reload only when something changed.
+					new DataChangeInterceptor(services.GetRequiredService<DataChanges>())));
 
 		// Register repositories — stateless now that each call opens its own context
 		builder.Services.AddSingleton<IItemRepository, ItemRepository>();

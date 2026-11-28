@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Storage.App.Services;
+using Storage.Core.Data;
 using Storage.Core.Models;
 using Storage.Core.Repositories;
 
@@ -41,21 +42,29 @@ public partial class TagsViewModel : ObservableObject
     [ObservableProperty]
     private bool _isLoading;
 
-    public TagsViewModel(ITagRepository tagRepository, TagDeletion deletion)
+    private readonly LoadTracker _loads;
+
+    public TagsViewModel(ITagRepository tagRepository, TagDeletion deletion, DataChanges changes)
     {
         _tagRepository = tagRepository;
         _deletion = deletion;
+        _loads = new LoadTracker(changes);
     }
+
+    /// <summary>On every appearance; reads only if something was saved since the last load.</summary>
+    public Task AppearAsync() => _loads.IsStale ? LoadTagsCommand.ExecuteAsync(null) : Task.CompletedTask;
 
     [RelayCommand]
     private async Task LoadTagsAsync()
     {
+        var version = _loads.Start();
         IsLoading = true;
         try
         {
             var tags = await _tagRepository.GetAllWithItemCountsAsync();
             Tags = Rows(tags);
             IsLoaded = true;
+            _loads.Loaded(version);
         }
         catch (Exception ex)
         {
