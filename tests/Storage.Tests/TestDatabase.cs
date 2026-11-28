@@ -1,5 +1,6 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Storage.Core.Data;
 
 namespace Storage.Tests;
@@ -16,7 +17,8 @@ public sealed class TestDatabase : IDbContextFactory<StorageDbContext>, IDisposa
     private readonly SqliteConnection _keepAlive;
     private readonly DbContextOptions<StorageDbContext> _options;
 
-    public TestDatabase()
+    /// <param name="interceptors">Added after the app's own unicode_lower one, for a test of another.</param>
+    public TestDatabase(params IInterceptor[] interceptors)
     {
         // Unpooled, so closing the keep-alive really frees the database.
         var connectionString = new SqliteConnectionStringBuilder
@@ -34,7 +36,7 @@ public sealed class TestDatabase : IDbContextFactory<StorageDbContext>, IDisposa
         // the same way it does in the app.
         _options = new DbContextOptionsBuilder<StorageDbContext>()
             .UseSqlite(connectionString)
-            .AddInterceptors(new UnicodeLowerInterceptor())
+            .AddInterceptors([new UnicodeLowerInterceptor(), .. interceptors])
             .Options;
 
         using var context = CreateDbContext();
