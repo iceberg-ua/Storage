@@ -73,6 +73,47 @@ public class FindTests : IDisposable
     }
 
     [Fact]
+    public async Task FindPagesThroughTheMatchesNewestFirst()
+    {
+        for (var i = 1; i <= 5; i++)
+            await _items.AddAsync(new Item { Name = $"Box {i}" });
+        await _items.AddAsync(new Item { Name = "Lamp" });
+
+        var query = new ItemQuery("box", null, []);
+        var first = await _items.FindAsync(query, 0, 2);
+        var second = await _items.FindAsync(query, 2, 2);
+        var last = await _items.FindAsync(query, 4, 2);
+        var beyond = await _items.FindAsync(query, 6, 2);
+
+        Assert.Equal(["Box 5", "Box 4"], first.Select(i => i.Name));
+        Assert.Equal(["Box 3", "Box 2"], second.Select(i => i.Name));
+        Assert.Equal(["Box 1"], last.Select(i => i.Name));
+        Assert.Empty(beyond);
+    }
+
+    [Fact]
+    public async Task APageKeepsEveryFilterAndBringsThePhotosOnly()
+    {
+        var garage = await _locations.AddAsync(new Location { Name = "Garage" });
+        var car = await _tags.AddAsync("Car", "#0277BD");
+        for (var i = 1; i <= 3; i++)
+        {
+            var item = await _items.AddAsync(new Item { Name = $"Tyre {i}", LocationId = garage.Id });
+            await _tags.SetItemTagsAsync(item.Id, ["Car"]);
+            await _items.SetItemPhotosAsync(item.Id, [$"tyre{i}-b.jpg", $"tyre{i}-a.jpg"]);
+        }
+        await _items.AddAsync(new Item { Name = "Tyre elsewhere" });
+
+        var page = await _items.FindAsync(new ItemQuery("tyre", garage.Id, [car.Id]), 1, 1);
+
+        var tyre = Assert.Single(page);
+        Assert.Equal("Tyre 2", tyre.Name);
+        Assert.Equal("tyre2-b.jpg", tyre.PrimaryPhotoFileName);
+        Assert.Null(tyre.Location);
+        Assert.Empty(tyre.Tags);
+    }
+
+    [Fact]
     public async Task PlacesAreFoundUnderAPlaceButNotThePlaceItself()
     {
         var garage = await _locations.AddAsync(new Location { Name = "Garage shelf area" });

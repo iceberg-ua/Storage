@@ -75,18 +75,23 @@ public class ItemRepository : IItemRepository
             .ToListAsync();
     }
 
-    public async Task<IReadOnlyList<Item>> FindAsync(ItemQuery query)
+    public async Task<IReadOnlyList<Item>> FindAsync(ItemQuery query, int skip = 0, int? take = null)
     {
         await using var context = await _contextFactory.CreateDbContextAsync();
         var items = await MatchingAsync(context, query);
 
-        return await items
-            .Include(i => i.Location)
-            .Include(i => i.Tags)
+        // A Find row shows the name, quantity and primary photo; its path comes from the
+        // page's own list of locations. So only the photos come along.
+        var ordered = items
+            .AsNoTracking()
             .Include(i => i.Photos.OrderBy(p => p.SortOrder))
+            // Id breaks ties, so a page boundary between two items saved in the same tick
+            // falls in the same place every time.
             .OrderByDescending(i => i.CreatedAt)
             .ThenByDescending(i => i.Id)
-            .ToListAsync();
+            .Skip(skip);
+
+        return await (take is int count ? ordered.Take(count) : ordered).ToListAsync();
     }
 
     public async Task<int> CountMatchesAsync(ItemQuery query)

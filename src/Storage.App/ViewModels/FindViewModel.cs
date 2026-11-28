@@ -81,8 +81,18 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
     private int? _pendingTagId;
 
     // Each search gets a number; a slower, older one that finishes after a newer one
-    // started does not overwrite its results.
+    // started does not overwrite its results. A page loaded for an older search is
+    // dropped the same way.
     private int _searchVersion;
+
+    // The item list comes a page at a time, the next one asked for as it scrolls near
+    // the end: at rest it is the whole inventory.
+    private const int PageSize = 50;
+    private ItemQuery? _pagedQuery;
+    private string _pagedTerm = string.Empty;
+    private int _itemsLoaded;
+    private bool _hasMoreItems;
+    private bool _loadingMoreItems;
 
     // What the shown results were searched for, so a result opened before the debounce
     // has run the newest text is remembered with the search that actually found it.
@@ -345,7 +355,10 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
 
         try
         {
-            var items = await _itemRepository.FindAsync(query);
+            var items = await _itemRepository.FindAsync(query, 0, PageSize);
+
+            // A short first page is all of them; only a full one needs counting.
+            var total = items.Count < PageSize ? items.Count : await _itemRepository.CountMatchesAsync(query);
 
             // Tags belong to items, so a tag filter leaves nothing to say about places.
             // With nothing typed and no place, Places lists every location.
@@ -355,7 +368,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
 
             var outside = place is null
                 ? 0
-                : await _itemRepository.CountMatchesAsync(query with { WithinLocationId = null }) - items.Count;
+                : await _itemRepository.CountMatchesAsync(query with { WithinLocationId = null }) - total;
 
             if (version != _searchVersion)
                 return;
@@ -366,8 +379,13 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
                 : new RecentSearch(term, place?.Id, place?.Name, tags.Select(t => t.Id).ToArray(), tags.Select(t => t.Name).ToArray());
 
             ItemResults = new ObservableCollection<FindItemRow>(items.Select(i => ItemRow(i, term)));
+            _pagedQuery = query;
+            _pagedTerm = term;
+            _itemsLoaded = items.Count;
+            _hasMoreItems = items.Count == PageSize;
+
             PlaceResults = new ObservableCollection<FindPlaceRow>(places.Select(l => PlaceRow(l, term)));
-            ItemsTabText = $"Items · {items.Count}";
+            ItemsTabText = $"Items · {total}";
             PlacesTabText = $"Places · {places.Count}";
             OutsideText = outside > 0 && place is not null
                 ? $"{outside} more outside {place.Name} — search everywhere"
@@ -387,6 +405,43 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
             // or end the app, and the list would silently stop updating.
             if (version == _searchVersion)
                 await ShowFailureAsync(ex);
+        }
+    }
+
+    // The list's RemainingItemsThreshold: the next page of the search on screen.
+    [RelayCommand]
+    private async Task LoadMoreItemsAsync()
+    {
+        if (_loadingMoreItems || !_hasMoreItems || _pagedQuery is not { } query)
+            return;
+
+        _loadingMoreItems = true;
+        var version = _searchVersion;
+        try
+        {
+            var page = await _itemRepository.FindAsync(query, _itemsLoaded, PageSize);
+            if (version != _searchVersion)
+                return;
+
+            _itemsLoaded += page.Count;
+            _hasMoreItems = page.Count == PageSize;
+
+            // An item saved since the first page shifts the rest down by one, so the
+            // boundary row can come round twice.
+            var shown = ItemResults.Select(r => r.Item.Id).ToHashSet();
+            foreach (var item in page.Where(i => shown.Add(i.Id)))
+                ItemResults.Add(ItemRow(item, _pagedTerm));
+        }
+        catch (Exception ex)
+        {
+            // Stop asking: the threshold would fire again on every scroll.
+            _hasMoreItems = false;
+            if (version == _searchVersion)
+                await ShowFailureAsync(ex);
+        }
+        finally
+        {
+            _loadingMoreItems = false;
         }
     }
 
