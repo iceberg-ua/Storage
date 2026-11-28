@@ -61,6 +61,10 @@ colours. Shadows are the mockups' box-shadows, as the `…Shadow` resources in `
 
 Type is Plus Jakarta Sans: 30 ExtraBold for tab titles (`Display`), 22 ExtraBold for page
 titles (`Title`), 18 Bold for sections, 13 Bold for field labels, 13 Regular for captions.
+Jakarta has no Cyrillic, so Ukrainian text is drawn in Manrope at the same weight (Regular,
+SemiBold, Bold, ExtraBold), letter by letter where Jakarta has no glyph
+(`Platforms/Android/CyrillicFallbackFontManager.cs`, Android 10 and later). The mockups
+show Latin text only.
 Corners: 16 for fields, 20–22 for cards, full pills for buttons and chips.
 
 ## Known differences
