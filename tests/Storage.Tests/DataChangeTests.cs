@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Storage.Core.Data;
 using Storage.Core.Models;
 using Storage.Core.Repositories;
@@ -61,6 +62,35 @@ public class DataChangeTests : IDisposable
 
         Assert.True(afterMove > before);
         Assert.True(_changes.Version > afterMove);
+    }
+
+    [Fact]
+    public async Task AWriteInATransactionCountsOnlyOnceCommitted()
+    {
+        var garage = await _locations.AddAsync(new Location { Name = "Garage" });
+        await using var context = _db.CreateDbContext();
+
+        await using (var transaction = await context.Database.BeginTransactionAsync())
+        {
+            var before = _changes.Version;
+            await context.Locations.ExecuteUpdateAsync(s => s.SetProperty(l => l.Name, "Shed"));
+
+            // A page loading now reads the old name, so it must not see a new number yet.
+            Assert.Equal(before, _changes.Version);
+
+            await transaction.CommitAsync();
+            Assert.True(_changes.Version > before);
+        }
+
+        await using (var transaction = await context.Database.BeginTransactionAsync())
+        {
+            var before = _changes.Version;
+            await context.Locations.ExecuteDeleteAsync();
+            await transaction.RollbackAsync();
+
+            Assert.Equal(before, _changes.Version);
+            Assert.True(await context.Locations.AnyAsync(l => l.Id == garage.Id));
+        }
     }
 
     [Fact]

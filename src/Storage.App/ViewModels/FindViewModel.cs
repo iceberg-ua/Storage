@@ -281,8 +281,17 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
     /// an item edited or added elsewhere shows as it now is and a plain tab switch costs
     /// nothing. A place, tag or reset asked for by another page is applied either way.
     /// </summary>
-    public Task AppearAsync() =>
-        _loads.IsStale || _searchRequested ? LoadAsync(reread: _loads.IsStale) : Task.CompletedTask;
+    public Task AppearAsync()
+    {
+        if (_loads.IsStale || _searchRequested)
+            return LoadAsync(reread: _loads.IsStale);
+
+        // Recent searches live in Preferences, which no database write moves, and a Find
+        // pushed from Tags or Locations adds to them and clears them. Cheap to re-read:
+        // pruning uses the locations and tags already loaded.
+        Recent = RecentRows(PrunedRecent());
+        return Task.CompletedTask;
+    }
 
     // Pull to refresh, and after a delete from here: always from the database.
     private Task ReloadAsync() => LoadAsync(reread: true);
@@ -301,8 +310,9 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
                     .ToList();
                 _allTags = tagCounts.Select(t => t.Tag).ToList();
                 BrowseTags = new ObservableCollection<TagRow>(tagCounts.Select(t => new TagRow(t.Tag, t.ItemCount, IsFirst: false)));
-                Recent = RecentRows(PrunedRecent());
             }
+
+            Recent = RecentRows(PrunedRecent());
 
             if (_pendingPlaceId is int id)
             {
@@ -332,13 +342,17 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         }
         catch (Exception ex)
         {
+            _searchRequested = true;
             await ShowFailureAsync(ex);
             return;
         }
 
-        // Counted as loaded only once the search went through too, so a failed one is
-        // tried again on the next appearance.
-        if (await SearchAsync() && reread)
+        // Counted as done only once the search went through too, so a failed one, after
+        // a reread or after a reset, place or tag asked for, is tried again on the next
+        // appearance.
+        if (!await SearchAsync())
+            _searchRequested = true;
+        else if (reread)
             _loads.Loaded(version);
     }
 
@@ -385,8 +399,8 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         _skipDebounce = false;
     }
 
-    // False when it failed (and said so). One overtaken by a newer search counts as done:
-    // the newer one answers for it.
+    // True only when its results are on screen. False when it failed (and said so), or
+    // was overtaken by a newer search, which may yet fail: not known to be done.
     private async Task<bool> SearchAsync()
     {
         var version = ++_searchVersion;
@@ -413,7 +427,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
                 : await _itemRepository.CountMatchesAsync(query with { WithinLocationId = null }) - total;
 
             if (version != _searchVersion)
-                return true;
+                return false;
 
             IsIdle = term.Length == 0 && place is null && tags.Count == 0;
             _shownSearch = IsIdle
