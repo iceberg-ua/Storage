@@ -22,13 +22,18 @@ public class TagRepository : ITagRepository
             .ToListAsync();
     }
 
-    public async Task<IEnumerable<Tag>> GetAllWithItemCountsAsync()
+    public async Task<IReadOnlyList<TagCount>> GetAllWithItemCountsAsync()
     {
         await using var context = await _contextFactory.CreateDbContextAsync();
-        return await context.Tags
-            .Include(t => t.Items)
+
+        // A COUNT per tag in the one query, rather than every tag's items loaded to be counted.
+        var rows = await context.Tags
+            .AsNoTracking()
             .OrderBy(t => t.Name)
+            .Select(t => new { Tag = t, Count = t.Items.Count })
             .ToListAsync();
+
+        return rows.Select(r => new TagCount(r.Tag, r.Count)).ToList();
     }
 
     public async Task<Tag?> GetByIdAsync(int id)

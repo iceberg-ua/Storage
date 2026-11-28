@@ -7,10 +7,10 @@ public interface ITagRepository
     Task<IEnumerable<Tag>> GetAllAsync();
 
     /// <summary>
-    /// Tags with their items loaded, so the management screen can show how many items
-    /// each one is on.
+    /// Every tag with how many items it is on, counted in the database, in name order.
+    /// The tags' items are not loaded.
     /// </summary>
-    Task<IEnumerable<Tag>> GetAllWithItemCountsAsync();
+    Task<IReadOnlyList<TagCount>> GetAllWithItemCountsAsync();
 
     Task<Tag?> GetByIdAsync(int id);
 
