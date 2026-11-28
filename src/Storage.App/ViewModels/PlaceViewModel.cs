@@ -110,12 +110,15 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
                     .Select(l => new PlaceCrumb(l.Name, l.Id, IsFirst: false))
                     .Prepend(new PlaceCrumb("Locations", null, IsFirst: true)));
 
-            Items = new ObservableCollection<Item>(await _itemRepository.GetByLocationIdAsync(LocationId));
-            Summary = FormatSummary(Items.Count, location.Description);
-
+            // Both read before either is shown, and the items set last with IsLoaded: the
+            // "nothing stored here" line sits in the list's header, which on Android is
+            // measured when the list is rebuilt, so it must change in that same step.
+            var items = await _itemRepository.GetByLocationIdAsync(LocationId);
             SubPlaces = new ObservableCollection<LocationSummary>(
                 await _locationRepository.GetChildSummariesAsync(LocationId));
             IsLoaded = true;
+            Items = new ObservableCollection<Item>(items);
+            Summary = FormatSummary(Items.Count, location.Description);
         }
         catch (Exception ex)
         {

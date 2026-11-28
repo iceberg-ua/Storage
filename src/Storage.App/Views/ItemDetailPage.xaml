@@ -201,7 +201,7 @@
                         <Label Text="Description" Style="{StaticResource Caption}" FontFamily="JakartaSemiBold" FontSize="12" />
                         <!-- Android scales the font's own line height, 1.26 em for Plus Jakarta
                              Sans, where CSS scales the size: 1.19 here is the mockup's 1.5. -->
-                        <Label Text="{Binding Description}" FontSize="15" LineHeight="1.19" />
+                        <Label Text="{Binding Description}" LineHeight="1.19" />
                     </VerticalStackLayout>
 
                     <Label Text="{Binding CreatedAt, StringFormat='Added {0:d MMM yyyy}'}"

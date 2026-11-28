@@ -2,8 +2,9 @@ namespace Storage.Core.Models;
 
 /// <summary>
 /// The colours a tag can take. Fixed rather than free-form so every chip is legible
-/// without measuring anything: all ten are dark enough that white text on them clears
-/// contrast in both light and dark themes.
+/// without measuring anything: every chip in the design carries white text on these.
+/// Nine clear WCAG AA for small text; orange (#EF6C00) reaches about 3.1:1, enough for
+/// the bold chip labels it appears in, and kept because the design draws it so.
 /// </summary>
 public static class TagPalette
 {

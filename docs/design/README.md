@@ -115,6 +115,9 @@ code and delete the line. An open question (rather than a decided difference) be
 
 **Pick location** (`pick-location.html`)
 - No "New place in Garage" row.
+- Rows count the items directly in a location and its sub-locations ("3 items · 2
+  sub-locations"), where the mockup names them by kind ("2 drawers"); the current one
+  says "Now here" rather than "Current place".
 - A full page rather than a sheet over a dimmed page: a see-through modal page is
   unreliable in Shell on Android.
 
