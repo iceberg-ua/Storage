@@ -88,6 +88,12 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
     // The item list comes a page at a time, the next one asked for as it scrolls near
     // the end: at rest it is the whole inventory.
     private const int PageSize = 50;
+
+    // Moves each time a search swaps in a new list. A page is checked against this, not
+    // _searchVersion: a search counts itself in before its awaits, while the paging state
+    // below still describes the old list, so a page asked for in between would pass that
+    // check with the old query and land in the new list.
+    private int _pageGeneration;
     private ItemQuery? _pagedQuery;
     private string _pagedTerm = string.Empty;
     private int _itemsLoaded;
@@ -379,6 +385,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
                 : new RecentSearch(term, place?.Id, place?.Name, tags.Select(t => t.Id).ToArray(), tags.Select(t => t.Name).ToArray());
 
             ItemResults = new ObservableCollection<FindItemRow>(items.Select(i => ItemRow(i, term)));
+            _pageGeneration++;
             _pagedQuery = query;
             _pagedTerm = term;
             _itemsLoaded = items.Count;
@@ -416,28 +423,34 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
             return;
 
         _loadingMoreItems = true;
-        var version = _searchVersion;
+        var generation = _pageGeneration;
         try
         {
             var page = await _itemRepository.FindAsync(query, _itemsLoaded, PageSize);
-            if (version != _searchVersion)
+
+            // The list it belongs to was replaced while it loaded.
+            if (generation != _pageGeneration)
                 return;
 
             _itemsLoaded += page.Count;
             _hasMoreItems = page.Count == PageSize;
 
             // An item saved since the first page shifts the rest down by one, so the
-            // boundary row can come round twice.
+            // boundary row can come round twice. (One deleted shifts them up and one row
+            // is skipped; every edit elsewhere reloads Find when it reappears.)
             var shown = ItemResults.Select(r => r.Item.Id).ToHashSet();
             foreach (var item in page.Where(i => shown.Add(i.Id)))
                 ItemResults.Add(ItemRow(item, _pagedTerm));
         }
         catch (Exception ex)
         {
-            // Stop asking: the threshold would fire again on every scroll.
-            _hasMoreItems = false;
-            if (version == _searchVersion)
+            // Stop asking for this list: the threshold would fire again on every scroll.
+            // A newer list is not this one's to switch off.
+            if (generation == _pageGeneration)
+            {
+                _hasMoreItems = false;
                 await ShowFailureAsync(ex);
+            }
         }
         finally
         {

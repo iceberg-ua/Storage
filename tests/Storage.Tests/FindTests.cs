@@ -108,6 +108,7 @@ public class FindTests : IDisposable
 
         var tyre = Assert.Single(page);
         Assert.Equal("Tyre 2", tyre.Name);
+        Assert.Equal(2, tyre.Photos.Count);
         Assert.Equal("tyre2-b.jpg", tyre.PrimaryPhotoFileName);
         Assert.Null(tyre.Location);
         Assert.Empty(tyre.Tags);
