@@ -225,6 +225,8 @@
                 <!-- Items: the matches, or at rest the whole inventory under recent searches and tags. -->
                 <CollectionView ItemsSource="{Binding ItemResults}"
                                 IsVisible="{Binding ShowingItems}"
+                                RemainingItemsThreshold="10"
+                                RemainingItemsThresholdReachedCommand="{Binding LoadMoreItemsCommand}"
                                 Footer="{Binding .}">
                     <CollectionView.Header>
                         <!-- BindingContext set in code-behind: a RelativeSource lookup from

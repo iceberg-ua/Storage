@@ -34,10 +34,11 @@ public interface IItemRepository
 
     /// <summary>
     /// The items matching every part of <paramref name="query"/>, newest first, with
-    /// their location, tags and photos. Text matches as <see cref="SearchAsync"/> does
-    /// with <see cref="SearchScope.Everything"/>.
+    /// their photos (not their location or tags). Text matches as <see cref="SearchAsync"/>
+    /// does with <see cref="SearchScope.Everything"/>. <paramref name="skip"/> and
+    /// <paramref name="take"/> page through that order; a null take is every match.
     /// </summary>
-    Task<IReadOnlyList<Item>> FindAsync(ItemQuery query);
+    Task<IReadOnlyList<Item>> FindAsync(ItemQuery query, int skip = 0, int? take = null);
 
     /// <summary>How many items <see cref="FindAsync"/> would return, without loading them.</summary>
     Task<int> CountMatchesAsync(ItemQuery query);
