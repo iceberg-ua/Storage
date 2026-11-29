@@ -22,9 +22,15 @@ public static class TagPalette
         "#37474F"  // blue grey
     ];
 
-    /// <summary>What a screen reader calls each colour, in the same order as <see cref="Colors"/>.</summary>
-    public static readonly string[] Names =
-        ["Red", "Pink", "Purple", "Indigo", "Blue", "Teal", "Green", "Orange", "Brown", "Blue grey"];
+    /// <summary>
+    /// What a screen reader calls each colour, in the same order as <see cref="Colors"/>: the
+    /// keys of the names in the app's resources (AppResources.resx), so they are translated.
+    /// </summary>
+    public static readonly string[] NameKeys =
+    [
+        "Colour_Red", "Colour_Pink", "Colour_Purple", "Colour_Indigo", "Colour_Blue",
+        "Colour_Teal", "Colour_Green", "Colour_Orange", "Colour_Brown", "Colour_BlueGrey"
+    ];
 
     public const string Default = "#37474F";
 

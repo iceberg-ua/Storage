@@ -71,6 +71,12 @@ Jakarta has no Cyrillic, so Ukrainian text is drawn in Manrope at the same weigh
 SemiBold, Bold, ExtraBold), letter by letter where Jakarta has no glyph
 (`Platforms/Android/CyrillicFallbackFontManager.cs`, Android 10 and later). The mockups
 show Latin text only.
+
+The mockups are in English. The app's text is in `Resources/Strings/AppResources.resx`
+(English), with a file per language beside it as each translation lands
+(`AppResources.uk.resx`, `AppResources.de.resx`). A mockup is not redrawn per language, but a
+screen is checked in each one, since German and Ukrainian run longer than English.
+
 Corners: 16 for fields, 20–22 for cards, full pills for buttons and chips.
 
 ## Dark mode
@@ -182,6 +188,10 @@ code and delete the line. An open question (rather than a decided difference) be
   what the code does, or add the difference to the list above.
 - To explore something bigger, sketch it in the claude.ai design artifact first, then copy
   the chosen screens here.
+- New text goes into `AppResources.resx`, never straight into XAML or C#, with a note for
+  the translator; `ResourceTests` fails until every language file has it too. A counted
+  phrase is one resource with a form per plural category (`one: {0} item | other: {0}
+  items`), as `Storage.Core/Localization/Plural.cs` describes.
 - The word is **location**, never "place", in the app and the mockups alike: "Locations",
   "New location", "Sub-location", "in: a location" (decided in
   [VOL-75](https://linear.app/melnyk/issue/VOL-75/decide-location-or-place)). Code names

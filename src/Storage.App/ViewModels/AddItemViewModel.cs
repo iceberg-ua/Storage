@@ -7,6 +7,7 @@ using Storage.Core.Models;
 using Storage.Core.Repositories;
 using Storage.Core.Services;
 using StorageLocation = Storage.Core.Models.Location;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.ViewModels;
 
@@ -82,7 +83,7 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
         get
         {
             if (SelectedLocation is null)
-                return "No location";
+                return AppResources.Common_NoLocation;
 
             return LocationPath.Of(SelectedLocation.Id, _locations.ToDictionary(l => l.Id));
         }
@@ -103,8 +104,8 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
     public string TagCountText => ItemTags.Count switch
     {
         0 => string.Empty,
-        _ when IsAtTagLimit => $"· {ItemTags.Count} of {MaxTagsPerItem}, the most for one item",
-        _ => $"· {ItemTags.Count} of {MaxTagsPerItem}"
+        _ when IsAtTagLimit => Loc.Format(AppResources.ItemForm_TagCountFull, ItemTags.Count, MaxTagsPerItem),
+        _ => Loc.Format(AppResources.ItemForm_TagCount, ItemTags.Count, MaxTagsPerItem)
     };
 
     [ObservableProperty]
@@ -120,7 +121,7 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
     private bool _isEditMode;
 
     [ObservableProperty]
-    private string _pageTitle = "New item";
+    private string _pageTitle = AppResources.Common_NewItem;
 
     // The photo strip, in display order. The first is the primary — the one the item
     // list shows — so ordering the set and choosing the primary are one gesture.
@@ -136,10 +137,10 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
     /// <summary>The line under the photo strip: how many, and what the heart means.</summary>
     public string PhotoCountText => Photos.Count switch
     {
-        0 => $"Up to {MaxPhotosPerItem} photos",
-        1 => $"1 of {MaxPhotosPerItem} photos",
-        _ when IsAtPhotoLimit => $"{Photos.Count} of {MaxPhotosPerItem} photos, the most for one item · the filled heart marks the main photo",
-        _ => $"{Photos.Count} of {MaxPhotosPerItem} photos · the filled heart marks the main photo"
+        0 => Loc.Format(AppResources.ItemForm_PhotosNone, MaxPhotosPerItem),
+        1 => Loc.Format(AppResources.ItemForm_PhotosOne, MaxPhotosPerItem),
+        _ when IsAtPhotoLimit => Loc.Format(AppResources.ItemForm_PhotosFull, Photos.Count, MaxPhotosPerItem),
+        _ => Loc.Format(AppResources.ItemForm_PhotosSome, Photos.Count, MaxPhotosPerItem)
     };
 
     public AddItemViewModel(
@@ -183,7 +184,7 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
         }
 
         IsEditMode = _itemId != 0;
-        PageTitle = IsEditMode ? "Edit item" : "New item";
+        PageTitle = IsEditMode ? AppResources.ItemForm_EditTitle : AppResources.Common_NewItem;
     }
 
     /// <summary>The location a new item starts in. Applied on the first load.</summary>
@@ -227,7 +228,7 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
             var item = await _itemRepository.GetByIdAsync(_itemId);
             if (item is null)
             {
-                await Shell.Current.DisplayAlertAsync(null, "This item no longer exists", "OK");
+                await Shell.Current.DisplayAlertAsync(null, AppResources.Item_Gone, AppResources.Common_OK);
                 await Shell.Current.GoToAsync("..");
                 return;
             }
@@ -259,10 +260,10 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
         try
         {
             var pick = await _placePicker.PickAsync(new PlacePickRequest(
-                "Choose a location",
+                AppResources.Pick_ChooseLocation,
                 string.IsNullOrWhiteSpace(Name) ? null : Name.Trim(),
                 SelectedLocation?.Id,
-                "Use {0}",
+                AppResources.Pick_Use,
                 AllowNone: true));
 
             if (pick is null)
@@ -278,7 +279,7 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
         catch (Exception ex)
         {
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't set the location", $"Try again in a moment.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.ItemForm_CouldNotSetLocation, $"{AppResources.Error_TryAgainInAMoment}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
         finally
         {
@@ -435,7 +436,7 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
         catch (Exception ex)
         {
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't import photo", $"Try a different image.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.Error_CouldNotImportPhoto, $"{AppResources.Error_TryDifferentImage}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
         finally
         {
@@ -467,7 +468,7 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
     {
         if (string.IsNullOrWhiteSpace(Name))
         {
-            NameError.Show("Please enter an item name");
+            NameError.Show(AppResources.ItemForm_NameRequired);
             return;
         }
 
@@ -489,7 +490,7 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
             var item = await _itemRepository.GetByIdAsync(_itemId);
             if (item is null)
             {
-                await Shell.Current.DisplayAlertAsync(null, "This item no longer exists", "OK");
+                await Shell.Current.DisplayAlertAsync(null, AppResources.Item_Gone, AppResources.Common_OK);
                 await Shell.Current.GoToAsync("..");
                 return;
             }
@@ -574,7 +575,7 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
             // backstop for a file that arrived anyway — and it is already written, so
             // dropping it on the floor would leak it until the next launch sweep.
             await _photoService.DeleteAsync(fileName);
-            await Shell.Current.DisplayAlertAsync("Too many photos", $"An item takes up to {MaxPhotosPerItem} photos.", "OK");
+            await Shell.Current.DisplayAlertAsync(AppResources.Photos_TooMany, Loc.Format(AppResources.Photos_Limit, MaxPhotosPerItem), AppResources.Common_OK);
             return;
         }
 

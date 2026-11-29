@@ -1,5 +1,6 @@
 using System.Windows.Input;
 using Storage.App.Controls;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.Views;
 
@@ -75,7 +76,7 @@ public partial class AppTabBar : ContentView
             icon.Weight = selected ? 2 : 1.8;
             label.SetAppThemeColor(Label.TextColorProperty, colour.Light, colour.Dark);
             label.FontFamily = selected ? "JakartaBold" : "JakartaSemiBold";
-            SemanticProperties.SetDescription(tab, selected ? $"{label.Text}, selected" : label.Text);
+            SemanticProperties.SetDescription(tab, selected ? Loc.Format(AppResources.Common_Selected, label.Text) : label.Text);
         }
     }
 

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:controls="clr-namespace:Storage.App.Controls"
              x:Class="Storage.App.Views.EditTagPage"
@@ -18,7 +19,7 @@
                                  IconWeight="2.4"
                                  Style="{StaticResource RoundIcon}"
                                  Command="{Binding CancelCommand}"
-                                 SemanticProperties.Description="Cancel" />
+                                 SemanticProperties.Description="{x:Static strings:AppResources.Common_Cancel}" />
             <Label Grid.Column="1"
                    Text="{Binding PageTitle}"
                    Style="{StaticResource Title}"
@@ -54,13 +55,13 @@
                 </Border>
 
                 <VerticalStackLayout Spacing="6">
-                    <Label Text="Name" Style="{StaticResource FieldLabel}" />
+                    <Label Text="{x:Static strings:AppResources.Common_Name}" Style="{StaticResource FieldLabel}" />
                     <Border Style="{StaticResource FieldSurface}">
                         <Entry Text="{Binding Name}"
-                               Placeholder="Camping, tools, winter…"
+                               Placeholder="{x:Static strings:AppResources.Tag_NamePlaceholder}"
                                MaxLength="50"
                                VerticalOptions="Center"
-                               SemanticProperties.Description="Name"
+                               SemanticProperties.Description="{x:Static strings:AppResources.Common_Name}"
                                controls:FocusRing.IsEnabled="True"
                                controls:FocusOnError.Message="{Binding NameError.Text}" />
                     </Border>
@@ -68,7 +69,7 @@
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="Colour" Style="{StaticResource FieldLabel}" />
+                    <Label Text="{x:Static strings:AppResources.Tag_Colour}" Style="{StaticResource FieldLabel}" />
 
                     <!-- Five across at any width: each swatch takes a fifth of the row and
                          sits in the middle of it, so ten make two even rows. Fixed palette
@@ -111,7 +112,7 @@
                         </BindableLayout.ItemTemplate>
                     </controls:ColumnsLayout>
 
-                    <Button Text="Custom colour…"
+                    <Button Text="{x:Static strings:AppResources.Tag_CustomColour}"
                             Style="{StaticResource SecondaryButton}"
                             FontSize="14"
                             HorizontalOptions="Start"
@@ -127,15 +128,15 @@
                             <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="4">
                                 <Label Grid.Row="0" Text="R" Style="{StaticResource StrongLabel}" VerticalOptions="Center" WidthRequest="20" />
                                 <Slider Grid.Row="0" Grid.Column="1" Minimum="0" Maximum="255" Value="{Binding Red}"
-                                        SemanticProperties.Description="Red" />
+                                        SemanticProperties.Description="{x:Static strings:AppResources.Colour_Red}" />
 
                                 <Label Grid.Row="1" Text="G" Style="{StaticResource StrongLabel}" VerticalOptions="Center" WidthRequest="20" />
                                 <Slider Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="255" Value="{Binding Green}"
-                                        SemanticProperties.Description="Green" />
+                                        SemanticProperties.Description="{x:Static strings:AppResources.Colour_Green}" />
 
                                 <Label Grid.Row="2" Text="B" Style="{StaticResource StrongLabel}" VerticalOptions="Center" WidthRequest="20" />
                                 <Slider Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="255" Value="{Binding Blue}"
-                                        SemanticProperties.Description="Blue" />
+                                        SemanticProperties.Description="{x:Static strings:AppResources.Colour_Blue}" />
                             </Grid>
                         </VerticalStackLayout>
                     </Border>
@@ -147,12 +148,12 @@
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                             <VerticalStackLayout Spacing="2" VerticalOptions="Center">
                                 <Label Text="{Binding UsageText}" Style="{StaticResource StrongLabel}" FontSize="15" />
-                                <Label Text="Renaming updates all of them"
+                                <Label Text="{x:Static strings:AppResources.Tag_RenamingUpdatesAll}"
                                        Style="{StaticResource Caption}"
                                        IsVisible="{Binding HasItems}" />
                             </VerticalStackLayout>
                             <controls:IconButton Grid.Column="1"
-                                    Text="Show items"
+                                    Text="{x:Static strings:AppResources.Tag_ShowItems}"
                                     Style="{StaticResource SoftPill}"
                                     HeightRequest="40"
                                     MinimumHeightRequest="40"
@@ -166,10 +167,10 @@
 
                     <!-- Text-only and well away from Save. -->
                     <controls:IconButton Glyph="{x:Static controls:Icons.Trash}"
-                                         Text="Delete tag"
+                                         Text="{x:Static strings:AppResources.Tag_Delete}"
                                          Style="{StaticResource DangerTextIcon}"
                                          Command="{Binding DeleteCommand}"
-                                         SemanticProperties.Description="Delete tag" />
+                                         SemanticProperties.Description="{x:Static strings:AppResources.Tag_Delete}" />
                 </VerticalStackLayout>
 
             </VerticalStackLayout>
@@ -177,7 +178,7 @@
 
         <Grid Grid.Row="2" Style="{StaticResource SaveBar}">
             <BoxView Style="{StaticResource SaveBarLine}" />
-            <Button Text="Save tag" Command="{Binding SaveTagCommand}" />
+            <Button Text="{x:Static strings:AppResources.Tag_Save}" Command="{Binding SaveTagCommand}" />
         </Grid>
 
     </Grid>

@@ -5,6 +5,7 @@
      sets Current and SnapCommand. -->
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:controls="clr-namespace:Storage.App.Controls"
              x:Class="Storage.App.Views.AppTabBar">
 
@@ -21,21 +22,21 @@
                  Color="{AppThemeBinding Light={StaticResource SurfaceSunken}, Dark={StaticResource SurfaceSunkenDark}}" />
 
         <VerticalStackLayout x:Name="HomeTab" Grid.Column="0" Spacing="4" VerticalOptions="Center"
-                             SemanticProperties.Description="Home">
+                             SemanticProperties.Description="{x:Static strings:AppResources.Tab_Home}">
             <VerticalStackLayout.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnTabTapped" CommandParameter="home" />
             </VerticalStackLayout.GestureRecognizers>
             <controls:Icon x:Name="HomeIcon" Glyph="{x:Static controls:Icons.Home}" Size="24" Weight="1.8" />
-            <Label x:Name="HomeLabel" Text="Home" FontSize="11" HorizontalOptions="Center" />
+            <Label x:Name="HomeLabel" Text="{x:Static strings:AppResources.Tab_Home}" FontSize="11" HorizontalOptions="Center" />
         </VerticalStackLayout>
 
         <VerticalStackLayout x:Name="LocationsTab" Grid.Column="1" Spacing="4" VerticalOptions="Center"
-                             SemanticProperties.Description="Locations">
+                             SemanticProperties.Description="{x:Static strings:AppResources.Tab_Locations}">
             <VerticalStackLayout.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnTabTapped" CommandParameter="locations" />
             </VerticalStackLayout.GestureRecognizers>
             <controls:Icon x:Name="LocationsIcon" Glyph="{x:Static controls:Icons.Places}" Size="24" Weight="1.8" />
-            <Label x:Name="LocationsLabel" Text="Locations" FontSize="11" HorizontalOptions="Center" />
+            <Label x:Name="LocationsLabel" Text="{x:Static strings:AppResources.Tab_Locations}" FontSize="11" HorizontalOptions="Center" />
         </VerticalStackLayout>
 
         <!-- The camera: a new item, from wherever you are. Ringed in the canvas colour so
@@ -56,25 +57,25 @@
                              VerticalOptions="Start"
                              HorizontalOptions="Center"
                              Shadow="{StaticResource AccentShadow}"
-                             SemanticProperties.Description="New item"
-                             SemanticProperties.Hint="Opens the camera" />
+                             SemanticProperties.Description="{x:Static strings:AppResources.Common_NewItem}"
+                             SemanticProperties.Hint="{x:Static strings:AppResources.Tab_OpensCamera}" />
 
         <VerticalStackLayout x:Name="TagsTab" Grid.Column="3" Spacing="4" VerticalOptions="Center"
-                             SemanticProperties.Description="Tags">
+                             SemanticProperties.Description="{x:Static strings:AppResources.Tab_Tags}">
             <VerticalStackLayout.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnTabTapped" CommandParameter="tags" />
             </VerticalStackLayout.GestureRecognizers>
             <controls:Icon x:Name="TagsIcon" Glyph="{x:Static controls:Icons.Tag}" Size="24" Weight="1.8" />
-            <Label x:Name="TagsLabel" Text="Tags" FontSize="11" HorizontalOptions="Center" />
+            <Label x:Name="TagsLabel" Text="{x:Static strings:AppResources.Tab_Tags}" FontSize="11" HorizontalOptions="Center" />
         </VerticalStackLayout>
 
         <VerticalStackLayout x:Name="FindTab" Grid.Column="4" Spacing="4" VerticalOptions="Center"
-                             SemanticProperties.Description="Find">
+                             SemanticProperties.Description="{x:Static strings:AppResources.Tab_Find}">
             <VerticalStackLayout.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnTabTapped" CommandParameter="find" />
             </VerticalStackLayout.GestureRecognizers>
             <controls:Icon x:Name="FindIcon" Glyph="{x:Static controls:Icons.Search}" Size="24" Weight="1.8" />
-            <Label x:Name="FindLabel" Text="Find" FontSize="11" HorizontalOptions="Center" />
+            <Label x:Name="FindLabel" Text="{x:Static strings:AppResources.Tab_Find}" FontSize="11" HorizontalOptions="Center" />
         </VerticalStackLayout>
     </Grid>
 

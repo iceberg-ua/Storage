@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's languages, for Android 13's per-app language setting (Settings › Apps ›
+     Storage › Language): one per AppResources*.resx file, added with its translation, so
+     none is offered before its text exists. ResourceTests checks the two match. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+</locale-config>

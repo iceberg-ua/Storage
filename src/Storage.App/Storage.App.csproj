@@ -26,6 +26,11 @@
 		     Revisit when a workload set ships a manifest at 10.0.60 or later. -->
 		<MauiVersion>10.0.60</MauiVersion>
 
+		<!-- English is the text in AppResources.resx. Only the app's own languages get
+		     satellite assemblies, not the dozens the packages ship. -->
+		<NeutralLanguage>en</NeutralLanguage>
+		<SatelliteResourceLanguages>en;uk;de</SatelliteResourceLanguages>
+
 		<!-- Display name -->
 		<ApplicationTitle>Storage.App</ApplicationTitle>
 
@@ -79,6 +84,22 @@
 		<!-- Starting CameraX at launch (MainApplication). Same reason; keep it on the version
 		     the camera package pulls in, or restore fails with a downgrade error. -->
 		<PackageReference Include="Xamarin.AndroidX.Camera.Lifecycle" Version="1.4.2.3" />
+	</ItemGroup>
+
+	<!-- The app's text, in English, with a file per language beside it (AppResources.uk.resx…).
+	     The build writes the AppResources class from it (into obj/), so there is no
+	     checked-in Designer.cs to keep in step and no Visual Studio step. Generator makes
+	     Visual Studio rebuild it on save rather than add its own ResXFileCodeGenerator,
+	     whose Designer.cs would be a second AppResources. -->
+	<ItemGroup>
+		<EmbeddedResource Update="Resources\Strings\AppResources.resx">
+			<Generator>MSBuild:Compile</Generator>
+			<StronglyTypedFileName>$(IntermediateOutputPath)AppResources.Designer.cs</StronglyTypedFileName>
+			<StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+			<StronglyTypedNamespace>Storage.App.Resources.Strings</StronglyTypedNamespace>
+			<StronglyTypedClassName>AppResources</StronglyTypedClassName>
+			<PublicClass>true</PublicClass>
+		</EmbeddedResource>
 	</ItemGroup>
 
 	<ItemGroup>

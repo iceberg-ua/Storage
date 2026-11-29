@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.ViewModels;
 
@@ -35,9 +36,9 @@ public partial class CreateViewModel : ObservableObject, IQueryAttributable
 
     public bool IsLocation => Kind == CreateKind.Location;
 
-    public string PageTitle => IsItem ? "New item" : "New location";
+    public string PageTitle => IsItem ? AppResources.Common_NewItem : AppResources.Common_NewLocation;
 
-    public string SaveText => IsItem ? "Save item" : "Save location";
+    public string SaveText => IsItem ? AppResources.ItemForm_Save : AppResources.LocationForm_Save;
 
     public CreateViewModel(AddItemViewModel item, AddLocationViewModel location)
     {
@@ -128,7 +129,7 @@ public partial class CreateViewModel : ObservableObject, IQueryAttributable
         {
             // Caught here because the page calls this from OnAppearing, an async void
             // handler, where an exception would take the app down.
-            await Shell.Current.DisplayAlertAsync("Couldn't open the form", $"Go back and try again.\n\n{ex.Message}".TrimEnd(), "OK");
+            await Shell.Current.DisplayAlertAsync(AppResources.Create_CouldNotOpen, $"{AppResources.Error_GoBackAndTryAgain}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
     }
 

@@ -1,6 +1,7 @@
 using Storage.Core.Models;
 using Storage.Core.Repositories;
 using Storage.Core.Services;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.Services;
 
@@ -37,7 +38,7 @@ public sealed class LocationDeletion
             // From a command, where an escaping exception would end the app. The delete is
             // one transaction, so a failure has changed nothing.
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't delete location", $"Nothing was changed. Try again.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.LocationDelete_CouldNotDelete, $"{AppResources.LocationDelete_NothingChanged}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
             return false;
         }
 
@@ -56,28 +57,29 @@ public sealed class LocationDeletion
         if (contents is null || contents.IsEmpty)
         {
             var confirmed = await Shell.Current.DisplayAlertAsync(
-                "Delete location", $"Delete '{name}'?", "Delete", "Cancel");
+                AppResources.Location_Delete, Loc.Format(AppResources.LocationDelete_Confirm, name),
+                AppResources.Common_Delete, AppResources.Common_Cancel);
             return confirmed ? false : null;
         }
 
         var everything = Describe(contents.Locations, contents.Items);
 
         var deleteContents = await CheckboxAlert.ShowAsync(
-            title: $"Delete '{name}'?",
+            title: Loc.Format(AppResources.LocationDelete_Confirm, name),
             message: WhereContentsGo(contents),
-            checkedMessage: $"Its {everything} will be deleted too, with their photos.",
-            checkboxLabel: "Delete everything inside it",
-            accept: "Delete",
-            cancel: "Cancel");
+            checkedMessage: Loc.Format(AppResources.LocationDelete_ContentsGoToo, everything),
+            checkboxLabel: AppResources.LocationDelete_EverythingInside,
+            accept: AppResources.Common_Delete,
+            cancel: AppResources.Common_Cancel);
 
         if (deleteContents != true)
             return deleteContents;
 
         var sure = await Shell.Current.DisplayAlertAsync(
-            "Delete everything?",
-            $"Are you sure you want to delete '{name}' and its {everything}? This can't be undone.",
-            "Delete all",
-            "Cancel");
+            AppResources.LocationDelete_SureTitle,
+            Loc.Format(AppResources.LocationDelete_SureBody, name, everything),
+            AppResources.LocationDelete_DeleteAll,
+            AppResources.Common_Cancel);
         return sure ? true : null;
     }
 
@@ -91,16 +93,16 @@ public sealed class LocationDeletion
 
         if (contents.Locations > 0)
         {
-            var destination = parent is null ? "the top level" : $"'{parent}'";
-            parts.Add($"Its {Count(contents.Locations, "location")} will move to {destination}.");
+            parts.Add(parent is null
+                ? Loc.Count(AppResources.LocationDelete_SubsToTopLevel, contents.Locations)
+                : Loc.Count(AppResources.LocationDelete_SubsToParent, contents.Locations, parent));
         }
 
         if (contents.DirectItems > 0)
         {
-            var items = contents.DirectItems == 1 ? "The item" : $"The {contents.DirectItems} items";
             parts.Add(parent is null
-                ? $"{items} directly in it will have no location."
-                : $"{items} directly in it will move to '{parent}'.");
+                ? Loc.Count(AppResources.LocationDelete_ItemsLoseLocation, contents.DirectItems)
+                : Loc.Count(AppResources.LocationDelete_ItemsToParent, contents.DirectItems, parent));
         }
 
         return string.Join(" ", parts);
@@ -108,10 +110,9 @@ public sealed class LocationDeletion
 
     private static string Describe(int locations, int items) => (locations, items) switch
     {
-        (0, _) => Count(items, "item"),
-        (_, 0) => Count(locations, "location"),
-        _ => $"{Count(locations, "location")} and {Count(items, "item")}"
+        (0, _) => Loc.Count(AppResources.Count_Items, items),
+        (_, 0) => Loc.Count(AppResources.Count_Locations, locations),
+        _ => Loc.Format(AppResources.LocationDelete_LocationsAndItems,
+            Loc.Count(AppResources.Count_Locations, locations), Loc.Count(AppResources.Count_Items, items))
     };
-
-    private static string Count(int n, string noun) => n == 1 ? $"1 {noun}" : $"{n} {noun}s";
 }

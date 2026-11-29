@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:controls="clr-namespace:Storage.App.Controls"
              xmlns:models="clr-namespace:Storage.Core.Models;assembly=Storage.Core"
@@ -23,7 +24,7 @@
                     IsVisible="{Binding HasPhoto}">
                 <Image Source="{Binding PhotoFileName, Converter={StaticResource PhotoSourceConverter}}"
                        Aspect="AspectFill"
-                       SemanticProperties.Description="{Binding Name, StringFormat='Photo of {0}'}" />
+                       SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Common_PhotoOf}}" />
             </Border>
 
             <!-- On a photo the discs turn see-through white, as in the mockup. -->
@@ -39,7 +40,7 @@
                                      Glyph="{x:Static controls:Icons.Back}"
                                      Style="{StaticResource RoundIcon}"
                                      Command="{Binding BackCommand}"
-                                     SemanticProperties.Description="Back">
+                                     SemanticProperties.Description="{x:Static strings:AppResources.Common_Back}">
                     <controls:IconButton.Triggers>
                         <DataTrigger TargetType="controls:IconButton" Binding="{Binding HasPhoto}" Value="True">
                             <Setter Property="BackgroundColor" Value="#EBFFFFFF" />
@@ -51,7 +52,7 @@
                                      Glyph="{x:Static controls:Icons.Search}"
                                      Style="{StaticResource RoundIcon}"
                                      Command="{Binding SearchCommand}"
-                                     SemanticProperties.Description="{Binding Name, StringFormat='Search in {0}'}">
+                                     SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Place_SearchIn}}">
                     <controls:IconButton.Triggers>
                         <DataTrigger TargetType="controls:IconButton" Binding="{Binding HasPhoto}" Value="True">
                             <Setter Property="BackgroundColor" Value="#EBFFFFFF" />
@@ -64,7 +65,7 @@
                                      IconFilled="True"
                                      Style="{StaticResource RoundIcon}"
                                      Command="{Binding ShowActionsCommand}"
-                                     SemanticProperties.Description="{Binding Name, StringFormat='Edit or delete {0}'}">
+                                     SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Place_EditOrDelete}}">
                     <controls:IconButton.Triggers>
                         <DataTrigger TargetType="controls:IconButton" Binding="{Binding HasPhoto}" Value="True">
                             <Setter Property="BackgroundColor" Value="#EBFFFFFF" />
@@ -92,7 +93,7 @@
                                    FontFamily="JakartaSemiBold"
                                    Padding="0,6"
                                    VerticalOptions="Center"
-                                   SemanticProperties.Description="{Binding Name, StringFormat='Go to {0}'}">
+                                   SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Common_GoTo}}">
                                 <Label.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlaceViewModel}}, Path=OpenCrumbCommand}"
                                                           CommandParameter="{Binding .}" />
@@ -125,7 +126,7 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:LocationSummary">
                         <Border Style="{StaticResource ChoiceChip}"
-                                SemanticProperties.Description="{Binding Location.Name, StringFormat='Open {0}'}">
+                                SemanticProperties.Description="{Binding Location.Name, StringFormat={x:Static strings:AppResources.Common_Open}}">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlaceViewModel}}, Path=OpenSubPlaceCommand}"
                                                       CommandParameter="{Binding .}" />
@@ -146,7 +147,7 @@
             </HorizontalStackLayout>
         </ScrollView>
 
-        <Label Text="Nothing stored here itself yet. Tap New item here to add something."
+        <Label Text="{x:Static strings:AppResources.Place_Empty}"
                Style="{StaticResource Caption}"
                HorizontalTextAlignment="Center"
                Margin="26,16"

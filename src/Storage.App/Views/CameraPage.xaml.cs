@@ -4,6 +4,7 @@ using Storage.App.Services;
 using Storage.App.ViewModels;
 using Storage.Core.Repositories;
 using Storage.Core.Services;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.Views;
 
@@ -191,12 +192,12 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             // "don't ask again" — at that point only app settings can undo it.
             if (Permissions.ShouldShowRationale<Permissions.Camera>())
             {
-                ShowMessage("Storage needs camera access to take photos.", offerGallery: true);
+                ShowMessage(AppResources.Camera_NeedsAccess, offerGallery: true);
             }
             else
             {
                 ShowMessage(
-                    "Camera access is turned off for Storage. Enable it in app settings to take photos.",
+                    AppResources.Camera_AccessOff,
                     offerGallery: true,
                     offerSettings: true);
             }
@@ -207,7 +208,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         var cameras = await Camera.GetAvailableCameras(CancellationToken.None);
         if (cameras.Count == 0)
         {
-            ShowMessage("No camera was found on this device.", offerGallery: true);
+            ShowMessage(AppResources.Camera_NoCamera, offerGallery: true);
             return;
         }
 
@@ -239,7 +240,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             if (!await WaitForHandlerAsync())
             {
                 ShowMessage(
-                    "The camera did not finish starting up. Go back and try again.",
+                    AppResources.Camera_DidNotStart,
                     offerGallery: true);
                 return;
             }
@@ -251,7 +252,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         {
             // A camera the previous owner has not finished releasing lands here. Say so
             // rather than letting it surface as an unhandled native crash.
-            ShowMessage($"The camera could not be opened.\n\n{ex.Message}", offerGallery: true);
+            ShowMessage($"{AppResources.Camera_CouldNotOpen}\n\n{ex.Message}", offerGallery: true);
         }
         finally
         {
@@ -341,7 +342,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
 
         if (_isSnap && IsSnapFull)
         {
-            await DisplayAlertAsync("That's the most for one item", $"An item takes up to {AddItemViewModel.MaxPhotosPerItem} photos. Tap Next to describe it.", "OK");
+            await DisplayAlertAsync(AppResources.Photos_MostForOneItem, Loc.Format(AppResources.Photos_LimitTapNext, AddItemViewModel.MaxPhotosPerItem), AppResources.Common_OK);
             return;
         }
 
@@ -351,7 +352,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         }
         catch (Exception ex)
         {
-            ShowMessage($"The camera could not take that photo.\n\n{ex.Message}", offerGallery: true);
+            ShowMessage($"{AppResources.Camera_CouldNotTake}\n\n{ex.Message}", offerGallery: true);
         }
     }
 
@@ -389,7 +390,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             return;
 
         Dispatcher.Dispatch(() =>
-            ShowMessage($"The camera could not take that photo.\n\n{e.FailureReason}", offerGallery: true));
+            ShowMessage($"{AppResources.Camera_CouldNotTake}\n\n{e.FailureReason}", offerGallery: true));
     }
 
     private void ShowReview()
@@ -427,7 +428,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         catch (Exception ex)
         {
             SetBusy(false);
-            await DisplayAlertAsync("Couldn't save photo", $"Try taking it again.\n\n{ex.Message}".TrimEnd(), "OK");
+            await DisplayAlertAsync(AppResources.Camera_CouldNotSave, $"{AppResources.Camera_TryTakingAgain}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
     }
 
@@ -435,7 +436,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     {
         if (_isSnap && IsSnapFull)
         {
-            await DisplayAlertAsync("That's the most for one item", $"An item takes up to {AddItemViewModel.MaxPhotosPerItem} photos.", "OK");
+            await DisplayAlertAsync(AppResources.Photos_MostForOneItem, Loc.Format(AppResources.Photos_Limit, AddItemViewModel.MaxPhotosPerItem), AppResources.Common_OK);
             return;
         }
 
@@ -477,7 +478,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync("Couldn't import photo", $"Try a different image.\n\n{ex.Message}".TrimEnd(), "OK");
+            await DisplayAlertAsync(AppResources.Error_CouldNotImportPhoto, $"{AppResources.Error_TryDifferentImage}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
             return false;
         }
         finally
@@ -516,8 +517,9 @@ public partial class CameraPage : ContentPage, IQueryAttributable
 
             if (_snapPhotos.Count > 0)
             {
-                var count = _snapPhotos.Count == 1 ? "the photo" : $"the {_snapPhotos.Count} photos";
-                if (!await DisplayAlertAsync("Discard the photos?", $"No item was made yet; {count} will be deleted.", "Discard", "Keep taking"))
+                if (!await DisplayAlertAsync(
+                        AppResources.Camera_DiscardTitle, Loc.Count(AppResources.Camera_DiscardBody, _snapPhotos.Count),
+                        AppResources.Camera_Discard, AppResources.Camera_KeepTaking))
                     return;
             }
 
@@ -578,7 +580,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync("Couldn't save photo", $"Try taking it again.\n\n{ex.Message}".TrimEnd(), "OK");
+            await DisplayAlertAsync(AppResources.Camera_CouldNotSave, $"{AppResources.Camera_TryTakingAgain}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
     }
 
@@ -602,7 +604,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         if (e.Parameter is not string fileName || _isClosing)
             return;
 
-        if (!await DisplayAlertAsync("Remove this photo?", "It will be deleted.", "Remove", "Keep"))
+        if (!await DisplayAlertAsync(AppResources.Camera_RemovePhotoTitle, AppResources.Camera_RemovePhotoBody, AppResources.Common_Remove, AppResources.Common_Keep))
             return;
 
         _snapPhotos.Remove(fileName);
@@ -614,7 +616,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     {
         _strip.Clear();
         for (var i = 0; i < _snapPhotos.Count; i++)
-            _strip.Add(new SnapThumb(_snapPhotos[i], $"Photo {i + 1} of {_snapPhotos.Count}{(i == 0 ? ", the main photo" : "")}. Double tap to remove it", IsPrimary: i == 0));
+            _strip.Add(new SnapThumb(_snapPhotos[i], Loc.Format(i == 0 ? AppResources.Camera_ThumbMain : AppResources.Camera_Thumb, i + 1, _snapPhotos.Count), IsPrimary: i == 0));
 
         UpdateSnapCount();
     }
@@ -622,10 +624,10 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     private void UpdateSnapCount()
     {
         var count = _snapPhotos.Count;
-        SnapCountLabel.Text = count == 0 ? string.Empty : $"{count} of {AddItemViewModel.MaxPhotosPerItem} photos";
+        SnapCountLabel.Text = count == 0 ? string.Empty : Loc.Format(AppResources.Camera_PhotoCount, count, AddItemViewModel.MaxPhotosPerItem);
         SemanticProperties.SetDescription(NextButton, count == 0
-            ? "Next: describe the item, without a photo"
-            : $"Next: describe the item, with {count} photo{(count == 1 ? "" : "s")}");
+            ? AppResources.Camera_NextNoPhoto
+            : Loc.Count(AppResources.Camera_NextWithPhotos, count));
     }
 
     // The picker covers this page, which stops the preview as it disappears; OnAppearing
@@ -639,7 +641,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         try
         {
             var pick = await _placePicker.PickAsync(new PlacePickRequest(
-                "Where does it go?", null, _snapLocationId, "Put it in {0}", AllowNone: true));
+                AppResources.Camera_WhereDoesItGo, null, _snapLocationId, AppResources.Common_PutItIn, AllowNone: true));
             if (pick is not null)
             {
                 _snapLocationId = pick.LocationId;
@@ -661,13 +663,13 @@ public partial class CameraPage : ContentPage, IQueryAttributable
                 _snapLocationId = null;
 
             var path = LocationPath.Of(_snapLocationId, byId);
-            PlaceLabel.Text = path.Length == 0 ? "No location" : $"Into {path}";
-            SemanticProperties.SetDescription(PlacePill, path.Length == 0 ? "Where it goes: no location. Change" : $"Where it goes: {path}. Change");
+            PlaceLabel.Text = path.Length == 0 ? AppResources.Common_NoLocation : Loc.Format(AppResources.Camera_Into, path);
+            SemanticProperties.SetDescription(PlacePill, path.Length == 0 ? AppResources.Camera_WhereNoLocation : Loc.Format(AppResources.Camera_Where, path));
         }
         catch (Exception)
         {
             // Only the label; the item can still be made, and the form shows the place too.
-            PlaceLabel.Text = "Choose where it goes";
+            PlaceLabel.Text = AppResources.Camera_ChooseWhere;
         }
     }
 
@@ -697,7 +699,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         catch (Exception ex)
         {
             _isClosing = false;
-            await DisplayAlertAsync("Couldn't open the item form", $"Try again.\n\n{ex.Message}".TrimEnd(), "OK");
+            await DisplayAlertAsync(AppResources.Camera_CouldNotOpenForm, $"{AppResources.Error_TryAgain}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
 
             // Back to whatever was showing: a camera that would not open stays a message.
             if (wasLive)

@@ -1,4 +1,5 @@
 using Storage.Core.Repositories;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.Services;
 
@@ -20,14 +21,13 @@ public sealed class TagDeletion
     {
         // The items keep existing, but the cascade is invisible from here, so the count
         // goes in the question.
-        var usage = itemCount switch
-        {
-            0 => "It is not on any items.",
-            1 => "It is on 1 item, and will be removed from it.",
-            var n => $"It is on {n} items, and will be removed from them."
-        };
+        var usage = itemCount == 0
+            ? AppResources.TagDelete_NotOnItems
+            : Loc.Count(AppResources.TagDelete_OnItems, itemCount);
 
-        if (!await Shell.Current.DisplayAlertAsync("Delete tag", $"Delete '{name}'? {usage}", "Delete", "Cancel"))
+        if (!await Shell.Current.DisplayAlertAsync(
+                AppResources.Tag_Delete, Loc.Format(AppResources.TagDelete_Confirm, name, usage),
+                AppResources.Common_Delete, AppResources.Common_Cancel))
             return false;
 
         try
@@ -38,7 +38,7 @@ public sealed class TagDeletion
         catch (Exception ex)
         {
             // From a command, where an escaping exception would end the app.
-            await Shell.Current.DisplayAlertAsync("Couldn't delete the tag", $"Try again.\n\n{ex.Message}".TrimEnd(), "OK");
+            await Shell.Current.DisplayAlertAsync(AppResources.TagDelete_CouldNotDelete, $"{AppResources.Error_TryAgain}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
             return false;
         }
     }

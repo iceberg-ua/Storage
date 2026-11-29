@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Storage.App.Services;
 using Storage.Core.Models;
 using Storage.Core.Repositories;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.ViewModels;
 
@@ -108,7 +109,7 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
             Crumbs = new ObservableCollection<PlaceCrumb>(
                 path.SkipLast(1)
                     .Select(l => new PlaceCrumb(l.Name, l.Id, IsFirst: false))
-                    .Prepend(new PlaceCrumb("Locations", null, IsFirst: true)));
+                    .Prepend(new PlaceCrumb(AppResources.Tab_Locations, null, IsFirst: true)));
 
             // Both read before either is shown, and the items set last with IsLoaded: the
             // "nothing stored here" line sits in the list's header, which on Android is
@@ -125,13 +126,13 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
             // The page calls this from OnAppearing, an async void handler, where an
             // exception would take the app down.
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't open this location", $"Go back and try again.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.Place_CouldNotOpen, $"{AppResources.Error_GoBackAndTryAgain}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
     }
 
     private static string FormatSummary(int itemCount, string? description)
     {
-        var items = itemCount == 1 ? "1\u00A0item" : $"{itemCount}\u00A0items";
+        var items = Loc.Count(AppResources.Count_Items, itemCount);
         return string.IsNullOrWhiteSpace(description) ? items : $"{items} · {description}";
     }
 
@@ -156,10 +157,10 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
     [RelayCommand]
     private async Task ShowActionsAsync()
     {
-        const string edit = "Edit";
-        const string delete = "Delete location";
+        var edit = AppResources.Common_Edit;
+        var delete = AppResources.Location_Delete;
 
-        var choice = await Shell.Current.DisplayActionSheetAsync(Name, "Cancel", delete, edit);
+        var choice = await Shell.Current.DisplayActionSheetAsync(Name, AppResources.Common_Cancel, delete, edit);
         if (choice == edit)
         {
             await Shell.Current.GoToAsync(Routes.EditLocation(LocationId));

@@ -1,4 +1,5 @@
 using Storage.App.ViewModels;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.Views;
 
@@ -18,7 +19,7 @@ public partial class PlacePage : ContentPage
         Header.BindingContext = _viewModel;
     }
 
-    private const string SubLocationText = "Sub-location";
+    private static string SubLocationText => AppResources.Place_SubLocation;
 
     // Sub-location's width with its label, measured while it has one.
     private double _subLocationWidth;

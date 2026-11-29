@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:controls="clr-namespace:Storage.App.Controls"
              x:Class="Storage.App.Views.PickPlacePage"
@@ -32,7 +33,7 @@
                                  Shadow="{x:Null}"
                                  VerticalOptions="Start"
                                  Command="{Binding CloseCommand}"
-                                 SemanticProperties.Description="Close without choosing" />
+                                 SemanticProperties.Description="{x:Static strings:AppResources.Pick_Close}" />
         </Grid>
 
         <Border Grid.Row="1" Style="{StaticResource FieldSurface}" StrokeShape="RoundRectangle 24" MinimumHeightRequest="48" Padding="16,0">
@@ -42,11 +43,11 @@
                                Color="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}" />
                 <Entry Grid.Column="1"
                        Text="{Binding SearchText}"
-                       Placeholder="Find a location"
+                       Placeholder="{x:Static strings:AppResources.Pick_SearchPlaceholder}"
                        FontSize="15"
                        ClearButtonVisibility="WhileEditing"
                        VerticalOptions="Center"
-                       SemanticProperties.Description="Find a location by name"
+                       SemanticProperties.Description="{x:Static strings:AppResources.Pick_SearchDescription}"
                        controls:FocusRing.IsEnabled="True" />
             </Grid>
         </Border>
@@ -72,12 +73,12 @@
                                Padding="0,8"
                                TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
                                VerticalOptions="Center"
-                               SemanticProperties.Description="{Binding Name, StringFormat='Go to {0}'}">
+                               SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Common_GoTo}}">
                             <Label.Triggers>
                                 <DataTrigger TargetType="Label" Binding="{Binding IsLast}" Value="True">
                                     <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}" />
                                     <!-- Where you are, not a link, so not "Go to". -->
-                                    <Setter Property="SemanticProperties.Description" Value="{Binding Name, StringFormat='{0}, where you are'}" />
+                                    <Setter Property="SemanticProperties.Description" Value="{Binding Name, StringFormat={x:Static strings:AppResources.Pick_WhereYouAre}}" />
                                 </DataTrigger>
                             </Label.Triggers>
                             <Label.GestureRecognizers>
@@ -127,7 +128,7 @@
                                           Padding="16,0,12,0"
                                           BackgroundColor="Transparent"
                                           SemanticProperties.Description="{Binding Description}"
-                                          SemanticProperties.Hint="Double tap to choose">
+                                          SemanticProperties.Hint="{x:Static strings:AppResources.Pick_DoubleTapToChoose}">
                                         <Grid.GestureRecognizers>
                                             <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PickPlaceViewModel}}, Path=SelectCommand}"
                                                                   CommandParameter="{Binding .}" />
@@ -172,7 +173,7 @@
                                                              HeightRequest="60"
                                                              Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PickPlaceViewModel}}, Path=OpenLevelCommand}"
                                                              CommandParameter="{Binding .}"
-                                                             SemanticProperties.Description="{Binding Name, StringFormat='Show what is inside {0}'}" />
+                                                             SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Pick_ShowInside}}" />
                                     </Grid>
                                 </Grid>
                             </DataTemplate>

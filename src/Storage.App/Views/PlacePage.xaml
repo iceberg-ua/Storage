@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:views="clr-namespace:Storage.App.Views"
              xmlns:controls="clr-namespace:Storage.App.Controls"
@@ -34,7 +35,7 @@
                         <Image Source="{Binding PrimaryPhotoFileName, Converter={StaticResource ThumbnailSourceConverter}}"
                                Aspect="AspectFill"
                                IsVisible="{Binding PrimaryPhotoFileName, Converter={StaticResource IsNotNullConverter}}"
-                               SemanticProperties.Description="{Binding Name, StringFormat='Photo of {0}'}" />
+                               SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Common_PhotoOf}}" />
 
                         <!-- Over the photo, so it carries its own white pill rather than
                              relying on whatever colour the photo happens to be there. -->
@@ -125,17 +126,17 @@
                 <controls:IconButton x:Name="NewItemButton"
                         Grid.Column="0"
                         Glyph="{x:Static controls:Icons.Camera}"
-                        Text="New item here"
+                        Text="{x:Static strings:AppResources.Place_NewItemHere}"
                         Style="{StaticResource PrimaryPill}"
                         Command="{Binding NewItemCommand}"
-                        SemanticProperties.Description="{Binding Name, StringFormat='New item in {0}: opens the camera'}" />
+                        SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Place_NewItemDescription}}" />
                 <controls:IconButton x:Name="SubLocationButton"
                         Grid.Column="1"
                         Glyph="{x:Static controls:Icons.PlaceInside}"
-                        Text="Sub-location"
+                        Text="{x:Static strings:AppResources.Place_SubLocation}"
                         Style="{StaticResource SurfacePill}"
                         Command="{Binding AddSubPlaceCommand}"
-                        SemanticProperties.Description="{Binding Name, StringFormat='New location inside {0}'}" />
+                        SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Place_SubLocationDescription}}" />
             </Grid>
         </Grid>
 
@@ -146,11 +147,11 @@
                              Padding="32"
                              Spacing="16"
                              VerticalOptions="Fill">
-            <Label Text="This location no longer exists"
+            <Label Text="{x:Static strings:AppResources.Place_Gone}"
                    Style="{StaticResource Title}"
                    HorizontalTextAlignment="Center"
                    Margin="0,120,0,0" />
-            <Button Text="Back"
+            <Button Text="{x:Static strings:AppResources.Common_Back}"
                     Style="{StaticResource SecondaryButton}"
                     Command="{Binding BackCommand}"
                     HorizontalOptions="Center" />

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:camera="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui.Camera"
              xmlns:views="clr-namespace:Storage.App.Views"
              xmlns:controls="clr-namespace:Storage.App.Controls"
@@ -8,7 +9,7 @@
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
              BackgroundColor="#0E0F0F"
-             Title="Take Photo">
+             Title="{x:Static strings:AppResources.Camera_TakePhoto}">
 
     <ContentPage.Resources>
         <!-- Controls on the camera's dark panel, so they carry their own contrast rather
@@ -96,10 +97,10 @@
                                      HorizontalOptions="Start"
                                      VerticalOptions="Center"
                                      Clicked="OnGalleryClicked"
-                                     SemanticProperties.Description="Choose from gallery" />
+                                     SemanticProperties.Description="{x:Static strings:AppResources.Camera_ChooseFromGallery}" />
 
                 <Border Grid.Column="1" Style="{StaticResource Shutter}" VerticalOptions="Center"
-                        SemanticProperties.Description="Take photo">
+                        SemanticProperties.Description="{x:Static strings:AppResources.Camera_TakePhoto}">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnShutterTapped" />
                     </Border.GestureRecognizers>
@@ -107,7 +108,7 @@
                 </Border>
 
                 <Button Grid.Column="2"
-                        Text="Cancel"
+                        Text="{x:Static strings:AppResources.Common_Cancel}"
                         Style="{StaticResource OverlayButton}"
                         HorizontalOptions="End"
                         VerticalOptions="Center"
@@ -127,7 +128,7 @@
                                      IconWeight="2.4"
                                      Style="{StaticResource PreviewIcon}"
                                      Clicked="OnCancelClicked"
-                                     SemanticProperties.Description="Close the camera" />
+                                     SemanticProperties.Description="{x:Static strings:AppResources.Camera_Close}" />
                 <Border x:Name="PlacePill"
                         Grid.Column="1"
                         HorizontalOptions="Center"
@@ -136,14 +137,14 @@
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 20"
                         BackgroundColor="#80000000"
-                        SemanticProperties.Hint="Opens the list of locations">
+                        SemanticProperties.Hint="{x:Static strings:AppResources.Common_OpensLocationList}">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnPlaceTapped" />
                     </Border.GestureRecognizers>
                     <HorizontalStackLayout Spacing="6" VerticalOptions="Center" AutomationProperties.IsInAccessibleTree="False">
                         <controls:Icon Glyph="{x:Static controls:Icons.Pin}" Size="15" Weight="2.2" Color="White" />
                         <Label x:Name="PlaceLabel"
-                               Text="No location"
+                               Text="{x:Static strings:AppResources.Common_NoLocation}"
                                TextColor="White"
                                FontFamily="JakartaBold"
                                FontSize="14"
@@ -226,9 +227,9 @@
                                          HorizontalOptions="Start"
                                          VerticalOptions="Center"
                                          Clicked="OnGalleryClicked"
-                                         SemanticProperties.Description="Add photos from the gallery" />
+                                         SemanticProperties.Description="{x:Static strings:AppResources.Camera_AddFromGallery}" />
                     <Border Grid.Column="1" Style="{StaticResource Shutter}"
-                            SemanticProperties.Description="Take photo">
+                            SemanticProperties.Description="{x:Static strings:AppResources.Camera_TakePhoto}">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnShutterTapped" />
                         </Border.GestureRecognizers>
@@ -236,7 +237,7 @@
                     </Border>
                     <controls:IconButton x:Name="NextButton"
                                          Grid.Column="2"
-                                         Text="Next"
+                                         Text="{x:Static strings:AppResources.Camera_Next}"
                                          Glyph="{x:Static controls:Icons.ChevronRight}"
                                          IsIconAfter="True"
                                          Style="{StaticResource PrimaryPill}"
@@ -262,11 +263,11 @@
                   VerticalOptions="End"
                   Padding="20,20,20,40">
                 <Button Grid.Column="0"
-                        Text="Retake"
+                        Text="{x:Static strings:AppResources.Camera_Retake}"
                         Style="{StaticResource OverlayButton}"
                         Clicked="OnRetakeClicked" />
                 <Button Grid.Column="1"
-                        Text="Use photo"
+                        Text="{x:Static strings:AppResources.Camera_UsePhoto}"
                         Clicked="OnUsePhotoClicked" />
             </Grid>
         </Grid>
@@ -282,19 +283,19 @@
                    FontSize="16"
                    HorizontalTextAlignment="Center" />
             <Button x:Name="GalleryFallbackButton"
-                    Text="Choose from gallery"
+                    Text="{x:Static strings:AppResources.Camera_ChooseFromGallery}"
                     IsVisible="False"
                     Clicked="OnGalleryClicked" />
             <Button x:Name="SettingsButton"
-                    Text="Open app settings"
+                    Text="{x:Static strings:AppResources.Camera_OpenSettings}"
                     IsVisible="False"
                     Clicked="OnSettingsClicked" />
             <!-- Snap only: a camera that cannot open must not stop a new item. -->
             <Button x:Name="ContinueButton"
-                    Text="Continue without the camera"
+                    Text="{x:Static strings:AppResources.Camera_ContinueWithout}"
                     IsVisible="False"
                     Clicked="OnNextClicked" />
-            <Button Text="Back"
+            <Button Text="{x:Static strings:AppResources.Common_Back}"
                     Style="{StaticResource OverlayButton}"
                     Clicked="OnCancelClicked" />
         </VerticalStackLayout>

@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Storage.App.Services;
 using Storage.Core.Models;
 using Storage.Core.Repositories;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.ViewModels;
 
@@ -18,7 +19,7 @@ public partial class PaletteSwatch : ObservableObject
 
     public required string Name { get; init; }
 
-    public string Description => IsSelected ? $"{Name}, selected" : Name;
+    public string Description => IsSelected ? Loc.Format(AppResources.Common_Selected, Name) : Name;
 }
 
 // Backs both "add" and "edit" for a tag. Shell passes an optional "tagId" query
@@ -46,7 +47,7 @@ public partial class EditTagViewModel : ObservableObject, IQueryAttributable
     private bool _isEditMode;
 
     [ObservableProperty]
-    private string _pageTitle = "New tag";
+    private string _pageTitle = AppResources.Tags_New;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(UsageText))]
@@ -56,15 +57,12 @@ public partial class EditTagViewModel : ObservableObject, IQueryAttributable
     public bool HasItems => ItemCount > 0;
 
     /// <summary>"Used by 21 items", on the card that leads to them.</summary>
-    public string UsageText => ItemCount switch
-    {
-        0 => "Not on any items yet",
-        1 => "Used by 1\u00A0item",
-        var n => $"Used by {n}\u00A0items"
-    };
+    public string UsageText => ItemCount == 0
+        ? AppResources.Tag_UsageNone
+        : Loc.Count(AppResources.Tag_Usage, ItemCount);
 
     /// <summary>What the preview chip says: the name as typed, or a stand-in while it is empty.</summary>
-    public string PreviewName => string.IsNullOrWhiteSpace(Name) ? "Tag name" : Name.Trim();
+    public string PreviewName => string.IsNullOrWhiteSpace(Name) ? AppResources.Tag_NamePreview : Name.Trim();
 
     [ObservableProperty]
     private string _selectedColor = TagPalette.Default;
@@ -103,7 +101,7 @@ public partial class EditTagViewModel : ObservableObject, IQueryAttributable
         }
 
         IsEditMode = _tagId != 0;
-        PageTitle = IsEditMode ? "Edit tag" : "New tag";
+        PageTitle = IsEditMode ? AppResources.Tag_EditTitle : AppResources.Tags_New;
     }
 
     [RelayCommand]
@@ -126,7 +124,7 @@ public partial class EditTagViewModel : ObservableObject, IQueryAttributable
             var tag = await _tagRepository.GetByIdAsync(_tagId);
             if (tag is null)
             {
-                await Shell.Current.DisplayAlertAsync(null, "This tag no longer exists", "OK");
+                await Shell.Current.DisplayAlertAsync(null, AppResources.Tag_Gone, AppResources.Common_OK);
                 await Shell.Current.GoToAsync("..");
                 return;
             }
@@ -145,7 +143,7 @@ public partial class EditTagViewModel : ObservableObject, IQueryAttributable
         }
 
         Swatches = new ObservableCollection<PaletteSwatch>(
-            TagPalette.Colors.Select((c, i) => new PaletteSwatch { Color = c, Name = TagPalette.Names[i] }));
+            TagPalette.Colors.Select((c, i) => new PaletteSwatch { Color = c, Name = AppResources.ResourceManager.GetString(TagPalette.NameKeys[i]) ?? TagPalette.NameKeys[i] }));
 
         MarkSelectedSwatch();
         SyncSlidersFromSelectedColor();
@@ -222,7 +220,7 @@ public partial class EditTagViewModel : ObservableObject, IQueryAttributable
 
         if (string.IsNullOrWhiteSpace(name))
         {
-            NameError.Show("Please enter a tag name");
+            NameError.Show(AppResources.Tag_NameRequired);
             return;
         }
 
@@ -238,7 +236,7 @@ public partial class EditTagViewModel : ObservableObject, IQueryAttributable
 
         if (nameTaken)
         {
-            NameError.Show($"A tag called '{name}' already exists (names ignore case)");
+            NameError.Show(Loc.Format(AppResources.Tag_NameTaken, name));
             return;
         }
 
@@ -247,7 +245,7 @@ public partial class EditTagViewModel : ObservableObject, IQueryAttributable
             var tag = await _tagRepository.GetByIdAsync(_tagId);
             if (tag is null)
             {
-                await Shell.Current.DisplayAlertAsync(null, "This tag no longer exists", "OK");
+                await Shell.Current.DisplayAlertAsync(null, AppResources.Tag_Gone, AppResources.Common_OK);
                 await Shell.Current.GoToAsync("..");
                 return;
             }

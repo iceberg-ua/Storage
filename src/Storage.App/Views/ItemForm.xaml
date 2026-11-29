@@ -3,6 +3,7 @@
      create page, which each put their own around it. Bound to an AddItemViewModel. -->
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:controls="clr-namespace:Storage.App.Controls"
              xmlns:models="clr-namespace:Storage.Core.Models;assembly=Storage.Core"
@@ -49,7 +50,7 @@
                                           HorizontalOptions="Start"
                                           VerticalOptions="End"
                                           BackgroundColor="Transparent"
-                                          SemanticProperties.Description="Make this the main photo">
+                                          SemanticProperties.Description="{x:Static strings:AppResources.ItemForm_MakeMainPhoto}">
                                         <Grid.GestureRecognizers>
                                             <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AddItemViewModel}}, Path=MakePrimaryCommand}"
                                                                   CommandParameter="{Binding .}" />
@@ -94,7 +95,7 @@
                                           HorizontalOptions="End"
                                           VerticalOptions="Start"
                                           BackgroundColor="Transparent"
-                                          SemanticProperties.Description="Remove this photo">
+                                          SemanticProperties.Description="{x:Static strings:AppResources.ItemForm_RemovePhoto}">
                                         <Grid.GestureRecognizers>
                                             <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AddItemViewModel}}, Path=RemovePhotoCommand}"
                                                                   CommandParameter="{Binding .}" />
@@ -130,7 +131,7 @@
                             Stroke="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}"
                             StrokeShape="RoundRectangle 18"
                             BackgroundColor="Transparent"
-                            SemanticProperties.Description="Take a photo">
+                            SemanticProperties.Description="{x:Static strings:AppResources.Common_TakeAPhoto}">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding TakePhotoCommand}" />
                         </Border.GestureRecognizers>
@@ -148,7 +149,7 @@
                             Stroke="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}"
                             StrokeShape="RoundRectangle 18"
                             BackgroundColor="Transparent"
-                            SemanticProperties.Description="Choose a photo from the gallery">
+                            SemanticProperties.Description="{x:Static strings:AppResources.Common_ChooseAPhoto}">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding ChooseFromGalleryCommand}" />
                         </Border.GestureRecognizers>
@@ -163,13 +164,13 @@
         </VerticalStackLayout>
 
         <VerticalStackLayout Spacing="6">
-            <Label Text="Name" Style="{StaticResource FieldLabel}" />
+            <Label Text="{x:Static strings:AppResources.Common_Name}" Style="{StaticResource FieldLabel}" />
             <Border Style="{StaticResource FieldSurface}">
                 <Entry Text="{Binding Name}"
-                       Placeholder="What is it?"
+                       Placeholder="{x:Static strings:AppResources.ItemForm_NamePlaceholder}"
                        MaxLength="200"
                        VerticalOptions="Center"
-                       SemanticProperties.Description="Name"
+                       SemanticProperties.Description="{x:Static strings:AppResources.Common_Name}"
                        controls:FocusRing.IsEnabled="True"
                        controls:FocusOnError.Message="{Binding NameError.Text}" />
             </Border>
@@ -185,17 +186,17 @@
               RowSpacing="16"
               SizeChanged="OnQuantityRowSizeChanged">
             <VerticalStackLayout x:Name="QuantityBlock" Spacing="6" SizeChanged="OnQuantityRowSizeChanged">
-                <Label Text="Quantity" Style="{StaticResource FieldLabel}" />
+                <Label Text="{x:Static strings:AppResources.Common_Quantity}" Style="{StaticResource FieldLabel}" />
                 <controls:NumericStepper Value="{Binding Quantity}" Minimum="1" />
             </VerticalStackLayout>
 
             <VerticalStackLayout x:Name="LocationBlock" Grid.Column="1" Spacing="6">
-                <Label Text="Location" Style="{StaticResource FieldLabel}" />
+                <Label Text="{x:Static strings:AppResources.Common_Location}" Style="{StaticResource FieldLabel}" />
                 <!-- Opens the place picker; shows the whole path of what was chosen. -->
                 <Border x:Name="LocationField"
                         Style="{StaticResource FieldSurface}"
-                        SemanticProperties.Description="{Binding SelectedLocationPath, StringFormat='Location: {0}. Change'}"
-                        SemanticProperties.Hint="Opens the list of locations">
+                        SemanticProperties.Description="{Binding SelectedLocationPath, StringFormat={x:Static strings:AppResources.ItemForm_LocationDescription}}"
+                        SemanticProperties.Hint="{x:Static strings:AppResources.Common_OpensLocationList}">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding PickLocationCommand}" />
                     </Border.GestureRecognizers>
@@ -229,7 +230,8 @@
             <Label Style="{StaticResource FieldLabel}">
                 <Label.FormattedText>
                     <FormattedString>
-                        <Span Text="Tags " />
+                        <Span Text="{x:Static strings:AppResources.Common_Tags}" />
+                        <Span Text=" " />
                         <Span Text="{Binding TagCountText}"
                               FontFamily="JakartaRegular"
                               TextColor="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}" />
@@ -253,7 +255,7 @@
                                         HeightRequest="34"
                                         StrokeShape="RoundRectangle 17"
                                         BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}"
-                                        SemanticProperties.Description="{Binding Name, StringFormat='Tag {0}. Double tap to remove it'}">
+                                        SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.ItemForm_TagChipDescription}}">
                                     <Border.GestureRecognizers>
                                         <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AddItemViewModel}}, Path=RemoveTagCommand}"
                                                               CommandParameter="{Binding .}" />
@@ -285,12 +287,12 @@
 
                     <!-- Hidden at the limit rather than greyed out: there is nothing to type. -->
                     <Entry Text="{Binding TagInput}"
-                           Placeholder="Add or create a tag"
+                           Placeholder="{x:Static strings:AppResources.ItemForm_AddTag}"
                            MaxLength="50"
                            ReturnType="Done"
                            IsVisible="{Binding CanAddMoreTags}"
                            ReturnCommand="{Binding AddTagCommand}"
-                           SemanticProperties.Description="Add or create a tag"
+                           SemanticProperties.Description="{x:Static strings:AppResources.ItemForm_AddTag}"
                            controls:FocusRing.IsEnabled="True" />
                 </VerticalStackLayout>
             </Border>
@@ -307,7 +309,7 @@
                                 Padding="12,0"
                                 HeightRequest="32"
                                 StrokeShape="RoundRectangle 16"
-                                SemanticProperties.Description="{Binding Name, StringFormat='Add tag {0}'}">
+                                SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.ItemForm_AddTagNamed}}">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AddItemViewModel}}, Path=SelectSuggestionCommand}"
                                                       CommandParameter="{Binding .}" />
@@ -327,8 +329,9 @@
             <Label Style="{StaticResource FieldLabel}">
                 <Label.FormattedText>
                     <FormattedString>
-                        <Span Text="Description " />
-                        <Span Text="· optional"
+                        <Span Text="{x:Static strings:AppResources.Common_Description}" />
+                        <Span Text=" " />
+                        <Span Text="{x:Static strings:AppResources.Common_Optional}"
                               FontFamily="JakartaRegular"
                               TextColor="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}" />
                     </FormattedString>
@@ -336,10 +339,10 @@
             </Label>
             <Border Style="{StaticResource FieldSurface}" Padding="12,4">
                 <Editor Text="{Binding Description}"
-                        Placeholder="Size, condition, anything that helps find it"
+                        Placeholder="{x:Static strings:AppResources.ItemForm_DescriptionPlaceholder}"
                         HeightRequest="88"
                         MaxLength="1000"
-                        SemanticProperties.Description="Description"
+                        SemanticProperties.Description="{x:Static strings:AppResources.Common_Description}"
                         controls:FocusRing.IsEnabled="True" />
             </Border>
         </VerticalStackLayout>
