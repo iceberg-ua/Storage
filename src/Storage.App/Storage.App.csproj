@@ -76,6 +76,9 @@
 		<!-- Reading the capture's EXIF orientation. Already in the graph via the camera
 		     package, but referenced directly because we call it directly. -->
 		<PackageReference Include="Xamarin.AndroidX.ExifInterface" Version="1.4.1.1" />
+		<!-- Starting CameraX at launch (MainApplication). Same reason; keep it on the version
+		     the camera package pulls in, or restore fails with a downgrade error. -->
+		<PackageReference Include="Xamarin.AndroidX.Camera.Lifecycle" Version="1.4.2.3" />
 	</ItemGroup>
 
 	<ItemGroup>
