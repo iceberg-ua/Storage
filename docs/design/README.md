@@ -7,7 +7,7 @@ claude.ai is a scratch space for trying ideas; whatever is chosen there is copie
 ## Viewing
 
 Open any file in `screens/` in a browser. Each is a 390 × 844 phone screen with inline styles
-and no scripts. Most buttons link to the screen they open, so `home.html` is a starting point;
+and no scripts, except `app-icon.html`, an 880 × 560 board showing the icon at its sizes. Most buttons link to the screen they open, so `home.html` is a starting point;
 a few lead nowhere (`href="#"`), such as "See all" on Home. The font
 (Plus Jakarta Sans) loads from Google Fonts, so offline the text falls back to the system font.
 
@@ -29,6 +29,7 @@ a few lead nowhere (`href="#"`), such as "See all" on Home. The font
 | `find-results.html` | `Views/FindPage.xaml`, with a search |
 | `tags.html` | `Views/TagsPage.xaml` |
 | `edit-tag.html` | `Views/EditTagPage.xaml` |
+| `app-icon.html` | `Resources/AppIcon/appicon.svg` (teal), `Resources/AppIcon/appiconfg.svg` (the mark), `Resources/Splash/splash.svg` (the same mark) |
 
 Three screens also have a dark-mode version, to review the dark theme against:
 `home-dark.html`, `location-dark.html` and `item-form-dark.html`. The other screens follow the
@@ -103,6 +104,25 @@ A new screen or component needs no dark mockup of its own as long as it uses the
 one when it does something the rules above don't cover, and update a `…-dark.html` whenever
 its light screen changes.
 
+## App icon
+
+The **Tile box**: an organiser box with a lid, its front split into four compartments, one
+of them full (the thing you found). It is the tile grid from the location cards, made into a
+box. One flat shape in one colour: the line under the lid and the three empty compartments
+are cut out, so whatever is behind shows through. That keeps every version the same drawing:
+
+- **App icon:** white on teal. `appiconfg.svg` is the mark, `appicon.svg` the teal behind it.
+  It is drawn on the 108-unit Android adaptive canvas, centred on (54,54), with every corner
+  within 33 units of the centre. That 66-unit circle is the safe zone: a device shows only the
+  central 72 units and masks them to a circle, squircle or square, and none of those masks cuts
+  into it. The mockup's previews crop to the same 72 units (`viewBox="18 18 72 72"`).
+- **Splash screen:** the same mark on the same teal (`splash.svg`), so the app opens on its
+  own icon. Android 12+ shows it in a circle too, so it relies on the same safe zone.
+- **Themed icon (Android 13+):** the same shape, tinted by the wallpaper.
+
+Sharp corners (radius 1.68 on the lid, 2.52 on the box, 1.26 on the compartments) and a thin
+lid are deliberate: they keep it a box, not an app-grid symbol.
+
 ## Known differences
 
 Where the app deliberately differs from the mockups. When one is settled, fix the mockup or the
@@ -116,6 +136,11 @@ code and delete the line. An open question (rather than a decided difference) be
 - **Confirmations are the system's dialogs.** Delete and discard questions, including the
   location delete with its "Delete everything inside it" checkbox (`Services/CheckboxAlert.cs`),
   are Android's native alert, which the mockups do not draw.
+
+**App icon** (`app-icon.html`)
+- No themed icon: on Android 13+ with themed icons on, the app keeps its teal icon, because
+  MAUI does not generate the monochrome layer
+  ([VOL-82](https://linear.app/melnyk/issue/VOL-82/themed-app-icon-for-android-13)).
 
 **Home** (`home.html`)
 - No settings button (there is no settings page yet).
