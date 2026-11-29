@@ -31,13 +31,17 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
 
     public int LocationId { get; private set; }
 
-    /// <summary>The items stored here itself, newest first; those in sub-locations are behind their chips.</summary>
+    /// <summary>The items stored here itself, newest first; those in sub-locations are behind their tiles.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasNoItems))]
+    [NotifyPropertyChangedFor(nameof(HasItems))]
     private ObservableCollection<Item> _items = [];
 
     /// <summary>Loaded, and nothing stored here itself; not before the first load, so it does not flash by.</summary>
     public bool HasNoItems => IsLoaded && Items.Count == 0;
+
+    /// <summary>Shows the "Items" heading, which an empty location does without.</summary>
+    public bool HasItems => Items.Count > 0;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasNoItems))]
@@ -60,8 +64,12 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
     [ObservableProperty]
     private string _summary = string.Empty;
 
+    /// <summary>The locations directly inside this one, as tiles like Home's cards.</summary>
     [ObservableProperty]
-    private ObservableCollection<LocationSummary> _subPlaces = [];
+    [NotifyPropertyChangedFor(nameof(HasSubPlaces))]
+    private ObservableCollection<PlaceTile> _subPlaces = [];
+
+    public bool HasSubPlaces => SubPlaces.Count > 0;
 
     /// <summary>
     /// The location was deleted while this page was underneath another one. The page says
@@ -115,8 +123,8 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
             // "nothing stored here" line sits in the list's header, which on Android is
             // measured when the list is rebuilt, so it must change in that same step.
             var items = await _itemRepository.GetByLocationIdAsync(LocationId);
-            SubPlaces = new ObservableCollection<LocationSummary>(
-                await _locationRepository.GetChildSummariesAsync(LocationId));
+            SubPlaces = new ObservableCollection<PlaceTile>(
+                (await _locationRepository.GetChildCardsAsync(LocationId)).Select(c => new PlaceTile(c)));
             IsLoaded = true;
             Items = new ObservableCollection<Item>(items);
             Summary = FormatSummary(Items.Count, location.Description);
@@ -137,8 +145,8 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
     }
 
     [RelayCommand]
-    private Task OpenSubPlaceAsync(LocationSummary subPlace) =>
-        Shell.Current.GoToAsync(Routes.Place(subPlace.Location.Id));
+    private Task OpenSubPlaceAsync(PlaceTile subPlace) =>
+        Shell.Current.GoToAsync(Routes.Place(subPlace.LocationId));
 
     [RelayCommand]
     private Task OpenCrumbAsync(PlaceCrumb crumb) => PlaceNavigation.ShowAsync(crumb.LocationId);

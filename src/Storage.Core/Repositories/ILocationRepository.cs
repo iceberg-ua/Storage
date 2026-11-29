@@ -10,15 +10,15 @@ public interface ILocationRepository
     Task<IEnumerable<Location>> GetChildrenAsync(int parentId);
 
     /// <summary>
-    /// The locations directly under <paramref name="parentId"/>, each with its item
-    /// count, in name order ignoring case.
-    /// </summary>
-    Task<IReadOnlyList<LocationSummary>> GetChildSummariesAsync(int parentId);
-
-    /// <summary>
     /// Every top-level location as a <see cref="PlaceCard"/>, in name order ignoring case.
     /// </summary>
     Task<IReadOnlyList<PlaceCard>> GetTopLevelCardsAsync();
+
+    /// <summary>
+    /// The locations directly under <paramref name="parentId"/> as <see cref="PlaceCard"/>s,
+    /// counted and pictured the same way as the top-level ones, in name order ignoring case.
+    /// </summary>
+    Task<IReadOnlyList<PlaceCard>> GetChildCardsAsync(int parentId);
 
     /// <summary>How many locations there are, at every level.</summary>
     Task<int> CountAsync();

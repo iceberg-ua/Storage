@@ -4,9 +4,9 @@ using Storage.App.Resources.Strings;
 namespace Storage.App.ViewModels;
 
 /// <summary>
-/// A <see cref="PlaceCard"/> shaped for the cover and caption that Home and the
-/// Locations tab draw: the location's own photo when it has one, else a 2×2 mosaic of
-/// item photos from inside it, else a plain placeholder.
+/// A <see cref="PlaceCard"/> shaped for the cover and caption that Home, the
+/// Locations tab and a location's page draw: the location's own photo when it has one,
+/// else a 2×2 mosaic of item photos from inside it, else a plain placeholder.
 /// </summary>
 public sealed class PlaceTile
 {

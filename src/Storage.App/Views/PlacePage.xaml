@@ -87,7 +87,7 @@
     <Grid>
 
         <!-- Items stored here, two to a row, under the header. The locations inside this
-             one are the header's chips. The wrapper hides it and the buttons over it,
+             one are the header's tiles. The wrapper hides it and the buttons over it,
              rather than just covering them, while the location is missing, so a screen
              reader does not reach them underneath the message. -->
         <Grid IsVisible="{Binding IsMissing, Converter={StaticResource InvertedBoolConverter}}">

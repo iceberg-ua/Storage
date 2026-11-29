@@ -713,7 +713,7 @@ public class RepositoryTests : IDisposable
     }
 
     [Fact]
-    public async Task ChildSummariesCountOnlyWhatIsDirectlyInside()
+    public async Task ChildCardsAreTheDirectChildrenCountedThroughEveryLevelBelow()
     {
         var locationRepo = new LocationRepository(_db);
         var itemRepo = new ItemRepository(_db);
@@ -721,23 +721,63 @@ public class RepositoryTests : IDisposable
         var garage = await locationRepo.AddAsync(new Location { Name = "Garage" });
         var shelf = await locationRepo.AddAsync(new Location { Name = "Shelf 2", ParentId = garage.Id });
         var bin = await locationRepo.AddAsync(new Location { Name = "Bin A", ParentId = shelf.Id });
+        await locationRepo.AddAsync(new Location { Name = "Box", ParentId = shelf.Id });
         await locationRepo.AddAsync(new Location { Name = "Bench", ParentId = garage.Id });
+        var attic = await locationRepo.AddAsync(new Location { Name = "Attic" });
 
         await itemRepo.AddAsync(new Item { Name = "Tyres", LocationId = shelf.Id });
         await itemRepo.AddAsync(new Item { Name = "Pump", LocationId = shelf.Id });
         await itemRepo.AddAsync(new Item { Name = "Cable", LocationId = bin.Id });
         await itemRepo.AddAsync(new Item { Name = "Drill", LocationId = garage.Id });
+        await itemRepo.AddAsync(new Item { Name = "Trunk", LocationId = attic.Id });
 
-        var summaries = await locationRepo.GetChildSummariesAsync(garage.Id);
+        var cards = await locationRepo.GetChildCardsAsync(garage.Id);
 
-        // The bin's cable is not counted on the shelf, nor the garage's drill on either.
-        Assert.Collection(summaries,
-            s => Assert.Equal(("Bench", 0), (s.Location.Name, s.ItemCount)),
-            s => Assert.Equal(("Shelf 2", 2), (s.Location.Name, s.ItemCount)));
+        // Only the garage's own children, not the bin a level further down. The shelf
+        // counts the bin's cable, as Home's cards count everything below them; the
+        // garage's drill is on neither.
+        Assert.Collection(cards,
+            c => Assert.Equal(("Bench", 0, 0), (c.Location.Name, c.ItemCount, c.ChildCount)),
+            c => Assert.Equal(("Shelf 2", 3, 2), (c.Location.Name, c.ItemCount, c.ChildCount)));
     }
 
     [Fact]
-    public async Task ChildSummariesSortIgnoringCase()
+    public async Task ChildCardsTakeTheNewestFourPrimaryPhotosFromBelowEachChild()
+    {
+        var locationRepo = new LocationRepository(_db);
+        var itemRepo = new ItemRepository(_db);
+
+        var garage = await locationRepo.AddAsync(new Location { Name = "Garage" });
+        var shelf = await locationRepo.AddAsync(new Location { Name = "Shelf", ParentId = garage.Id });
+        var bin = await locationRepo.AddAsync(new Location { Name = "Bin", ParentId = shelf.Id });
+        var bench = await locationRepo.AddAsync(new Location { Name = "Bench", ParentId = garage.Id });
+
+        // AddAsync stamps CreatedAt itself, so "newest" is the order they are added in.
+        for (var i = 0; i < 5; i++)
+        {
+            var item = await itemRepo.AddAsync(new Item
+            {
+                Name = $"Thing {i}",
+                LocationId = i % 2 == 0 ? shelf.Id : bin.Id
+            });
+            await itemRepo.SetItemPhotosAsync(item.Id, [$"thing{i}.jpg", $"thing{i}-back.jpg"]);
+        }
+        // Stored in the garage itself, so it belongs to no child's cover.
+        var drill = await itemRepo.AddAsync(new Item { Name = "Drill", LocationId = garage.Id });
+        await itemRepo.SetItemPhotosAsync(drill.Id, ["drill.jpg"]);
+        var saw = await itemRepo.AddAsync(new Item { Name = "Saw", LocationId = bench.Id });
+        await itemRepo.SetItemPhotosAsync(saw.Id, ["saw.jpg"]);
+
+        var cards = await locationRepo.GetChildCardsAsync(garage.Id);
+
+        Assert.Equal(
+            ["thing4.jpg", "thing3.jpg", "thing2.jpg", "thing1.jpg"],
+            cards.Single(c => c.Location.Id == shelf.Id).ItemPhotos);
+        Assert.Equal(["saw.jpg"], cards.Single(c => c.Location.Id == bench.Id).ItemPhotos);
+    }
+
+    [Fact]
+    public async Task ChildCardsSortIgnoringCaseAndAreEmptyWithoutChildren()
     {
         var locationRepo = new LocationRepository(_db);
 
@@ -746,10 +786,12 @@ public class RepositoryTests : IDisposable
         await locationRepo.AddAsync(new Location { Name = "bin", ParentId = garage.Id });
         await locationRepo.AddAsync(new Location { Name = "Ящик", ParentId = garage.Id });
         await locationRepo.AddAsync(new Location { Name = "ящик малий", ParentId = garage.Id });
+        var attic = await locationRepo.AddAsync(new Location { Name = "Attic" });
 
-        var summaries = await locationRepo.GetChildSummariesAsync(garage.Id);
+        var cards = await locationRepo.GetChildCardsAsync(garage.Id);
 
-        Assert.Equal(["bin", "Shelf", "Ящик", "ящик малий"], summaries.Select(s => s.Location.Name));
+        Assert.Equal(["bin", "Shelf", "Ящик", "ящик малий"], cards.Select(c => c.Location.Name));
+        Assert.Empty(await locationRepo.GetChildCardsAsync(attic.Id));
     }
 
     [Fact]

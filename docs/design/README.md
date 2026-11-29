@@ -127,15 +127,12 @@ code and delete the line. An open question (rather than a decided difference) be
 - The header has ⋯ (edit, delete) where the mockup has a pencil.
 - The path above the name is the whole way down ("Locations › Garage"), each step tappable;
   the mockup shows only the parent.
-- **Not built yet:** the mockup shows the locations inside as preview tiles (photo, or a
-  mosaic of item photos, with name and count) in one row that scrolls sideways, under a
-  "Locations inside" heading. The app still shows them as text chips with a count.
+- The row of locations inside stops at the list's edge, 14 dp short of the screen's; the
+  mockup runs it to the screen's edge. The list has that margin, and the row is its header.
 - The main floating button reads "New item here", not "Snap into Garage". When both labels
   don't fit (under about 394 dp wide, or with large text), Sub-location shows only its icon,
   as a round button.
-- **Not built yet:** the mockup heads the items with "Items" and their count; the app has no
-  heading above them.
-- Tiles show tag dots but not the sub-location name, and hide ×1.
+- Item tiles show tag dots but not the sub-location name, and hide ×1.
 - With a photo, the app shows it as a rounded card under the header, not full-bleed under a
   sheet.
 
