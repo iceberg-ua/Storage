@@ -32,17 +32,19 @@ public partial class EditTagPage : ContentPage
             Dispatcher.Dispatch(ArrangeUsageRow);
     }
 
-    // "Used by 7 items" sits beside Show items. With large text, or in Ukrainian or German
-    // where both run longer, the count was squeezed into a column a word wide ("Є на / 7
+    // "Used by 7 items" sits beside Show items. With large text, or in a language where
+    // both run longer, the count was squeezed into a column a word wide ("Є на / 7
     // пред / метах"). Then the button goes under it, at its own width.
     private void ArrangeUsageRow()
     {
         if (UsageRow.Width <= 0)
             return;
 
-        var button = ShowItemsButton.Measure(double.PositiveInfinity, double.PositiveInfinity).Width;
-        var needed = UsageLabel.Measure(double.PositiveInfinity, double.PositiveInfinity).Width;
-        var stacked = ShowItemsButton.IsVisible && needed > UsageRow.Width - button - 12;
+        var button = NaturalWidth(ShowItemsButton);
+        var needed = NaturalWidth(UsageLabel);
+        // A pixel of slack: a label exactly as wide as its column can still wrap its last
+        // word once the widths are rounded.
+        var stacked = ShowItemsButton.IsVisible && needed > UsageRow.Width - button - 12 - 1;
         if (stacked == _usageStacked)
             return;
         _usageStacked = stacked;
@@ -55,5 +57,15 @@ public partial class EditTagPage : ContentPage
         Grid.SetRow(ShowItemsButton, stacked ? 1 : 0);
         Grid.SetColumn(ShowItemsButton, stacked ? 0 : 1);
         ShowItemsButton.HorizontalOptions = stacked ? LayoutOptions.Start : LayoutOptions.Fill;
+    }
+
+    // Measured at no width limit, then the cached measure dropped: Android's text view
+    // keeps the one-line layout this builds, and the label could then draw on one clipped
+    // line at very large text even after the row stacks.
+    private static double NaturalWidth(View view)
+    {
+        var width = view.Measure(double.PositiveInfinity, double.PositiveInfinity).Width;
+        ((IView)view).InvalidateMeasure();
+        return width;
     }
 }
