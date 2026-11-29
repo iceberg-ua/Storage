@@ -20,6 +20,12 @@ public class HexToTextColorConverter : IValueConverter
         if (string.IsNullOrWhiteSpace(hex))
             hex = TagPalette.Default;
 
+        // The palette's own colours always carry white, as every mockup draws them. Orange
+        // is light enough that the test below would pick black for it, unlike its chip
+        // anywhere in the design.
+        if (TagPalette.Colors.Contains(hex, StringComparer.OrdinalIgnoreCase))
+            return Colors.White;
+
         Color color;
         try
         {

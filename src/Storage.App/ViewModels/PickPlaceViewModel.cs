@@ -63,6 +63,7 @@ public partial class PickPlaceViewModel : ObservableObject
 
     private Dictionary<int, StorageLocation> _byId = [];
     private ILookup<int?, StorageLocation> _children = Array.Empty<StorageLocation>().ToLookup(l => l.ParentId);
+    private IReadOnlyDictionary<int, int> _itemCounts = new Dictionary<int, int>();
     private bool _isLoaded;
 
     // The level on show; null is the top.
@@ -135,6 +136,7 @@ public partial class PickPlaceViewModel : ObservableObject
             _children = all
                 .OrderBy(l => l.Name, StringComparer.CurrentCultureIgnoreCase)
                 .ToLookup(l => l.ParentId);
+            _itemCounts = await _locationRepository.GetItemCountsAsync();
         }
         catch (Exception ex)
         {
@@ -279,16 +281,10 @@ public partial class PickPlaceViewModel : ObservableObject
             isSelected: _hasSelection && _selectedId == id);
     }
 
-    private string ChildMeta(int id)
-    {
-        var inside = _children[id].Count();
-        return inside switch
-        {
-            0 => "Nothing inside",
-            1 => "1 location inside",
-            _ => $"{inside} locations inside"
-        };
-    }
+    // "7 items", "9 items · 2 sub-locations", as in the mockup: what is in it, which is
+    // how you recognise the right shelf, then what more there is to open.
+    private string ChildMeta(int id) =>
+        LocationCounts.Describe(_itemCounts.GetValueOrDefault(id), _children[id].Count()) ?? "Empty";
 
     private IEnumerable<PlaceCrumb> LevelCrumbs()
     {

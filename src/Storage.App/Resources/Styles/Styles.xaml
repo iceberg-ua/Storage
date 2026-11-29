@@ -184,19 +184,6 @@
         <Setter Property="IconSize" Value="18" />
     </Style>
 
-    <!-- A Button on a white disc, for the text glyphs − and + of a stepper. Same
-         SemanticProperties.Description rule as the icon buttons. -->
-    <Style TargetType="Button" x:Key="RoundIconButton" BasedOn="{StaticResource BaseButton}">
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}" />
-        <Setter Property="FontSize" Value="18" />
-        <Setter Property="WidthRequest" Value="44" />
-        <Setter Property="HeightRequest" Value="44" />
-        <Setter Property="MinimumHeightRequest" Value="44" />
-        <Setter Property="CornerRadius" Value="22" />
-        <Setter Property="Padding" Value="0" />
-    </Style>
-
     <!-- ===== Containers ===== -->
 
     <!-- A white card on the canvas: place cards, search rows, form groups. -->
@@ -227,15 +214,20 @@
         <Setter Property="MinimumHeightRequest" Value="52" />
     </Style>
 
-    <!-- The strip Save sits in at the foot of a form: canvas, with a hairline on top.
-         The stroke goes all round, so the margin pushes its sides and bottom off screen. -->
-    <Style TargetType="Border" x:Key="SaveBar">
+    <!-- The strip Save sits in at the foot of a form: canvas, with a hairline on top. A
+         grid holding SaveBarLine and the button: a Border's stroke goes all round, and
+         pushing three sides of it off screen with a negative margin still left them
+         showing at the edges. -->
+    <Style TargetType="Grid" x:Key="SaveBar">
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Canvas}, Dark={StaticResource CanvasDark}}" />
-        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Hairline}, Dark={StaticResource HairlineDark}}" />
-        <Setter Property="StrokeThickness" Value="1" />
-        <Setter Property="StrokeShape" Value="Rectangle" />
-        <Setter Property="Margin" Value="-1,0,-1,-1" />
-        <Setter Property="Padding" Value="21,12,21,20" />
+        <Setter Property="Padding" Value="20,12,20,20" />
+    </Style>
+
+    <Style TargetType="BoxView" x:Key="SaveBarLine">
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Hairline}, Dark={StaticResource HairlineDark}}" />
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="VerticalOptions" Value="Start" />
+        <Setter Property="Margin" Value="-20,-12,-20,0" />
     </Style>
 
     <!-- The grey track behind a two- or three-way switch (Item | Place, Items | Places). -->

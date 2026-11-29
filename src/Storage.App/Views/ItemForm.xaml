@@ -21,7 +21,10 @@
                         Margin="0,-6,-20,0">
                 <HorizontalStackLayout Spacing="4" Padding="0,0,20,0">
 
-                    <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Photos}" Spacing="4">
+                    <!-- Hidden when empty, so it takes no spacing slot before the add tiles. -->
+                    <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Photos}"
+                                           Spacing="4"
+                                           IsVisible="{Binding Photos.Count, Converter={StaticResource CountToBoolConverter}}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:PhotoSlot">
                                 <!-- 90 square with the photo at 84 in its lower left, so the
@@ -234,38 +237,41 @@
                                 IsVisible="{Binding ItemTags.Count, Converter={StaticResource CountToBoolConverter}}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="models:Tag">
-                                <Border Style="{StaticResource Chip}"
-                                        Margin="0,0,8,8"
-                                        Padding="12,0,5,0"
-                                        HeightRequest="34"
-                                        StrokeShape="RoundRectangle 17"
-                                        BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}"
-                                        SemanticProperties.Description="{Binding Name, StringFormat='Tag {0}. Double tap to remove it'}">
-                                    <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AddItemViewModel}}, Path=RemoveTagCommand}"
-                                                              CommandParameter="{Binding .}" />
-                                    </Border.GestureRecognizers>
-                                    <!-- Text follows the background: a custom colour can be
-                                         any brightness, so white is not always readable. -->
-                                    <HorizontalStackLayout Spacing="4" AutomationProperties.IsInAccessibleTree="False">
-                                        <Label Text="{Binding Name}"
-                                               FontFamily="JakartaBold"
-                                               FontSize="14"
-                                               VerticalOptions="Center"
-                                               TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
-                                        <Border WidthRequest="24"
-                                                HeightRequest="24"
-                                                VerticalOptions="Center"
-                                                StrokeThickness="0"
-                                                StrokeShape="RoundRectangle 12"
-                                                BackgroundColor="#33FFFFFF">
-                                            <controls:Icon Glyph="{x:Static controls:Icons.Close}"
-                                                           Size="10"
-                                                           Weight="3.5"
-                                                           Color="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
-                                        </Border>
-                                    </HorizontalStackLayout>
-                                </Border>
+                                <!-- Padding, not the chip's Margin: FlexLayout on Android counts a
+                                     child's margin twice, which doubled the 8 dp gap. -->
+                                <ContentView Padding="0,0,8,8">
+                                    <Border Style="{StaticResource Chip}"
+                                            Padding="12,0,5,0"
+                                            HeightRequest="34"
+                                            StrokeShape="RoundRectangle 17"
+                                            BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}"
+                                            SemanticProperties.Description="{Binding Name, StringFormat='Tag {0}. Double tap to remove it'}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AddItemViewModel}}, Path=RemoveTagCommand}"
+                                                                  CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <!-- Text follows the background: a custom colour can be
+                                             any brightness, so white is not always readable. -->
+                                        <HorizontalStackLayout Spacing="4" AutomationProperties.IsInAccessibleTree="False">
+                                            <Label Text="{Binding Name}"
+                                                   FontFamily="JakartaBold"
+                                                   FontSize="14"
+                                                   VerticalOptions="Center"
+                                                   TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
+                                            <Border WidthRequest="24"
+                                                    HeightRequest="24"
+                                                    VerticalOptions="Center"
+                                                    StrokeThickness="0"
+                                                    StrokeShape="RoundRectangle 12"
+                                                    BackgroundColor="#33FFFFFF">
+                                                <controls:Icon Glyph="{x:Static controls:Icons.Close}"
+                                                               Size="10"
+                                                               Weight="3.5"
+                                                               Color="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
+                                            </Border>
+                                        </HorizontalStackLayout>
+                                    </Border>
+                                </ContentView>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </FlexLayout>
@@ -290,22 +296,25 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:Tag">
                         <!-- A white pill with a hairline, as "+ Tools" in the mockup. -->
-                        <Border Style="{StaticResource ChoiceChip}"
-                                Margin="0,0,8,8"
-                                Padding="12,0"
-                                HeightRequest="32"
-                                StrokeShape="RoundRectangle 16"
-                                SemanticProperties.Description="{Binding Name, StringFormat='Add tag {0}'}">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AddItemViewModel}}, Path=SelectSuggestionCommand}"
-                                                      CommandParameter="{Binding .}" />
-                            </Border.GestureRecognizers>
-                            <Label Text="{Binding Name, StringFormat='+ {0}'}"
-                                   FontFamily="JakartaSemiBold"
-                                   FontSize="13"
-                                   VerticalOptions="Center"
-                                   AutomationProperties.IsInAccessibleTree="False" />
-                        </Border>
+                        <!-- Padding, not the chip's Margin: FlexLayout on Android counts a
+                             child's margin twice, which doubled the 8 dp gap. -->
+                        <ContentView Padding="0,0,8,8">
+                            <Border Style="{StaticResource ChoiceChip}"
+                                    Padding="12,0"
+                                    HeightRequest="32"
+                                    StrokeShape="RoundRectangle 16"
+                                    SemanticProperties.Description="{Binding Name, StringFormat='Add tag {0}'}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AddItemViewModel}}, Path=SelectSuggestionCommand}"
+                                                          CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Name, StringFormat='+ {0}'}"
+                                       FontFamily="JakartaSemiBold"
+                                       FontSize="13"
+                                       VerticalOptions="Center"
+                                       AutomationProperties.IsInAccessibleTree="False" />
+                            </Border>
+                        </ContentView>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </FlexLayout>

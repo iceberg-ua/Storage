@@ -61,7 +61,11 @@ public partial class TagsViewModel : ObservableObject
         IsLoading = true;
         try
         {
-            var tags = await _tagRepository.GetAllWithItemCountsAsync();
+            // Most used first, as in the mockup: the tags you reach for most are the
+            // ones with the most on them. Name breaks ties.
+            var tags = (await _tagRepository.GetAllWithItemCountsAsync())
+                .OrderByDescending(t => t.ItemCount)
+                .ThenBy(t => t.Tag.Name, StringComparer.CurrentCultureIgnoreCase);
             Tags = Rows(tags);
             IsLoaded = true;
             _loads.Loaded(version);

@@ -75,9 +75,10 @@
             </Grid>
         </ScrollView>
 
-        <Border Grid.Row="3" Style="{StaticResource SaveBar}">
+        <Grid Grid.Row="3" Style="{StaticResource SaveBar}">
+            <BoxView Style="{StaticResource SaveBarLine}" />
             <Button Text="{Binding SaveText}" Command="{Binding SaveCommand}" />
-        </Border>
+        </Grid>
 
     </Grid>
 

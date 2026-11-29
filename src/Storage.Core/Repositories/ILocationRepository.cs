@@ -24,6 +24,12 @@ public interface ILocationRepository
     Task<int> CountAsync();
 
     /// <summary>
+    /// How many items each location holds directly (not counting its sub-locations), by
+    /// location id. A location holding nothing is absent.
+    /// </summary>
+    Task<IReadOnlyDictionary<int, int>> GetItemCountsAsync();
+
+    /// <summary>
     /// The chain from the top-level location down to <paramref name="id"/>, inclusive,
     /// root first. Empty when the location does not exist.
     /// </summary>

@@ -7,7 +7,7 @@ namespace Storage.App.Controls;
 /// it: the round back, search and ⋯ buttons, "+ New tag", "Delete tag" and so on. A MAUI
 /// Button only takes a bitmap image, which cannot follow the theme's colours, so this is
 /// a Border that draws the icon itself. Shape, fill, padding and shadow come from a style
-/// (RoundIconButton, StrongIconButton, …); TextColor colours the icon and the label alike.
+/// (RoundIcon, StrongPill, …); TextColor colours the icon and the label alike.
 /// </summary>
 /// <remarks>
 /// Give an icon-only one SemanticProperties.Description, as with any icon button: the

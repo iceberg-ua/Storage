@@ -159,6 +159,16 @@ public class LocationRepository : ILocationRepository
         return await context.Locations.CountAsync();
     }
 
+    public async Task<IReadOnlyDictionary<int, int>> GetItemCountsAsync()
+    {
+        await using var context = await _contextFactory.CreateDbContextAsync();
+        return await context.Items
+            .Where(i => i.LocationId != null)
+            .GroupBy(i => i.LocationId!.Value)
+            .Select(g => new { LocationId = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(g => g.LocationId, g => g.Count);
+    }
+
     public async Task<IReadOnlyList<Location>> GetPathAsync(int id)
     {
         await using var context = await _contextFactory.CreateDbContextAsync();

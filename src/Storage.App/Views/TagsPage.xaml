@@ -28,7 +28,7 @@
                             Glyph="{x:Static controls:Icons.Plus}"
                             Text="New tag"
                             Style="{StaticResource StrongPill}"
-                            VerticalOptions="End"
+                            VerticalOptions="Center"
                             Command="{Binding NewTagCommand}"
                             SemanticProperties.Description="New tag" />
                 </Grid>
