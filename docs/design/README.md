@@ -143,6 +143,8 @@ code and delete the line. An open question (rather than a decided difference) be
 - No "+ Tag" chip; tags are added in the form.
 - The text section is headed "Description", not "Notes".
 - Without a photo there is no sheet: the buttons and details sit on the canvas.
+- When Move or Edit would not fit in half the width (a longer language at large text),
+  the two stack, Edit on top, each at full width.
 
 **Item form** (`item-form.html`)
 - Two dashed add tiles (camera, gallery) instead of one "+".
@@ -177,6 +179,8 @@ code and delete the line. An open question (rather than a decided difference) be
 
 **Tag page** (`edit-tag.html`)
 - "Custom colour…" opens RGB sliders under the palette; the mockup has the palette only.
+- When "Used by 7 items" would not fit beside Show items on one line (large text, or
+  a longer language such as Ukrainian), the button moves under it.
 
 ## Changing the design
 

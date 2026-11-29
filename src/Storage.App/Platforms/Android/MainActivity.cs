@@ -24,7 +24,7 @@ public class MainActivity : MauiAppCompatActivity
 	// Of the phone's languages, the first the app has, as Android itself would choose:
 	// with Russian then Ukrainian, Ukrainian rather than English. The languages with an
 	// AppResources file, as in locales_config.xml (ResourceTests checks both).
-	private static readonly string[] Supported = ["en"];
+	private static readonly string[] Supported = ["en", "uk"];
 
 	private void ApplyLanguage()
 	{

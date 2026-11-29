@@ -145,14 +145,19 @@
                 <!-- Only for a tag that exists: where it is used, and the way to remove it. -->
                 <VerticalStackLayout Spacing="12" IsVisible="{Binding IsEditMode}">
                     <Border Style="{StaticResource Card}" Padding="16,14">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <!-- The button moves under the text when the count would not fit beside
+                             it on one line (large text, or a longer language): see code-behind. -->
+                        <Grid x:Name="UsageRow" ColumnDefinitions="*,Auto" ColumnSpacing="12" RowSpacing="12"
+                              SizeChanged="OnUsageRowSizeChanged">
                             <VerticalStackLayout Spacing="2" VerticalOptions="Center">
-                                <Label Text="{Binding UsageText}" Style="{StaticResource StrongLabel}" FontSize="15" />
+                                <Label x:Name="UsageLabel" Text="{Binding UsageText}" Style="{StaticResource StrongLabel}" FontSize="15"
+                                       PropertyChanged="OnUsageLabelChanged" />
                                 <Label Text="{x:Static strings:AppResources.Tag_RenamingUpdatesAll}"
                                        Style="{StaticResource Caption}"
                                        IsVisible="{Binding HasItems}" />
                             </VerticalStackLayout>
-                            <controls:IconButton Grid.Column="1"
+                            <controls:IconButton x:Name="ShowItemsButton"
+                                    Grid.Column="1"
                                     Text="{x:Static strings:AppResources.Tag_ShowItems}"
                                     Style="{StaticResource SoftPill}"
                                     HeightRequest="40"

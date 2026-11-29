@@ -213,19 +213,30 @@
 
         <!-- Move and Edit, the two changes made from here. Delete is not down here: the
              edit form's Save sits in this spot and pops straight back to this page, so a
-             double tap on Save would land on whatever is here. -->
-        <Grid Grid.Row="1"
+             double tap on Save would land on whatever is here. When either label would not
+             fit in half the width (a long word in a long language, at large text), they
+             stack instead: see code-behind. -->
+        <Grid x:Name="ActionRow"
+              Grid.Row="1"
               ColumnDefinitions="*,*"
               ColumnSpacing="10"
+              RowSpacing="10"
+              SizeChanged="OnActionRowSizeChanged"
               Padding="20,8,20,24"
               IsVisible="{Binding IsMissing, Converter={StaticResource InvertedBoolConverter}}">
-            <Button Text="{x:Static strings:AppResources.Common_Move}"
+            <!-- Less side padding than the style's 20: the text is centred in half the
+                 screen anyway, and "Перемістити" or "Verschieben" at large text needs it. -->
+            <Button x:Name="MoveButton"
+                    Text="{x:Static strings:AppResources.Common_Move}"
                     Style="{StaticResource SecondaryButton}"
+                    Padding="8,0"
                     Command="{Binding MoveCommand}"
                     SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Item_MoveDescription}}" />
-            <Button Grid.Column="1"
+            <Button x:Name="EditButton"
+                    Grid.Column="1"
                     Text="{x:Static strings:AppResources.Common_Edit}"
                     Style="{StaticResource StrongButton}"
+                    Padding="8,0"
                     Command="{Binding EditCommand}"
                     SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Common_EditNamed}}" />
         </Grid>
