@@ -108,7 +108,7 @@
                                                  BackgroundColor="#1F0B5555"
                                                  TextColor="{AppThemeBinding Light={StaticResource OnPrimarySoft}, Dark={StaticResource OnPrimarySoftDark}}"
                                                  Command="{Binding RemovePlaceFilterCommand}"
-                                                 SemanticProperties.Description="Remove the place filter and search everywhere" />
+                                                 SemanticProperties.Description="Remove the location filter and search everywhere" />
                         </HorizontalStackLayout>
                     </Border>
 
@@ -157,12 +157,12 @@
                 <Label Text="Add filter" Style="{StaticResource Caption}" VerticalOptions="Center" />
                 <Border Style="{StaticResource AddFilterChip}"
                         IsVisible="{Binding HasPlaceFilter, Converter={StaticResource InvertedBoolConverter}}"
-                        SemanticProperties.Description="Search in one place only"
+                        SemanticProperties.Description="Search in one location only"
                         SemanticProperties.Hint="Opens the list of locations">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding PickPlaceFilterCommand}" />
                     </Border.GestureRecognizers>
-                    <Label Text="in: a place" FontFamily="JakartaSemiBold" FontSize="13" VerticalOptions="Center" />
+                    <Label Text="in: a location" FontFamily="JakartaSemiBold" FontSize="13" VerticalOptions="Center" />
                 </Border>
                 <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Suggestions}" Spacing="8">
                     <BindableLayout.ItemTemplate>
@@ -245,7 +245,7 @@
                                     <Border Style="{StaticResource SuggestionChip}"
                                             HeightRequest="38"
                                             StrokeShape="RoundRectangle 19"
-                                            SemanticProperties.Description="Search in one place only"
+                                            SemanticProperties.Description="Search in one location only"
                                             SemanticProperties.Hint="Opens the list of locations">
                                         <Border.GestureRecognizers>
                                             <TapGestureRecognizer Command="{Binding PickPlaceFilterCommand}" />
@@ -254,7 +254,7 @@
                                             <controls:Icon Glyph="{x:Static controls:Icons.Pin}"
                                                            Size="16"
                                                            Color="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}" />
-                                            <Label Text="in: a place" FontFamily="JakartaSemiBold" FontSize="14" VerticalOptions="Center" />
+                                            <Label Text="in: a location" FontFamily="JakartaSemiBold" FontSize="14" VerticalOptions="Center" />
                                         </HorizontalStackLayout>
                                     </Border>
                                     <Border Style="{StaticResource SuggestionChip}"

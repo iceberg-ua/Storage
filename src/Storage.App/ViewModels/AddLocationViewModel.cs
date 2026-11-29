@@ -243,7 +243,7 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
             if (picked is null)
             {
                 await Shell.Current.DisplayAlertAsync(
-                    null, "That location can't hold this one any more. The place it was in is kept.", "OK");
+                    null, "That location can't hold this one any more. The location it was in is kept.", "OK");
                 return;
             }
 

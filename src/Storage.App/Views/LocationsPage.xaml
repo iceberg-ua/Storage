@@ -117,7 +117,7 @@
                         <Label Text="No locations yet"
                                Style="{StaticResource Title}"
                                HorizontalTextAlignment="Center" />
-                        <Label Text="Tap New to add the first place you keep things."
+                        <Label Text="Tap New to add the first location where you keep things."
                                Style="{StaticResource Caption}"
                                HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>

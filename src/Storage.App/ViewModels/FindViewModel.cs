@@ -169,7 +169,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(PlacesTabDescription))]
-    private string _placesTabText = "Places";
+    private string _placesTabText = "Locations";
 
     // The segment's selection is only colour and weight; a screen reader hears it here.
     public string ItemsTabDescription => ShowingItems ? $"{ItemsTabText}, selected" : ItemsTabText;
@@ -443,7 +443,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
 
             PlaceResults = new ObservableCollection<FindPlaceRow>(places.Select(l => PlaceRow(l, term)));
             ItemsTabText = $"Items · {total}";
-            PlacesTabText = $"Places · {places.Count}";
+            PlacesTabText = $"Locations · {places.Count}";
             OutsideText = outside > 0 && place is not null
                 ? $"{outside} more outside {place.Name} — search everywhere"
                 : string.Empty;
@@ -643,7 +643,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         await SearchAsync();
     }
 
-    // "in: a place": the same picker as Move, with nothing to choose but places.
+    // "in: a location": the same picker as Move, with nothing to choose but locations.
     [RelayCommand]
     private async Task PickPlaceFilterAsync()
     {

@@ -53,7 +53,7 @@ public sealed class PlaceTile
     public bool HasNoPicture => !HasOwnPhoto && Photo1 is null;
 
     /// <summary>
-    /// "64 items · 4 sub-locations", as the mockup's "4 sub-places": everything below it,
+    /// "64 items · 4 sub-locations", as in the mockup: everything below it,
     /// and how many locations directly inside. "0 items" rather than nothing for an empty
     /// one, so the card's second line is never blank.
     /// </summary>

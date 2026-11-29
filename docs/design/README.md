@@ -74,8 +74,6 @@ code and delete the line. An open question (rather than a decided difference) be
 `VOL-*` issue in Linear; link it from its line here.
 
 **Everywhere**
-- **"Location", not "Place".** The mockups say Place(s); the app says Location(s). Undecided:
-  [VOL-75](https://linear.app/melnyk/issue/VOL-75/decide-location-or-place).
 - **Find keeps the tab bar.** The mockups open Find from the tab bar onto a screen with Back
   and no tab bar; in the app Find is a tab like the others, so it has the bar and no Back.
   Find pushed from a location's page or the Locations tab has Back and no bar, as drawn.
@@ -87,7 +85,7 @@ code and delete the line. An open question (rather than a decided difference) be
 - No settings button (there is no settings page yet).
 
 **Locations** (`locations.html`)
-- A search button in the header, and the button reads "New" rather than "New place".
+- A search button in the header, and the button reads "New" rather than "New location".
 
 **Location page** (`location.html`, `location-with-photo.html`)
 - The header has ⋯ (edit, delete) where the mockup has a pencil.
@@ -95,9 +93,9 @@ code and delete the line. An open question (rather than a decided difference) be
   the mockup shows only the parent.
 - The sub-location chips open that sub-location; there is no "All" chip and they do not filter
   the list.
-- The two floating buttons read "New item here" and "Sub-location", not "Snap into Garage"
-  and "Sub-place". When both labels don't fit (under about 394 dp wide, or with large
-  text), Sub-location shows only its icon, as a round button.
+- The main floating button reads "New item here", not "Snap into Garage". When both labels
+  don't fit (under about 394 dp wide, or with large text), Sub-location shows only its icon,
+  as a round button.
 - No "Recently added" sort menu and no Grid · List switch.
 - Tiles show tag dots but not the sub-location name, and hide ×1.
 - With a photo, the app shows it as a rounded card under the header, not full-bleed under a
@@ -117,14 +115,14 @@ code and delete the line. An open question (rather than a decided difference) be
 
 **Location form** (`location-form.html`)
 - The photo row has camera, gallery and Remove buttons instead of Change and Remove.
-- The edit page has "Add item here" but not the "In this place" card with counts and Sub-place
-  (the Sub-location button lives on the location's page).
+- The edit page has "Add item here" but not the "In this location" card with counts and
+  Sub-location (the Sub-location button lives on the location's page).
 
 **Pick location** (`pick-location.html`)
-- No "New place in Garage" row.
+- No "New location in Garage" row.
 - Rows count the items directly in a location and its sub-locations ("3 items · 2
   sub-locations"), where the mockup names them by kind ("2 drawers"); the current one
-  says "Now here" rather than "Current place".
+  says "Now here" rather than "Current location".
 - A full page rather than a sheet over a dimmed page: a see-through modal page is
   unreliable in Shell on Android.
 
@@ -135,7 +133,7 @@ code and delete the line. An open question (rather than a decided difference) be
 
 **Find** (`find.html`)
 - With nothing typed, "Everything stored" is listed under recent searches and tags.
-- Tag filters in force sit in a row under the box (the mockup only shows a place filter,
+- Tag filters in force sit in a row under the box (the mockup only shows a location filter,
   which sits inside the box as drawn).
 - "tag: a tag" picks from a list of tags; the mockup does not say what it opens.
 - Results hide ×1 (`find-results.html`), as the location page's tiles do.
@@ -151,3 +149,7 @@ code and delete the line. An open question (rather than a decided difference) be
   what the code does, or add the difference to the list above.
 - To explore something bigger, sketch it in the claude.ai design artifact first, then copy
   the chosen screens here.
+- The word is **location**, never "place", in the app and the mockups alike: "Locations",
+  "New location", "Sub-location", "in: a location" (decided in
+  [VOL-75](https://linear.app/melnyk/issue/VOL-75/decide-location-or-place)). Code names
+  such as `PlacePage` are internal and stay as they are.

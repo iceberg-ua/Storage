@@ -422,20 +422,20 @@
         <Setter Property="FontSize" Value="15" />
     </Style>
 
-    <!-- Screen title on a top-level tab: "Storage", "Places", "Tags". -->
+    <!-- Screen title on a top-level tab: "Storage", "Locations", "Tags". -->
     <Style TargetType="Label" x:Key="Display" BasedOn="{StaticResource BaseLabel}">
         <Setter Property="FontFamily" Value="JakartaExtraBold" />
         <Setter Property="FontSize" Value="30" />
         <Setter Property="CharacterSpacing" Value="-0.6" />
     </Style>
 
-    <!-- Title on a pushed screen or form: an item's name, "Edit place". -->
+    <!-- Title on a pushed screen or form: an item's name, "Edit location". -->
     <Style TargetType="Label" x:Key="Title" BasedOn="{StaticResource BaseLabel}">
         <Setter Property="FontFamily" Value="JakartaExtraBold" />
         <Setter Property="FontSize" Value="22" />
     </Style>
 
-    <!-- Section heading inside a screen: "Recently added", "Places". -->
+    <!-- Section heading inside a screen: "Recently added", "Locations". -->
     <Style TargetType="Label" x:Key="SectionTitle" BasedOn="{StaticResource BaseLabel}">
         <Setter Property="FontFamily" Value="JakartaBold" />
         <Setter Property="FontSize" Value="18" />
