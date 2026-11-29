@@ -181,7 +181,7 @@
             </HorizontalStackLayout>
         </ScrollView>
 
-        <!-- Items | Places, with what each holds. -->
+        <!-- Items | Locations, with what each holds. -->
         <Border Style="{StaticResource SegmentTrack}" IsVisible="{Binding ShowSegment}">
             <Grid ColumnDefinitions="*,*">
                 <Button Text="{Binding ItemsTabText}"
@@ -241,7 +241,9 @@
 
                             <VerticalStackLayout Spacing="10">
                                 <Label Text="Narrow it down" Style="{StaticResource Caption}" FontFamily="JakartaBold" SemanticProperties.HeadingLevel="Level2" />
-                                <HorizontalStackLayout Spacing="8">
+                                <!-- Wraps, so the second chip moves down at large text sizes instead of
+                                     running off the screen. -->
+                                <controls:WrapLayout Spacing="8" RunSpacing="8">
                                     <Border Style="{StaticResource SuggestionChip}"
                                             HeightRequest="38"
                                             StrokeShape="RoundRectangle 19"
@@ -272,7 +274,7 @@
                                             <Label Text="tag: a tag" FontFamily="JakartaSemiBold" FontSize="14" VerticalOptions="Center" />
                                         </HorizontalStackLayout>
                                     </Border>
-                                </HorizontalStackLayout>
+                                </controls:WrapLayout>
                             </VerticalStackLayout>
 
                             <VerticalStackLayout Spacing="4" IsVisible="{Binding HasRecent}">

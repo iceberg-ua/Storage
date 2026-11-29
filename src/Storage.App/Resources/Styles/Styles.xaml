@@ -249,7 +249,7 @@
         <Setter Property="Margin" Value="-20,-12,-20,0" />
     </Style>
 
-    <!-- The grey track behind a two- or three-way switch (Item | Place, Items | Places). -->
+    <!-- The grey track behind a two- or three-way switch (Item | Location, Items | Locations). -->
     <Style TargetType="Border" x:Key="SegmentTrack">
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceSunken}, Dark={StaticResource SurfaceSunkenDark}}" />
         <Setter Property="StrokeThickness" Value="0" />
@@ -269,6 +269,9 @@
         <Setter Property="MinimumHeightRequest" Value="40"/>
         <Setter Property="CornerRadius" Value="20"/>
         <Setter Property="Padding" Value="8,0"/>
+        <!-- At a large text size "Locations · 25" no longer fits half the row; it wraps
+             and the button grows, rather than losing the count off the edge. -->
+        <Setter Property="LineBreakMode" Value="WordWrap"/>
     </Style>
 
     <!-- ===== Chips ===== -->

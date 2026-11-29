@@ -228,8 +228,8 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         _loads = new LoadTracker(changes);
     }
 
-    // "reset" starts afresh (the tab page lives on between visits), "in" sets a place,
-    // "tag" a tag filter, "tab=places" opens on Places, "focus" puts the caret in the box,
+    // "reset" starts afresh (the tab page lives on between visits), "in" sets a location,
+    // "tag" a tag filter, "tab=places" opens on Locations, "focus" puts the caret in the box,
     // "pushed" shows Back.
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
@@ -442,8 +442,9 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
             _hasMoreItems = items.Count == PageSize;
 
             PlaceResults = new ObservableCollection<FindPlaceRow>(places.Select(l => PlaceRow(l, term)));
-            ItemsTabText = $"Items · {total}";
-            PlacesTabText = $"Locations · {places.Count}";
+            ItemsTabText = $"Items\u00A0· {total}";
+            // The dot stays with the word, so a wrapped label reads "Locations ·" over the count.
+            PlacesTabText = $"Locations\u00A0· {places.Count}";
             OutsideText = outside > 0 && place is not null
                 ? $"{outside} more outside {place.Name} — search everywhere"
                 : string.Empty;
