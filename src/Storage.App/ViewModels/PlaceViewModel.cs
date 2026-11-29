@@ -35,6 +35,7 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasNoItems))]
     [NotifyPropertyChangedFor(nameof(HasItems))]
+    [NotifyPropertyChangedFor(nameof(ItemsHeading))]
     private ObservableCollection<Item> _items = [];
 
     /// <summary>Loaded, and nothing stored here itself; not before the first load, so it does not flash by.</summary>
@@ -42,6 +43,9 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
 
     /// <summary>Shows the "Items" heading, which an empty location does without.</summary>
     public bool HasItems => Items.Count > 0;
+
+    /// <summary>"12 items": what a screen reader says for the "Items" heading and its bare count.</summary>
+    public string ItemsHeading => Items.Count == 1 ? "1 item" : $"{Items.Count} items";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasNoItems))]
@@ -67,9 +71,14 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
     /// <summary>The locations directly inside this one, as tiles like Home's cards.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSubPlaces))]
+    [NotifyPropertyChangedFor(nameof(SubPlacesHeading))]
     private ObservableCollection<PlaceTile> _subPlaces = [];
 
     public bool HasSubPlaces => SubPlaces.Count > 0;
+
+    /// <summary>"4 locations inside", for a screen reader, as <see cref="ItemsHeading"/>.</summary>
+    public string SubPlacesHeading =>
+        SubPlaces.Count == 1 ? "1 location inside" : $"{SubPlaces.Count} locations inside";
 
     /// <summary>
     /// The location was deleted while this page was underneath another one. The page says

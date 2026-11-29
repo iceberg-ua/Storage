@@ -100,7 +100,7 @@ public class LocationRepository : ILocationRepository
         var rootOf = new Dictionary<int, int>();
         foreach (var root in roots)
         {
-            foreach (var id in Subtree(root.Id, children))
+            foreach (var id in Subtree(root.Id, children, stopAt: parentId))
                 rootOf.TryAdd(id, root.Id);
         }
 
@@ -125,14 +125,16 @@ public class LocationRepository : ILocationRepository
     }
 
     // The location and everything under it. Stops at a repeat, like GetPathAsync, in
-    // case a cycle written before saves rejected them is still in the database.
-    private static HashSet<int> Subtree(int rootId, ILookup<int?, Location> children)
+    // case a cycle written before saves rejected them is still in the database. For a
+    // parent's cards it also stops at that parent: through such a cycle a child's walk
+    // would reach back to it and take in its items and its other children.
+    private static HashSet<int> Subtree(int rootId, ILookup<int?, Location> children, int? stopAt)
     {
         var seen = new HashSet<int>();
         var pending = new Stack<int>([rootId]);
         while (pending.TryPop(out var id))
         {
-            if (!seen.Add(id))
+            if (id == stopAt || !seen.Add(id))
                 continue;
 
             foreach (var child in children[id])

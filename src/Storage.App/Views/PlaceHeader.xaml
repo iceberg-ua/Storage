@@ -121,26 +121,32 @@
              button at the bottom of the page. Hidden when there are none, so it does not
              leave an empty slot. -->
         <VerticalStackLayout Spacing="10" IsVisible="{Binding HasSubPlaces}">
+            <!-- A screen reader hears "4 locations inside" on the heading, not a bare "4"
+                 after it, so the count beside it is left out of the accessible tree. -->
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                 <Label Text="Locations inside"
                        Style="{StaticResource SectionTitle}"
                        VerticalOptions="Center"
-                       SemanticProperties.HeadingLevel="Level2" />
+                       SemanticProperties.HeadingLevel="Level2"
+                       SemanticProperties.Description="{Binding SubPlacesHeading}" />
                 <Label Grid.Column="1"
                        Text="{Binding SubPlaces.Count}"
                        Style="{StaticResource Caption}"
-                       VerticalOptions="Center" />
+                       VerticalOptions="Center"
+                       AutomationProperties.IsInAccessibleTree="False" />
             </Grid>
 
             <!-- A bound row in a ScrollView, as Home's Recently added: it takes the
-                 height its tiles need at any text size. It runs to the list's edge, and
-                 the padding under it leaves the cards' shadow room to show. -->
+                 height its tiles need at any text size, and every tile stretches to the
+                 tallest, so a count line that wraps does not leave the row ragged. It runs
+                 to the list's edge. The ScrollView clips what it holds, so the padding
+                 round the row, taken back by the margin, leaves the cards' shadow room. -->
             <ScrollView Orientation="Horizontal"
                         HorizontalScrollBarVisibility="Never"
-                        Margin="0,0,-6,-3">
+                        Margin="-2,-2,-6,-3">
                 <HorizontalStackLayout BindableLayout.ItemsSource="{Binding SubPlaces}"
                                        Spacing="10"
-                                       Padding="0,0,6,3">
+                                       Padding="2,2,6,3">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:PlaceTile">
                             <Border Style="{StaticResource RaisedCard}"
@@ -181,11 +187,13 @@
             <Label Text="Items"
                    Style="{StaticResource SectionTitle}"
                    VerticalOptions="Center"
-                   SemanticProperties.HeadingLevel="Level2" />
+                   SemanticProperties.HeadingLevel="Level2"
+                   SemanticProperties.Description="{Binding ItemsHeading}" />
             <Label Grid.Column="1"
                    Text="{Binding Items.Count}"
                    Style="{StaticResource Caption}"
-                   VerticalOptions="Center" />
+                   VerticalOptions="Center"
+                   AutomationProperties.IsInAccessibleTree="False" />
         </Grid>
 
         <Label Text="{x:Static strings:AppResources.Place_Empty}"

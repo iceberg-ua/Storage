@@ -777,6 +777,29 @@ public class RepositoryTests : IDisposable
     }
 
     [Fact]
+    public async Task ChildCardsStopAtTheParentInACycle()
+    {
+        var locationRepo = new LocationRepository(_db);
+        var itemRepo = new ItemRepository(_db);
+
+        var garage = await locationRepo.AddAsync(new Location { Name = "Garage" });
+        var shelf = await locationRepo.AddAsync(new Location { Name = "Shelf", ParentId = garage.Id });
+        var bench = await locationRepo.AddAsync(new Location { Name = "Bench", ParentId = garage.Id });
+        await itemRepo.AddAsync(new Item { Name = "Drill", LocationId = garage.Id });
+        await itemRepo.AddAsync(new Item { Name = "Tyres", LocationId = shelf.Id });
+        await itemRepo.AddAsync(new Item { Name = "Saw", LocationId = bench.Id });
+
+        // The garage moved under its own shelf. Walking down from the shelf leads back
+        // to the garage; its drill and its bench must not land on the shelf's tile.
+        await CreateCycleAsync(garage, shelf);
+
+        var cards = await locationRepo.GetChildCardsAsync(garage.Id);
+
+        Assert.Equal(1, cards.Single(c => c.Location.Id == shelf.Id).ItemCount);
+        Assert.Equal(1, cards.Single(c => c.Location.Id == bench.Id).ItemCount);
+    }
+
+    [Fact]
     public async Task ChildCardsSortIgnoringCaseAndAreEmptyWithoutChildren()
     {
         var locationRepo = new LocationRepository(_db);
