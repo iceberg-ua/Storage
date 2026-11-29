@@ -30,8 +30,8 @@ public partial class TagsViewModel : ObservableObject
     public string Summary => !IsLoaded ? string.Empty : Tags.Count switch
     {
         0 => "Group items across locations",
-        1 => "1 tag · tap it to see its items",
-        var n => $"{n} tags · tap one to see its items"
+        1 => "1\u00A0tag · tap it to see its items",
+        var n => $"{n}\u00A0tags · tap one to see its items"
     };
 
     [ObservableProperty]
@@ -116,7 +116,7 @@ public partial class TagsViewModel : ObservableObject
 /// </summary>
 public sealed record TagRow(Tag Tag, int ItemCount, bool IsFirst)
 {
-    public string CountText => ItemCount == 1 ? "1 item" : $"{ItemCount} items";
+    public string CountText => ItemCount == 1 ? "1\u00A0item" : $"{ItemCount}\u00A0items";
 
     public bool HasDivider => !IsFirst;
 

@@ -71,10 +71,12 @@ public partial class LocationsViewModel : ObservableObject
         }
     }
 
+    // No-break spaces keep each count with its words, so on a narrow screen the line
+    // breaks at the dot rather than leaving "level" on a line of its own.
     private static string FormatSummary(int total, int topLevel)
     {
-        var all = total == 1 ? "1 location" : $"{total} locations";
-        return total == topLevel ? all : $"{all} · {topLevel} at the top level";
+        var all = total == 1 ? "1\u00A0location" : $"{total}\u00A0locations";
+        return total == topLevel ? all : $"{all} · {topLevel}\u00A0at\u00A0the\u00A0top\u00A0level";
     }
 
     [RelayCommand]

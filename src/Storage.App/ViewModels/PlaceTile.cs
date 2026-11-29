@@ -57,5 +57,5 @@ public sealed class PlaceTile
     /// and how many locations directly inside. "0 items" rather than nothing for an empty
     /// one, so the card's second line is never blank.
     /// </summary>
-    public string Meta => LocationCounts.Describe(Card.ItemCount, Card.ChildCount) ?? "0 items";
+    public string Meta => LocationCounts.Describe(Card.ItemCount, Card.ChildCount) ?? "0\u00A0items";
 }

@@ -176,26 +176,23 @@
                     </Border>
 
                     <!-- Read-only chips in each tag's own colour; editing them is the form's job. -->
-                    <FlexLayout BindableLayout.ItemsSource="{Binding Tags}"
-                                Wrap="Wrap"
-                                IsVisible="{Binding HasTags}">
+                    <controls:WrapLayout BindableLayout.ItemsSource="{Binding Tags}"
+                                         Spacing="8"
+                                         RunSpacing="8"
+                                         IsVisible="{Binding HasTags}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="models:Tag">
-                                <!-- Padding, not the chip's Margin: FlexLayout on Android counts a
-                                     child's margin twice, which doubled the 8 dp gap. -->
-                                <ContentView Padding="0,0,8,8">
-                                    <Border Style="{StaticResource Chip}"
-                                            BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}">
-                                        <Label Text="{Binding Name}"
-                                               FontFamily="JakartaBold"
-                                               FontSize="13"
-                                               VerticalOptions="Center"
-                                               TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
-                                    </Border>
-                                </ContentView>
+                                <Border Style="{StaticResource Chip}"
+                                        BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}">
+                                    <Label Text="{Binding Name}"
+                                           FontFamily="JakartaBold"
+                                           FontSize="13"
+                                           VerticalOptions="Center"
+                                           TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
+                                </Border>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
-                    </FlexLayout>
+                    </controls:WrapLayout>
 
                     <VerticalStackLayout Spacing="6" IsVisible="{Binding HasDescription}">
                         <Label Text="Description" Style="{StaticResource Caption}" FontFamily="JakartaSemiBold" FontSize="12" />

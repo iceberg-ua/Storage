@@ -131,7 +131,7 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
 
     private static string FormatSummary(int itemCount, string? description)
     {
-        var items = itemCount == 1 ? "1 item" : $"{itemCount} items";
+        var items = itemCount == 1 ? "1\u00A0item" : $"{itemCount}\u00A0items";
         return string.IsNullOrWhiteSpace(description) ? items : $"{items} · {description}";
     }
 

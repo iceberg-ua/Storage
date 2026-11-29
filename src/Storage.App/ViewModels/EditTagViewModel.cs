@@ -59,8 +59,8 @@ public partial class EditTagViewModel : ObservableObject, IQueryAttributable
     public string UsageText => ItemCount switch
     {
         0 => "Not on any items yet",
-        1 => "Used by 1 item",
-        var n => $"Used by {n} items"
+        1 => "Used by 1\u00A0item",
+        var n => $"Used by {n}\u00A0items"
     };
 
     /// <summary>What the preview chip says: the name as typed, or a stand-in while it is empty.</summary>
