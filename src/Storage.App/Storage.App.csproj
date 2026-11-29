@@ -86,11 +86,14 @@
 		<PackageReference Include="Xamarin.AndroidX.Camera.Lifecycle" Version="1.4.2.3" />
 	</ItemGroup>
 
-	<!-- The app's text, in English, with AppResources.uk.resx and AppResources.de.resx
-	     beside it. The build writes the AppResources class from it (into obj/), so there
-	     is no checked-in Designer.cs to keep in step and no Visual Studio step. -->
+	<!-- The app's text, in English, with a file per language beside it (AppResources.uk.resx…).
+	     The build writes the AppResources class from it (into obj/), so there is no
+	     checked-in Designer.cs to keep in step and no Visual Studio step. Generator makes
+	     Visual Studio rebuild it on save rather than add its own ResXFileCodeGenerator,
+	     whose Designer.cs would be a second AppResources. -->
 	<ItemGroup>
 		<EmbeddedResource Update="Resources\Strings\AppResources.resx">
+			<Generator>MSBuild:Compile</Generator>
 			<StronglyTypedFileName>$(IntermediateOutputPath)AppResources.Designer.cs</StronglyTypedFileName>
 			<StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
 			<StronglyTypedNamespace>Storage.App.Resources.Strings</StronglyTypedNamespace>

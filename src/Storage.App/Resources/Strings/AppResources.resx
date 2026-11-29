@@ -49,7 +49,7 @@
   </data>
   <data name="Tab_Locations" xml:space="preserve">
     <value>Locations</value>
-    <comment>Tab, and the heading on Home and on the Locations page.</comment>
+    <comment>Tab; the heading on Home and the Locations page; a Find results tab; the first step of a location path.</comment>
   </data>
   <data name="Tab_Tags" xml:space="preserve">
     <value>Tags</value>
@@ -69,15 +69,19 @@
   </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Cancel</value>
+    <comment>Button.</comment>
   </data>
   <data name="Common_Delete" xml:space="preserve">
     <value>Delete</value>
+    <comment>Button, and a choice under a swipe.</comment>
   </data>
   <data name="Common_Back" xml:space="preserve">
     <value>Back</value>
+    <comment>Button.</comment>
   </data>
   <data name="Common_Edit" xml:space="preserve">
     <value>Edit</value>
+    <comment>Button and menu choice.</comment>
   </data>
   <data name="Common_EditNamed" xml:space="preserve">
     <value>Edit {0}</value>
@@ -89,6 +93,7 @@
   </data>
   <data name="Common_Remove" xml:space="preserve">
     <value>Remove</value>
+    <comment>Button.</comment>
   </data>
   <data name="Common_Keep" xml:space="preserve">
     <value>Keep</value>
@@ -96,6 +101,7 @@
   </data>
   <data name="Common_Change" xml:space="preserve">
     <value>Change</value>
+    <comment>Link beside a field.</comment>
   </data>
   <data name="Common_Name" xml:space="preserve">
     <value>Name</value>
@@ -259,6 +265,7 @@
   </data>
   <data name="Locations_Empty" xml:space="preserve">
     <value>No locations yet</value>
+    <comment>Shown when there are no locations; also on Find.</comment>
   </data>
   <data name="Locations_EmptyBody" xml:space="preserve">
     <value>Tap New to add the first location where you keep things.</value>
@@ -318,6 +325,7 @@
   </data>
   <data name="Place_Gone" xml:space="preserve">
     <value>This location no longer exists</value>
+    <comment>Shown on a location's page, or as a message, when it was deleted meanwhile.</comment>
   </data>
   <data name="Place_CouldNotOpen" xml:space="preserve">
     <value>Couldn't open this location</value>
@@ -333,6 +341,7 @@
   </data>
   <data name="Item_NoLocationYet" xml:space="preserve">
     <value>No location yet</value>
+    <comment>On an item's page, where its location goes.</comment>
   </data>
   <data name="Item_QuantityValue" xml:space="preserve">
     <value>Quantity {0}</value>
@@ -348,6 +357,7 @@
   </data>
   <data name="Item_Gone" xml:space="preserve">
     <value>This item no longer exists</value>
+    <comment>Shown on an item's page, or as a message, when it was deleted meanwhile.</comment>
   </data>
   <data name="Item_CouldNotOpen" xml:space="preserve">
     <value>Couldn't open this item</value>
@@ -695,15 +705,19 @@
   </data>
   <data name="Camera_NoCamera" xml:space="preserve">
     <value>No camera was found on this device.</value>
+    <comment>Message on the camera screen.</comment>
   </data>
   <data name="Camera_DidNotStart" xml:space="preserve">
     <value>The camera did not finish starting up. Go back and try again.</value>
+    <comment>Message on the camera screen.</comment>
   </data>
   <data name="Camera_CouldNotOpen" xml:space="preserve">
     <value>The camera could not be opened.</value>
+    <comment>Message on the camera screen; the system's reason follows.</comment>
   </data>
   <data name="Camera_CouldNotTake" xml:space="preserve">
     <value>The camera could not take that photo.</value>
+    <comment>Message on the camera screen; the system's reason follows.</comment>
   </data>
   <data name="Camera_CouldNotSave" xml:space="preserve">
     <value>Couldn't save photo</value>
@@ -739,6 +753,7 @@
   </data>
   <data name="Camera_RemovePhotoBody" xml:space="preserve">
     <value>It will be deleted.</value>
+    <comment>Under Camera_RemovePhotoTitle.</comment>
   </data>
   <data name="Camera_Thumb" xml:space="preserve">
     <value>Photo {0} of {1}. Double tap to remove it</value>
@@ -902,6 +917,7 @@
   </data>
   <data name="Find_NothingStoredYet" xml:space="preserve">
     <value>Nothing stored yet. Add something with the camera button below.</value>
+    <comment>Empty results on Find, when nothing is stored at all.</comment>
   </data>
   <data name="Find_NothingMatchesTerm" xml:space="preserve">
     <value>Nothing matches “{0}”</value>
@@ -909,24 +925,31 @@
   </data>
   <data name="Find_NothingMatchesFilters" xml:space="preserve">
     <value>Nothing matches these filters</value>
+    <comment>Empty results on Find.</comment>
   </data>
   <data name="Find_TagsNotOnLocations" xml:space="preserve">
     <value>Tags are on items, not locations</value>
+    <comment>Empty Locations results when a tag filter is on.</comment>
   </data>
   <data name="Find_NoLocationMatches" xml:space="preserve">
     <value>No location matches</value>
+    <comment>Empty Locations results on Find.</comment>
   </data>
   <data name="Find_LocationGone" xml:space="preserve">
     <value>That location no longer exists, so this searches everywhere.</value>
+    <comment>Message.</comment>
   </data>
   <data name="Find_TagGone" xml:space="preserve">
     <value>That tag no longer exists, so this shows everything.</value>
+    <comment>Message.</comment>
   </data>
   <data name="Find_NoTagsYet" xml:space="preserve">
     <value>There are no tags yet. Add one on the Tags tab or on an item.</value>
+    <comment>Message, on tapping "tag: a tag".</comment>
   </data>
   <data name="Find_EveryTagIsAFilter" xml:space="preserve">
     <value>Every tag is already a filter.</value>
+    <comment>Message, on tapping "tag: a tag".</comment>
   </data>
   <data name="Find_CouldNotSearch" xml:space="preserve">
     <value>Couldn't search</value>
@@ -990,6 +1013,7 @@
   </data>
   <data name="Pick_NoMatch" xml:space="preserve">
     <value>No location matches that name</value>
+    <comment>Empty list in the location picker while searching.</comment>
   </data>
   <data name="Pick_Itself" xml:space="preserve">
     <value>{0} itself</value>
@@ -1025,9 +1049,11 @@
   </data>
   <data name="Tags_Empty" xml:space="preserve">
     <value>No tags yet</value>
+    <comment>Shown when there are no tags.</comment>
   </data>
   <data name="Tags_EmptyBody" xml:space="preserve">
     <value>A tag groups items across locations: everything for camping, say, wherever it is kept. Add one here, or type one on an item.</value>
+    <comment>Under Tags_Empty.</comment>
   </data>
   <data name="Tags_SummaryNone" xml:space="preserve">
     <value>Group items across locations</value>
@@ -1095,6 +1121,7 @@
   </data>
   <data name="Tag_UsageNone" xml:space="preserve">
     <value>Not on any items yet</value>
+    <comment>On a tag's page: how many items have it.</comment>
   </data>
   <data name="Tag_Usage" xml:space="preserve">
     <value>one: Used by {0} item | other: Used by {0} items</value>
@@ -1102,6 +1129,7 @@
   </data>
   <data name="Tag_Gone" xml:space="preserve">
     <value>This tag no longer exists</value>
+    <comment>Message, when the tag was deleted meanwhile.</comment>
   </data>
   <data name="TagDelete_Confirm" xml:space="preserve">
     <value>Delete '{0}'? {1}</value>
@@ -1109,6 +1137,7 @@
   </data>
   <data name="TagDelete_NotOnItems" xml:space="preserve">
     <value>It is not on any items.</value>
+    <comment>Follows the question in TagDelete_Confirm.</comment>
   </data>
   <data name="TagDelete_OnItems" xml:space="preserve">
     <value>one: It is on {0} item, and will be removed from it. | other: It is on {0} items, and will be removed from them.</value>
@@ -1120,7 +1149,7 @@
   </data>
   <data name="Colour_Red" xml:space="preserve">
     <value>Red</value>
-    <comment>Read by the screen reader, not shown.</comment>
+    <comment>A tag colour, and the red slider of a custom colour. Read by the screen reader, not shown.</comment>
   </data>
   <data name="Colour_Pink" xml:space="preserve">
     <value>Pink</value>
@@ -1136,7 +1165,7 @@
   </data>
   <data name="Colour_Blue" xml:space="preserve">
     <value>Blue</value>
-    <comment>Read by the screen reader, not shown.</comment>
+    <comment>A tag colour, and the blue slider of a custom colour. Read by the screen reader, not shown.</comment>
   </data>
   <data name="Colour_Teal" xml:space="preserve">
     <value>Teal</value>
@@ -1144,7 +1173,7 @@
   </data>
   <data name="Colour_Green" xml:space="preserve">
     <value>Green</value>
-    <comment>Read by the screen reader, not shown.</comment>
+    <comment>A tag colour, and the green slider of a custom colour. Read by the screen reader, not shown.</comment>
   </data>
   <data name="Colour_Orange" xml:space="preserve">
     <value>Orange</value>

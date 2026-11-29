@@ -20,11 +20,17 @@ public class MainActivity : MauiAppCompatActivity
 	// changing it recreates this activity without restarting the process. So the culture
 	// is set from the activity's own configuration, which carries the app's language,
 	// every time the activity is made, before MAUI builds the window and its pages.
+	//
+	// Of the phone's languages, the first the app has, as Android itself would choose:
+	// with Russian then Ukrainian, Ukrainian rather than English. The languages with an
+	// AppResources file, as in locales_config.xml (ResourceTests checks both).
+	private static readonly string[] Supported = ["en"];
+
 	private void ApplyLanguage()
 	{
 		var configuration = Resources?.Configuration;
 		var locale = OperatingSystem.IsAndroidVersionAtLeast(24)
-			? configuration?.Locales.Get(0)
+			? configuration?.Locales.GetFirstMatch(Supported) ?? configuration?.Locales.Get(0)
 #pragma warning disable CA1422 // Configuration.Locale is the only way below Android 7.
 			: configuration?.Locale;
 #pragma warning restore CA1422

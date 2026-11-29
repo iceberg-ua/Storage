@@ -52,14 +52,28 @@ public class PluralTests
         Assert.Equal("Its 2 locations will move to 'Garage'.",
             Plural.Format("one: Its {0} location will move to '{1}'. | other: Its {0} locations will move to '{1}'.", 2, English, "Garage"));
 
+    // English text on a Ukrainian phone, before (or without) its translation: English's
+    // rule, not Ukrainian's, which would say "21 item".
+    [Theory]
+    [InlineData(1, "1 item")]
+    [InlineData(2, "2 items")]
+    [InlineData(21, "21 items")]
+    public void EnglishTextKeepsEnglishRuleInUkrainian(int count, string expected) =>
+        Assert.Equal(expected, Plural.Format("one: {0} item | other: {0} items", count, Ukrainian));
+
     [Fact]
     public void AMissingFormFallsBackToOther() =>
-        Assert.Equal("2 items", Plural.Format("one: {0} item | other: {0} items", 2, Ukrainian));
+        Assert.Equal("5 x", Plural.Format("one: {0} a | few: {0} b | other: {0} x", 5, Ukrainian));
 
-    // The no-break space after the number is part of the text, and must survive the split.
+    // A no-break space at the edge of a form is part of the text and must survive the
+    // split; ordinary whitespace and line breaks a translator's editor adds must not.
     [Fact]
-    public void FormatKeepsNoBreakSpaces() =>
-        Assert.Equal("3 items", Plural.Format("one: {0} item | other: {0} items", 3, English));
+    public void FormatKeepsNoBreakSpacesAndDropsOtherWhitespace()
+    {
+        const string pattern = "one: {0} item\u00A0 |\r\n other: {0} items\u00A0\t";
+        Assert.Equal("3 items\u00A0", Plural.Format(pattern, 3, English));
+        Assert.Equal("1 item\u00A0", Plural.Format(pattern, 1, English));
+    }
 
     [Theory]
     [InlineData("{0} items")]

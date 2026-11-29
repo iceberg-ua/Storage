@@ -67,9 +67,10 @@ SemiBold, Bold, ExtraBold), letter by letter where Jakarta has no glyph
 show Latin text only.
 
 The mockups are in English. The app's text is in `Resources/Strings/AppResources.resx`
-(English), with a file per language beside it (`AppResources.uk.resx`, `AppResources.de.resx`);
-a mockup is not redrawn per language, but a screen is checked in each one, since German and
-Ukrainian run longer than English.
+(English), with a file per language beside it as each translation lands
+(`AppResources.uk.resx`, `AppResources.de.resx`). A mockup is not redrawn per language, but a
+screen is checked in each one, since German and Ukrainian run longer than English.
+
 Corners: 16 for fields, 20–22 for cards, full pills for buttons and chips.
 
 ## Known differences

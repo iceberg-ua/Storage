@@ -68,10 +68,13 @@ public partial class ResourceTests
             var english = English.Value[key];
             if (IsPlural(english))
             {
-                // A form may leave out the count ("the item"), never the other values.
-                var expected = Placeholders(english).Where(p => p != 0).ToHashSet();
+                // A form may leave out the count ("the item") where "one" means exactly 1,
+                // never the other values. Where "one" also covers 21, 31… (Ukrainian),
+                // every form has to say the number.
+                var oneIsOnlyOne = Plural.CategoryOf(21, CultureOf(file)) != PluralCategory.One;
+                var expected = Placeholders(english).Where(p => p != 0 || !oneIsOnlyOne).ToHashSet();
                 foreach (var form in Plural.Parse(value).Values)
-                    Assert.True(expected.SetEquals(Placeholders(form).Where(p => p != 0)), $"{file}: {key} \"{form}\"");
+                    Assert.True(expected.SetEquals(Placeholders(form).Where(p => p != 0 || !oneIsOnlyOne)), $"{file}: {key} \"{form}\"");
             }
             else
             {
@@ -80,9 +83,40 @@ public partial class ResourceTests
         }
     }
 
+    // The one date in the app's text: a pattern that throws, or drops the year, only shows
+    // on an item's page in that language.
+    [Theory]
+    [MemberData(nameof(Files))]
+    public void TheAddedDateFormats(string file)
+    {
+        var culture = CultureOf(file);
+        var text = string.Format(culture, Load(file)["Item_Added"], new DateTime(2026, 11, 3));
+        Assert.Contains("2026", text);
+        Assert.Contains("3", text);
+    }
+
     [Fact]
     public void EveryTagColourHasAName() =>
         Assert.Empty(TagPalette.NameKeys.Except(English.Value.Keys));
+
+    // A language is offered to Android (locales_config.xml, MainActivity) and Apple
+    // (Info.plist) only once its file exists, and offered as soon as it does.
+    [Fact]
+    public void TheLanguageListsMatchTheFiles()
+    {
+        var files = Directory.GetFiles(StringsDir, "AppResources*.resx")
+            .Select(f => CultureOf(Path.GetFileName(f)).Name).Order().ToList();
+
+        var dir = Path.Combine(StringsDir, "languages");
+        string Read(string name) => File.ReadAllText(Path.Combine(dir, name));
+        List<string> Sorted(IEnumerable<string> values) => values.Order().ToList();
+
+        Assert.Equal(files, Sorted(AndroidLocale().Matches(Read("locales_config.xml")).Select(m => m.Groups[1].Value)));
+        Assert.Equal(files, Sorted(Quoted().Matches(SupportedArray().Match(Read("MainActivity.cs.txt")).Groups[1].Value).Select(m => m.Groups[1].Value)));
+        foreach (var plist in new[] { "ios.plist", "maccatalyst.plist" })
+            Assert.Equal(files, Sorted(PlistLocalizations().Match(Read(plist)).Groups[1].Value
+                .Split("<string>", StringSplitOptions.RemoveEmptyEntries).Select(s => s.Split("</string>")[0].Trim()).Where(s => s.Length > 0)));
+    }
 
     private static bool IsPlural(string value) => PluralPattern().IsMatch(value);
 
@@ -102,6 +136,19 @@ public partial class ResourceTests
     [GeneratedRegex(@"^\s*(one|few|many|other)\s*:")]
     private static partial Regex PluralPattern();
 
-    [GeneratedRegex(@"\{(\d+)(?:[,:][^}]*)?\}")]
+    // {0}, {1:d MMM yyyy}…, but not an escaped {{0}}.
+    [GeneratedRegex(@"(?<!\{)\{(\d+)(?:[,:][^}]*)?\}")]
     private static partial Regex Placeholder();
+
+    [GeneratedRegex(@"android:name=""([a-z]{2,3})""")]
+    private static partial Regex AndroidLocale();
+
+    [GeneratedRegex(@"string\[\] Supported = \[([^\]]*)\]")]
+    private static partial Regex SupportedArray();
+
+    [GeneratedRegex(@"""([^""]+)""")]
+    private static partial Regex Quoted();
+
+    [GeneratedRegex(@"<key>CFBundleLocalizations</key>\s*<array>(.*?)</array>", RegexOptions.Singleline)]
+    private static partial Regex PlistLocalizations();
 }

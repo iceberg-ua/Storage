@@ -33,6 +33,10 @@
   <!-- ResourceTests reads the app's text the same way. -->
   <ItemGroup>
     <None Include="..\..\src\Storage.App\Resources\Strings\*.resx" Link="strings\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\Storage.App\Platforms\Android\Resources\xml\locales_config.xml" Link="strings\languages\locales_config.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\Storage.App\Platforms\Android\MainActivity.cs" Link="strings\languages\MainActivity.cs.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\Storage.App\Platforms\iOS\Info.plist" Link="strings\languages\ios.plist" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\Storage.App\Platforms\MacCatalyst\Info.plist" Link="strings\languages\maccatalyst.plist" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
