@@ -32,6 +32,9 @@ public static class Icons
     public static readonly string Places =
         RoundRect(3, 3, 7, 7, 2) + RoundRect(14, 3, 7, 7, 2) + RoundRect(3, 14, 7, 7, 2) + RoundRect(14, 14, 7, 7, 2);
 
+    /// <summary>A square with a plus: a new location inside this one.</summary>
+    public static readonly string PlaceInside = RoundRect(3, 3, 18, 18, 4) + "M12 8v8M8 12h8";
+
     /// <summary>Three dots; drawn filled.</summary>
     public static readonly string More = Circle(5, 12, 1.8) + Circle(12, 12, 1.8) + Circle(19, 12, 1.8);
 

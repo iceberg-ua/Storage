@@ -83,14 +83,13 @@
 
     <!-- The page draws its own back button in the header, over the photo when there is
          one, so Shell's bar is hidden. Android's Back button still pops as usual. -->
-    <Grid RowDefinitions="*,Auto">
+    <Grid>
 
         <!-- Items stored here, two to a row, under the header. The locations inside this
-             one are the header's chips. The wrapper hides it, rather than just covering
-             it, while the location is missing, so a screen reader does not reach the list
-             underneath the message. -->
-        <Grid Grid.Row="0"
-              IsVisible="{Binding IsMissing, Converter={StaticResource InvertedBoolConverter}}">
+             one are the header's chips. The wrapper hides it and the buttons over it,
+             rather than just covering them, while the location is missing, so a screen
+             reader does not reach them underneath the message. -->
+        <Grid IsVisible="{Binding IsMissing, Converter={StaticResource InvertedBoolConverter}}">
             <!-- No EmptyView: on Android, with a two-column grid and a header, an empty
                  list lays the header and the empty view out as two cells side by side.
                  The header carries the "nothing here" line instead. -->
@@ -104,22 +103,45 @@
                     <!-- BindingContext set in code-behind; see PlaceHeader.xaml. -->
                     <views:PlaceHeader x:Name="Header" />
                 </CollectionView.Header>
+                <!-- Room under the last row, so it scrolls clear of the floating buttons:
+                     their 56 and the 23 under them, less the 14 a tile already has below
+                     it, plus a gap as tall as the one under them. An empty view: a
+                     transparent BoxView here draws black on Android. -->
+                <CollectionView.Footer>
+                    <ContentView HeightRequest="88" />
+                </CollectionView.Footer>
             </CollectionView>
-        </Grid>
 
-        <controls:IconButton Grid.Row="1"
-                Glyph="{x:Static controls:Icons.Camera}"
-                Text="New item here"
-                Style="{StaticResource PrimaryPill}"
-                Command="{Binding NewItemCommand}"
-                IsVisible="{Binding IsMissing, Converter={StaticResource InvertedBoolConverter}}"
-                Margin="20,8,20,20"
-                SemanticProperties.Description="{Binding Name, StringFormat='New item in {0}: opens the camera'}" />
+            <!-- The two ways to add here, floating over the list as in the mockup: a new
+                 item takes the width, a location inside takes what its label needs. On a
+                 narrow phone or with large text, Sub-location gives up its label rather
+                 than squeeze New item here; see the code-behind. -->
+            <Grid x:Name="AddRow"
+                  SizeChanged="OnAddRowSizeChanged"
+                  ColumnDefinitions="*,Auto"
+                  ColumnSpacing="10"
+                  Margin="20,0,20,23"
+                  VerticalOptions="End">
+                <controls:IconButton x:Name="NewItemButton"
+                        Grid.Column="0"
+                        Glyph="{x:Static controls:Icons.Camera}"
+                        Text="New item here"
+                        Style="{StaticResource PrimaryPill}"
+                        Command="{Binding NewItemCommand}"
+                        SemanticProperties.Description="{Binding Name, StringFormat='New item in {0}: opens the camera'}" />
+                <controls:IconButton x:Name="SubLocationButton"
+                        Grid.Column="1"
+                        Glyph="{x:Static controls:Icons.PlaceInside}"
+                        Text="Sub-location"
+                        Style="{StaticResource SurfacePill}"
+                        Command="{Binding AddSubPlaceCommand}"
+                        SemanticProperties.Description="{Binding Name, StringFormat='New location inside {0}'}" />
+            </Grid>
+        </Grid>
 
         <!-- Deleted while this page was underneath another one, from a search on a
              tab. Said plainly, with a way out, instead of popping during OnAppearing. -->
-        <VerticalStackLayout Grid.RowSpan="2"
-                             IsVisible="{Binding IsMissing}"
+        <VerticalStackLayout IsVisible="{Binding IsMissing}"
                              BackgroundColor="{AppThemeBinding Light={StaticResource Canvas}, Dark={StaticResource CanvasDark}}"
                              Padding="32"
                              Spacing="16"
