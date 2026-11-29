@@ -114,52 +114,35 @@
                    LineBreakMode="TailTruncation" />
         </VerticalStackLayout>
 
-        <!-- Locations inside this one, as chips: one tap opens it, and the last chip
-             adds another. A row rather than a second list, so the items below stay the
-             main content of the page. -->
-        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-            <HorizontalStackLayout Spacing="8">
-                <!-- Hidden when empty: an empty stack still takes a spacing slot, which
-                     pushed "+ Location inside" 8 dp in from the margin. -->
-                <HorizontalStackLayout BindableLayout.ItemsSource="{Binding SubPlaces}"
-                                       Spacing="8"
-                                       IsVisible="{Binding SubPlaces.Count, Converter={StaticResource CountToBoolConverter}}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="models:LocationSummary">
-                            <Border Style="{StaticResource ChoiceChip}"
-                                    SemanticProperties.Description="{Binding Location.Name, StringFormat='Open {0}'}">
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlaceViewModel}}, Path=OpenSubPlaceCommand}"
-                                                          CommandParameter="{Binding .}" />
-                                </Border.GestureRecognizers>
-                                <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
-                                    <Label Text="{Binding Location.Name}"
-                                           FontFamily="JakartaSemiBold"
-                                           FontSize="14"
-                                           VerticalOptions="Center" />
-                                    <Label Text="{Binding ItemCount}"
-                                           FontSize="14"
-                                           Opacity="0.75"
-                                           VerticalOptions="Center" />
-                                </HorizontalStackLayout>
-                            </Border>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </HorizontalStackLayout>
-
-                <Border Style="{StaticResource SuggestionChip}"
-                        HeightRequest="40"
-                        StrokeShape="RoundRectangle 20"
-                        Padding="16,0"
-                        SemanticProperties.Description="Add a location inside this one">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding AddSubPlaceCommand}" />
-                    </Border.GestureRecognizers>
-                    <Label Text="+ Location inside"
-                           FontFamily="JakartaSemiBold"
-                           FontSize="14"
-                           VerticalOptions="Center" />
-                </Border>
+        <!-- Locations inside this one, as chips: one tap opens it. A row rather than a
+             second list, so the items below stay the main content of the page. A new
+             one is added with the Sub-location button at the bottom of the page.
+             Hidden when there are none, so it does not leave an empty slot. -->
+        <ScrollView Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never"
+                    IsVisible="{Binding SubPlaces.Count, Converter={StaticResource CountToBoolConverter}}">
+            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding SubPlaces}" Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:LocationSummary">
+                        <Border Style="{StaticResource ChoiceChip}"
+                                SemanticProperties.Description="{Binding Location.Name, StringFormat='Open {0}'}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlaceViewModel}}, Path=OpenSubPlaceCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                                <Label Text="{Binding Location.Name}"
+                                       FontFamily="JakartaSemiBold"
+                                       FontSize="14"
+                                       VerticalOptions="Center" />
+                                <Label Text="{Binding ItemCount}"
+                                       FontSize="14"
+                                       Opacity="0.75"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
             </HorizontalStackLayout>
         </ScrollView>
 

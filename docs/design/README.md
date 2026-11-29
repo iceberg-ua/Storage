@@ -94,9 +94,9 @@ code and delete the line. An open question (rather than a decided difference) be
 - The path above the name is the whole way down ("Locations › Garage"), each step tappable;
   the mockup shows only the parent.
 - The sub-location chips open that sub-location; there is no "All" chip and they do not filter
-  the list. A dashed "+ Location inside" chip replaces the floating Sub-place button.
-- One "New item here" button at the bottom instead of "Snap into Garage", in its own row
-  under the list rather than floating over it.
+  the list.
+- The two floating buttons read "New item here" and "Sub-location", not "Snap into Garage"
+  and "Sub-place".
 - No "Recently added" sort menu and no Grid · List switch.
 - Tiles show tag dots but not the sub-location name, and hide ×1.
 - With a photo, the app shows it as a rounded card under the header, not full-bleed under a
