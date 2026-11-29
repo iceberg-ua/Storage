@@ -106,7 +106,7 @@
     <value>· optional</value>
   </data>
   <data name="Common_NewItem" xml:space="preserve">
-    <value>Neuer Gegenstand</value>
+    <value>Neuer Artikel</value>
   </data>
   <data name="Common_NewLocation" xml:space="preserve">
     <value>Neuer Ort</value>
@@ -151,7 +151,7 @@
     <value>Anzahl erhöhen</value>
   </data>
   <data name="Count_Items" xml:space="preserve">
-    <value>one: {0} Gegenstand | other: {0} Gegenstände</value>
+    <value>one: {0} Artikel | other: {0} Artikel</value>
   </data>
   <data name="Count_Locations" xml:space="preserve">
     <value>one: {0} Ort | other: {0} Orte</value>
@@ -184,13 +184,13 @@
     <value>Zu viele Fotos</value>
   </data>
   <data name="Photos_MostForOneItem" xml:space="preserve">
-    <value>Das ist das Maximum für einen Gegenstand</value>
+    <value>Das ist das Maximum für einen Artikel</value>
   </data>
   <data name="Photos_Limit" xml:space="preserve">
-    <value>Ein Gegenstand kann bis zu {0} Fotos haben.</value>
+    <value>Ein Artikel kann bis zu {0} Fotos haben.</value>
   </data>
   <data name="Photos_LimitTapNext" xml:space="preserve">
-    <value>Ein Gegenstand kann bis zu {0} Fotos haben. Tippe auf „Weiter“, um ihn zu beschreiben.</value>
+    <value>Ein Artikel kann bis zu {0} Fotos haben. Tippe auf „Weiter“, um ihn zu beschreiben.</value>
   </data>
   <data name="Home_OpensFind" xml:space="preserve">
     <value>Öffnet den Tab „Suche“</value>
@@ -244,7 +244,7 @@
     <value>Orte darin</value>
   </data>
   <data name="Place_Items" xml:space="preserve">
-    <value>Gegenstände</value>
+    <value>Artikel</value>
   </data>
   <data name="Place_Empty" xml:space="preserve">
     <value>Direkt hier liegt noch nichts. Tippe auf „Hier hinzufügen“, um etwas abzulegen.</value>
@@ -253,7 +253,7 @@
     <value>Hier hinzufügen</value>
   </data>
   <data name="Place_NewItemDescription" xml:space="preserve">
-    <value>Neuer Gegenstand in {0}: öffnet die Kamera</value>
+    <value>Neuer Artikel in {0}: öffnet die Kamera</value>
   </data>
   <data name="Place_SubLocation" xml:space="preserve">
     <value>Unterort</value>
@@ -286,10 +286,10 @@
     <value>{0} an einen anderen Ort verschieben</value>
   </data>
   <data name="Item_Gone" xml:space="preserve">
-    <value>Diesen Gegenstand gibt es nicht mehr</value>
+    <value>Diesen Artikel gibt es nicht mehr</value>
   </data>
   <data name="Item_CouldNotOpen" xml:space="preserve">
-    <value>Dieser Gegenstand konnte nicht geöffnet werden</value>
+    <value>Dieser Artikel konnte nicht geöffnet werden</value>
   </data>
   <data name="Item_CouldNotChangeQuantity" xml:space="preserve">
     <value>Anzahl konnte nicht geändert werden</value>
@@ -310,28 +310,28 @@
     <value>Aus dem Ort nehmen</value>
   </data>
   <data name="Item_CouldNotMove" xml:space="preserve">
-    <value>Gegenstand konnte nicht verschoben werden</value>
+    <value>Artikel konnte nicht verschoben werden</value>
   </data>
   <data name="Item_StillWhereItWas" xml:space="preserve">
     <value>Er ist noch da, wo er war.</value>
   </data>
   <data name="Item_Delete" xml:space="preserve">
-    <value>Gegenstand löschen</value>
+    <value>Artikel löschen</value>
   </data>
   <data name="Item_DeleteTitle" xml:space="preserve">
-    <value>Gegenstand löschen</value>
+    <value>Artikel löschen</value>
   </data>
   <data name="Item_DeleteConfirm" xml:space="preserve">
     <value>„{0}“ wirklich löschen?</value>
   </data>
   <data name="Item_CouldNotDelete" xml:space="preserve">
-    <value>Gegenstand konnte nicht gelöscht werden</value>
+    <value>Artikel konnte nicht gelöscht werden</value>
   </data>
   <data name="ItemForm_EditTitle" xml:space="preserve">
-    <value>Gegenstand bearbeiten</value>
+    <value>Artikel bearbeiten</value>
   </data>
   <data name="ItemForm_Save" xml:space="preserve">
-    <value>Gegenstand speichern</value>
+    <value>Artikel speichern</value>
   </data>
   <data name="ItemForm_MakeMainPhoto" xml:space="preserve">
     <value>Zum Hauptfoto machen</value>
@@ -388,10 +388,10 @@
     <value>Ort speichern</value>
   </data>
   <data name="LocationForm_AddItemHere" xml:space="preserve">
-    <value>Gegenstand hier hinzufügen</value>
+    <value>Artikel hier hinzufügen</value>
   </data>
   <data name="LocationForm_AddItemHereDescription" xml:space="preserve">
-    <value>Gegenstand hier hinzufügen: öffnet die Kamera</value>
+    <value>Artikel hier hinzufügen: öffnet die Kamera</value>
   </data>
   <data name="LocationForm_Photo" xml:space="preserve">
     <value>Foto</value>
@@ -463,10 +463,10 @@
     <value>Nichts wurde gespeichert. Prüfe den übergeordneten Ort und versuch es noch einmal.</value>
   </data>
   <data name="Create_Item" xml:space="preserve">
-    <value>Gegenstand</value>
+    <value>Artikel</value>
   </data>
   <data name="Create_ItemDescription" xml:space="preserve">
-    <value>Gegenstand anlegen</value>
+    <value>Artikel anlegen</value>
   </data>
   <data name="Create_LocationDescription" xml:space="preserve">
     <value>Ort anlegen</value>
@@ -484,10 +484,10 @@
     <value>one: Sein Unterort kommt nach „{1}“. | other: Seine {0} Unterorte kommen nach „{1}“.</value>
   </data>
   <data name="LocationDelete_ItemsLoseLocation" xml:space="preserve">
-    <value>one: Der Gegenstand, der direkt in diesem Ort liegt, hat dann keinen Ort mehr. | other: Die {0} Gegenstände, die direkt in diesem Ort liegen, haben dann keinen Ort mehr.</value>
+    <value>one: Der Artikel, der direkt in diesem Ort liegt, hat dann keinen Ort mehr. | other: Die {0} Artikel, die direkt in diesem Ort liegen, haben dann keinen Ort mehr.</value>
   </data>
   <data name="LocationDelete_ItemsToParent" xml:space="preserve">
-    <value>one: Der Gegenstand, der direkt in diesem Ort liegt, kommt nach „{1}“. | other: Die {0} Gegenstände, die direkt in diesem Ort liegen, kommen nach „{1}“.</value>
+    <value>one: Der Artikel, der direkt in diesem Ort liegt, kommt nach „{1}“. | other: Die {0} Artikel, die direkt in diesem Ort liegen, kommen nach „{1}“.</value>
   </data>
   <data name="LocationDelete_EverythingInside" xml:space="preserve">
     <value>Alles darin mitlöschen</value>
@@ -565,13 +565,13 @@
     <value>Nimm es noch einmal auf.</value>
   </data>
   <data name="Camera_CouldNotOpenForm" xml:space="preserve">
-    <value>Formular für den Gegenstand konnte nicht geöffnet werden</value>
+    <value>Formular für den Artikel konnte nicht geöffnet werden</value>
   </data>
   <data name="Camera_DiscardTitle" xml:space="preserve">
     <value>Fotos verwerfen?</value>
   </data>
   <data name="Camera_DiscardBody" xml:space="preserve">
-    <value>one: Es wurde noch kein Gegenstand angelegt; das Foto wird gelöscht. | other: Es wurde noch kein Gegenstand angelegt; die {0} Fotos werden gelöscht.</value>
+    <value>one: Es wurde noch kein Artikel angelegt; das Foto wird gelöscht. | other: Es wurde noch kein Artikel angelegt; die {0} Fotos werden gelöscht.</value>
   </data>
   <data name="Camera_Discard" xml:space="preserve">
     <value>Verwerfen</value>
@@ -595,10 +595,10 @@
     <value>{0} von {1} Fotos</value>
   </data>
   <data name="Camera_NextNoPhoto" xml:space="preserve">
-    <value>Weiter: Gegenstand beschreiben, ohne Foto</value>
+    <value>Weiter: Artikel beschreiben, ohne Foto</value>
   </data>
   <data name="Camera_NextWithPhotos" xml:space="preserve">
-    <value>one: Weiter: Gegenstand beschreiben, mit einem Foto | other: Weiter: Gegenstand beschreiben, mit {0} Fotos</value>
+    <value>one: Weiter: Artikel beschreiben, mit einem Foto | other: Weiter: Artikel beschreiben, mit {0} Fotos</value>
   </data>
   <data name="Camera_WhereDoesItGo" xml:space="preserve">
     <value>Wohin kommt es?</value>
@@ -616,10 +616,10 @@
     <value>Kommt an keinen Ort. Ändern</value>
   </data>
   <data name="Find_SearchPlaceholder" xml:space="preserve">
-    <value>Gegenstände, Orte, Tags suchen</value>
+    <value>Artikel, Orte, Tags suchen</value>
   </data>
   <data name="Find_SearchDescription" xml:space="preserve">
-    <value>Gegenstände, Orte und Tags suchen</value>
+    <value>Artikel, Orte und Tags suchen</value>
   </data>
   <data name="Find_ClearText" xml:space="preserve">
     <value>Text löschen</value>
@@ -682,7 +682,7 @@
     <value>Nach Tag stöbern</value>
   </data>
   <data name="Find_ShowItemsTagged" xml:space="preserve">
-    <value>Gegenstände mit Tag {0} anzeigen</value>
+    <value>Artikel mit Tag {0} anzeigen</value>
   </data>
   <data name="Find_EverythingStored" xml:space="preserve">
     <value>Alles Aufbewahrte</value>
@@ -694,10 +694,10 @@
     <value>{0}, in {1}</value>
   </data>
   <data name="Find_Items" xml:space="preserve">
-    <value>Gegenstände</value>
+    <value>Artikel</value>
   </data>
   <data name="Find_ItemsCount" xml:space="preserve">
-    <value>Gegenstände · {0}</value>
+    <value>Artikel · {0}</value>
   </data>
   <data name="Find_LocationsCount" xml:space="preserve">
     <value>Orte · {0}</value>
@@ -715,7 +715,7 @@
     <value>Nichts passt zu diesen Filtern</value>
   </data>
   <data name="Find_TagsNotOnLocations" xml:space="preserve">
-    <value>Tags gibt es nur für Gegenstände, nicht für Orte</value>
+    <value>Tags gibt es nur für Artikel, nicht für Orte</value>
   </data>
   <data name="Find_NoLocationMatches" xml:space="preserve">
     <value>Kein Ort passt</value>
@@ -727,7 +727,7 @@
     <value>Dieses Tag gibt es nicht mehr, daher wird alles angezeigt.</value>
   </data>
   <data name="Find_NoTagsYet" xml:space="preserve">
-    <value>Es gibt noch keine Tags. Leg eines im Tab „Tags“ oder bei einem Gegenstand an.</value>
+    <value>Es gibt noch keine Tags. Leg eines im Tab „Tags“ oder bei einem Artikel an.</value>
   </data>
   <data name="Find_EveryTagIsAFilter" xml:space="preserve">
     <value>Alle Tags sind schon Filter.</value>
@@ -808,16 +808,16 @@
     <value>Noch keine Tags</value>
   </data>
   <data name="Tags_EmptyBody" xml:space="preserve">
-    <value>Ein Tag fasst Gegenstände über Orte hinweg zusammen: alles fürs Camping zum Beispiel, wo immer es liegt. Leg hier eines an oder gib eines bei einem Gegenstand ein.</value>
+    <value>Ein Tag fasst Artikel über Orte hinweg zusammen: alles fürs Camping zum Beispiel, wo immer es liegt. Leg hier eines an oder gib eines bei einem Artikel ein.</value>
   </data>
   <data name="Tags_SummaryNone" xml:space="preserve">
-    <value>Gegenstände über Orte hinweg gruppieren</value>
+    <value>Artikel über Orte hinweg gruppieren</value>
   </data>
   <data name="Tags_Summary" xml:space="preserve">
-    <value>one: {0} Tag · tippe es an, um seine Gegenstände anzuzeigen | other: {0} Tags · tippe eines an, um seine Gegenstände anzuzeigen</value>
+    <value>one: {0} Tag · tippe es an, um seine Artikel anzuzeigen | other: {0} Tags · tippe eines an, um seine Artikel anzuzeigen</value>
   </data>
   <data name="Tags_ShowsItemsHint" xml:space="preserve">
-    <value>Zeigt die Gegenstände mit diesem Tag</value>
+    <value>Zeigt die Artikel mit diesem Tag</value>
   </data>
   <data name="Tags_EditNamed" xml:space="preserve">
     <value>Tag {0} bearbeiten</value>
@@ -856,13 +856,13 @@
     <value>Umbenennen ändert es überall</value>
   </data>
   <data name="Tag_ShowItems" xml:space="preserve">
-    <value>Gegenstände anzeigen</value>
+    <value>Artikel anzeigen</value>
   </data>
   <data name="Tag_UsageNone" xml:space="preserve">
-    <value>Noch an keinem Gegenstand</value>
+    <value>Noch an keinem Artikel</value>
   </data>
   <data name="Tag_Usage" xml:space="preserve">
-    <value>one: An einem Gegenstand | other: An {0} Gegenständen</value>
+    <value>one: An einem Artikel | other: An {0} Artikeln</value>
   </data>
   <data name="Tag_Gone" xml:space="preserve">
     <value>Dieses Tag gibt es nicht mehr</value>
@@ -871,10 +871,10 @@
     <value>„{0}“ löschen? {1}</value>
   </data>
   <data name="TagDelete_NotOnItems" xml:space="preserve">
-    <value>Das Tag hängt an keinem Gegenstand.</value>
+    <value>Das Tag hängt an keinem Artikel.</value>
   </data>
   <data name="TagDelete_OnItems" xml:space="preserve">
-    <value>one: Das Tag wird von einem Gegenstand entfernt. | other: Das Tag wird von {0} Gegenständen entfernt.</value>
+    <value>one: Das Tag wird von einem Artikel entfernt. | other: Das Tag wird von {0} Artikeln entfernt.</value>
   </data>
   <data name="TagDelete_CouldNotDelete" xml:space="preserve">
     <value>Tag konnte nicht gelöscht werden</value>
