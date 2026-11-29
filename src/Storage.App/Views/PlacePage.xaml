@@ -113,18 +113,24 @@
             </CollectionView>
 
             <!-- The two ways to add here, floating over the list as in the mockup: a new
-                 item takes the width, a location inside takes what its label needs. -->
-            <Grid ColumnDefinitions="*,Auto"
+                 item takes the width, a location inside takes what its label needs. On a
+                 narrow phone or with large text, Sub-location gives up its label rather
+                 than squeeze New item here; see the code-behind. -->
+            <Grid x:Name="AddRow"
+                  SizeChanged="OnAddRowSizeChanged"
+                  ColumnDefinitions="*,Auto"
                   ColumnSpacing="10"
                   Margin="20,0,20,23"
                   VerticalOptions="End">
-                <controls:IconButton Grid.Column="0"
+                <controls:IconButton x:Name="NewItemButton"
+                        Grid.Column="0"
                         Glyph="{x:Static controls:Icons.Camera}"
                         Text="New item here"
                         Style="{StaticResource PrimaryPill}"
                         Command="{Binding NewItemCommand}"
                         SemanticProperties.Description="{Binding Name, StringFormat='New item in {0}: opens the camera'}" />
-                <controls:IconButton Grid.Column="1"
+                <controls:IconButton x:Name="SubLocationButton"
+                        Grid.Column="1"
                         Glyph="{x:Static controls:Icons.PlaceInside}"
                         Text="Sub-location"
                         Style="{StaticResource SurfacePill}"

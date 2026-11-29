@@ -115,7 +115,7 @@ code and delete the line. An open question (rather than a decided difference) be
 **Location form** (`location-form.html`)
 - The photo row has camera, gallery and Remove buttons instead of Change and Remove.
 - The edit page has "Add item here" but not the "In this place" card with counts and Sub-place
-  (Sub-place lives on the location's page).
+  (the Sub-location button lives on the location's page).
 
 **Pick location** (`pick-location.html`)
 - No "New place in Garage" row.

@@ -66,7 +66,7 @@
 
     <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}" />
 
-    <!-- A white pill beside the primary one: Move, Cancel, Sub-place. 54 high, as the
+    <!-- A white pill beside the primary one: Move, Cancel. 54 high, as the
          Move | Edit pair is in the mockups. -->
     <Style TargetType="Button" x:Key="SecondaryButton" BasedOn="{StaticResource BaseButton}">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}" />
@@ -168,6 +168,10 @@
         <Setter Property="IconWeight" Value="1.8" />
         <Setter Property="Spacing" Value="8" />
         <Setter Property="Shadow" Value="{StaticResource FloatingButtonShadow}" />
+        <!-- On a dark page the shadow does not show, and the fill is close to the
+             page's, so a hairline keeps the button's edge. -->
+        <Setter Property="Stroke" Value="{AppThemeBinding Light=Transparent, Dark={StaticResource HairlineDark}}" />
+        <Setter Property="StrokeThickness" Value="1" />
     </Style>
 
     <!-- Soft accent fill for in-card actions: "Show items", "Add item here", "Change". -->
@@ -285,8 +289,8 @@
         <Setter Property="HeightRequest" Value="36" />
     </Style>
 
-    <!-- Sub-place filter chips on a place page. The selected chip is Ink-filled with
-         no stroke, set by the list's Selected visual state rather than a second style. -->
+    <!-- A white chip with a hairline: the sub-location chips on a location's page (one
+         tap opens it) and the item form's tag suggestions. -->
     <Style TargetType="Border" x:Key="ChoiceChip" BasedOn="{StaticResource Chip}">
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}" />
         <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Hairline}, Dark={StaticResource HairlineDark}}" />
