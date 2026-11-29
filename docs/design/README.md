@@ -30,30 +30,36 @@ a few lead nowhere (`href="#"`), such as "See all" on Home. The font
 | `tags.html` | `Views/TagsPage.xaml` |
 | `edit-tag.html` | `Views/EditTagPage.xaml` |
 
+Three screens also have a dark-mode version, to review the dark theme against:
+`home-dark.html`, `location-dark.html` and `item-form-dark.html`. The other screens follow the
+same rules (see Dark mode below).
+
 ## Tokens
 
-`tokens.json` lists the design's colours (light theme), the tag palette, and the few
+`tokens.json` lists the design's colours (light and dark), the tag palette, and the few
 mockup-only shades (photo stand-ins, the camera screen, web-only states), each with what the
 app uses instead. `tests/Storage.Tests/DesignTokenTests.cs` checks that:
 
-- every token matches `src/Storage.App/Resources/Styles/Colors.xaml`, and has a `…Dark` variant there
+- every light and dark token matches `src/Storage.App/Resources/Styles/Colors.xaml`, and
+  every light token has a `…Dark` partner
 - the tag palette matches `TagPalette`
 - every colour in `screens/*.html` is one of the listed ones
 
 So a colour change touches `tokens.json` and whichever side it starts on, in the same PR. The
 test does not check that a mockup uses the *right* token in a given place; that is review.
 
-| Token | Light | Used for |
-| --- | --- | --- |
-| Canvas | `#F6F4EF` | page background |
-| Surface | `#FFFFFF` | cards, fields, round icon buttons |
-| SurfaceSunken | `#ECE8DF` | segment tracks, stepper minus (`#F0ECE4` in the mockups), photo placeholders |
-| Hairline | `#E4DFD4` | dividers, outlined buttons and chips (fields have no outline until focused) |
-| Ink | `#1C1B19` | text, ink-filled buttons (Edit, New tag) |
-| InkMuted | `#5F5B53` | captions, counts, paths |
-| Primary | `#0F6E6E` | main buttons, focus ring, links |
-| PrimarySoft / OnPrimarySoft | `#DCEDEA` / `#0B5555` | location chips, soft buttons |
-| Danger | `#B3261E` | Delete, field errors |
+| Token | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| Canvas | `#F6F4EF` | `#141412` | page background |
+| Surface | `#FFFFFF` | `#1F1E1B` | cards, fields, round icon buttons |
+| SurfaceSunken | `#ECE8DF` | `#2A2925` | segment tracks, stepper minus (`#F0ECE4` in the mockups), photo placeholders |
+| Hairline | `#E4DFD4` | `#34322D` | dividers, outlined buttons and chips (fields have no outline until focused) |
+| Ink | `#1C1B19` | `#F3F1EC` | text, ink-filled buttons (Edit, New tag) |
+| InkMuted | `#5F5B53` | `#ABA69C` | captions, counts, paths |
+| Primary | `#0F6E6E` | `#6FC7C7` | main buttons, focus ring, links |
+| on Primary | `#FFFFFF` | `#242424` (PrimaryDarkText) | text and icons on a Primary fill |
+| PrimarySoft / OnPrimarySoft | `#DCEDEA` / `#0B5555` | `#173C3B` / `#A6E2DC` | location chips, soft buttons |
+| Danger | `#B3261E` | `#F2B8B5` | Delete, field errors |
 
 Icons are the mockups' own SVG paths, copied into `Controls/Icons.cs` and drawn by
 `Controls/Icon` (or `Controls/IconButton` when they are tappable), so they take the theme's
@@ -66,6 +72,30 @@ SemiBold, Bold, ExtraBold), letter by letter where Jakarta has no glyph
 (`Platforms/Android/CyrillicFallbackFontManager.cs`, Android 10 and later). The mockups
 show Latin text only.
 Corners: 16 for fields, 20–22 for cards, full pills for buttons and chips.
+
+## Dark mode
+
+The app follows the phone's light or dark setting. Dark mode is the light design with each
+colour swapped for its dark partner in the table above, through `AppThemeBinding`; there are
+no dark-only colours. On top of that swap:
+
+- **The accent gets lighter, so the text on it gets dark.** On a Primary fill (Save, New item
+  here, the stepper's +, the camera button) text and icons are PrimaryDarkText, not white.
+  On an Ink fill (Edit, New tag) they are Ink.
+- **Photos never change.** No dimming or tint. Neither do tag colours: every tag colour is
+  dark enough for white text in both themes.
+- **Over a photo, the small white heart discs stay white** with Ink inside, as a photo can be
+  any colour. Other badges on photos (×4, the remove button) follow the theme.
+- **Shadows don't show on a dark background.** Cards on the page need nothing more: Surface
+  on Canvas is enough contrast. A white surface floating over content (the Sub-location
+  button) gets a 1px Hairline edge in dark mode instead, as `SurfacePill` does.
+- **The accent glow** under the camera button and a floating primary button stays.
+- **Mockup-only shades** follow the token the app uses for them (see `tokens.json`); the search
+  match highlight is `#FCE7A6` light and `#6B5510` dark.
+
+A new screen or component needs no dark mockup of its own as long as it uses the tokens. Add
+one when it does something the rules above don't cover, and update a `…-dark.html` whenever
+its light screen changes.
 
 ## Known differences
 
@@ -145,7 +175,8 @@ code and delete the line. An open question (rather than a decided difference) be
 
 ## Changing the design
 
-- A UI change updates the matching mockup in the same PR. The mockups are hand-written HTML
+- A UI change updates the matching mockup in the same PR, and its `…-dark.html` too if it has
+  one. The mockups are hand-written HTML
   with inline styles; edit them directly.
 - If the code has to differ from the mockup (a MAUI limitation, say), update the mockup to
   what the code does, or add the difference to the list above.
