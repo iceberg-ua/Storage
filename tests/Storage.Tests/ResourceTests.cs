@@ -68,13 +68,17 @@ public partial class ResourceTests
             var english = English.Value[key];
             if (IsPlural(english))
             {
-                // A form may leave out the count ("the item") where "one" means exactly 1,
-                // never the other values. Where "one" also covers 21, 31… (Ukrainian),
-                // every form has to say the number.
+                // Only the "one" form may leave out the count ("the item"), and only where
+                // "one" means exactly 1; never the other values. Where "one" also covers 21,
+                // 31… (Ukrainian), every form has to say the number.
                 var oneIsOnlyOne = Plural.CategoryOf(21, CultureOf(file)) != PluralCategory.One;
-                var expected = Placeholders(english).Where(p => p != 0 || !oneIsOnlyOne).ToHashSet();
-                foreach (var form in Plural.Parse(value).Values)
-                    Assert.True(expected.SetEquals(Placeholders(form).Where(p => p != 0 || !oneIsOnlyOne)), $"{file}: {key} \"{form}\"");
+                var expected = Placeholders(english);
+                foreach (var (category, form) in Plural.Parse(value))
+                {
+                    var mayDropCount = oneIsOnlyOne && category == PluralCategory.One;
+                    Assert.True(expected.Where(p => p != 0 || !mayDropCount).ToHashSet()
+                        .SetEquals(Placeholders(form).Where(p => p != 0 || !mayDropCount)), $"{file}: {key} \"{form}\"");
+                }
             }
             else
             {

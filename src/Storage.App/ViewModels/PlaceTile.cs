@@ -61,10 +61,12 @@ public sealed class PlaceTile
     public string Meta => LocationCounts.Describe(Card.ItemCount, Card.ChildCount) ?? Loc.Count(AppResources.Count_Items, 0);
 
     /// <summary>
-    /// <see cref="Meta"/> for the narrow tiles on a location's page, which leave 112 dp for
-    /// text: with ordinary spaces, so at large text "3 Gegenstände" puts the number on a
-    /// line of its own. Tied together it was wider than the tile, and Android broke the
-    /// word itself ("Gegenständ / e").
+    /// The counts for the narrow tiles on a location's page, which leave 112 dp for text:
+    /// each on a line of its own, with ordinary spaces. Tied with no-break spaces, "3
+    /// Gegenstände" was wider than the tile at large text and Android broke the word
+    /// itself; joined by the dot, a number could be left at the end of a line at any size.
     /// </summary>
-    public string TileMeta => Meta.Replace('\u00A0', ' ');
+    public string TileMeta =>
+        (LocationCounts.Describe(Card.ItemCount, Card.ChildCount, "\n") ?? Loc.Count(AppResources.Count_Items, 0))
+            .Replace('\u00A0', ' ');
 }
