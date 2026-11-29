@@ -199,6 +199,10 @@
     <value>one: {0} sub-location | other: {0} sub-locations</value>
     <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. The space after {0} is a no-break space, so the number stays with its word.</comment>
   </data>
+  <data name="Count_LocationsInside" xml:space="preserve">
+    <value>one: {0} location inside | other: {0} locations inside</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. The space after {0} is a no-break space, so the number stays with its word. Read by the screen reader for the Place_LocationsInside heading, not shown.</comment>
+  </data>
   <data name="Error_TryAgainInAMoment" xml:space="preserve">
     <value>Try again in a moment.</value>
     <comment>Under an error title.</comment>
@@ -302,6 +306,14 @@
   <data name="Place_EditOrDelete" xml:space="preserve">
     <value>Edit or delete {0}</value>
     <comment>{0} is a location name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Place_LocationsInside" xml:space="preserve">
+    <value>Locations inside</value>
+    <comment>Heading over the locations directly inside this one, shown as tiles.</comment>
+  </data>
+  <data name="Place_Items" xml:space="preserve">
+    <value>Items</value>
+    <comment>Heading over the items stored in this location itself.</comment>
   </data>
   <data name="Place_Empty" xml:space="preserve">
     <value>Nothing stored here itself yet. Tap New item here to add something.</value>

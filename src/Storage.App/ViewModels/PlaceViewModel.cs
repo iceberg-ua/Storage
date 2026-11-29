@@ -45,7 +45,7 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
     public bool HasItems => Items.Count > 0;
 
     /// <summary>"12 items": what a screen reader says for the "Items" heading and its bare count.</summary>
-    public string ItemsHeading => Items.Count == 1 ? "1 item" : $"{Items.Count} items";
+    public string ItemsHeading => Loc.Count(AppResources.Count_Items, Items.Count);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasNoItems))]
@@ -78,7 +78,7 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
 
     /// <summary>"4 locations inside", for a screen reader, as <see cref="ItemsHeading"/>.</summary>
     public string SubPlacesHeading =>
-        SubPlaces.Count == 1 ? "1 location inside" : $"{SubPlaces.Count} locations inside";
+        Loc.Count(AppResources.Count_LocationsInside, SubPlaces.Count);
 
     /// <summary>
     /// The location was deleted while this page was underneath another one. The page says

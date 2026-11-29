@@ -124,7 +124,7 @@
             <!-- A screen reader hears "4 locations inside" on the heading, not a bare "4"
                  after it, so the count beside it is left out of the accessible tree. -->
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                <Label Text="Locations inside"
+                <Label Text="{x:Static strings:AppResources.Place_LocationsInside}"
                        Style="{StaticResource SectionTitle}"
                        VerticalOptions="Center"
                        SemanticProperties.HeadingLevel="Level2"
@@ -152,7 +152,7 @@
                             <Border Style="{StaticResource RaisedCard}"
                                     WidthRequest="132"
                                     Padding="6,6,6,10"
-                                    SemanticProperties.Description="{Binding Name, StringFormat='Open {0}'}">
+                                    SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Common_Open}}">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlaceViewModel}}, Path=OpenSubPlaceCommand}"
                                                           CommandParameter="{Binding .}" />
@@ -184,7 +184,7 @@
         <!-- Heads the grid below, which is the list this header belongs to. Hidden with
              no items, where the line under it says so instead. -->
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding HasItems}">
-            <Label Text="Items"
+            <Label Text="{x:Static strings:AppResources.Place_Items}"
                    Style="{StaticResource SectionTitle}"
                    VerticalOptions="Center"
                    SemanticProperties.HeadingLevel="Level2"
