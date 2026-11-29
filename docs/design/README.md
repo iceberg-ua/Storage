@@ -7,7 +7,7 @@ claude.ai is a scratch space for trying ideas; whatever is chosen there is copie
 ## Viewing
 
 Open any file in `screens/` in a browser. Each is a 390 × 844 phone screen with inline styles
-and no scripts. Most buttons link to the screen they open, so `home.html` is a starting point;
+and no scripts, except `app-icon.html`, an 880 × 560 board showing the icon at its sizes. Most buttons link to the screen they open, so `home.html` is a starting point;
 a few lead nowhere (`href="#"`), such as "See all" on Home. The font
 (Plus Jakarta Sans) loads from Google Fonts, so offline the text falls back to the system font.
 
@@ -112,15 +112,16 @@ box. One flat shape in one colour: the line under the lid and the three empty co
 are cut out, so whatever is behind shows through. That keeps every version the same drawing:
 
 - **App icon:** white on teal. `appiconfg.svg` is the mark, `appicon.svg` the teal behind it.
-  It is drawn on the 108-unit Android adaptive canvas and stays inside the central 66, so no
-  launcher's circle, squircle or square crop cuts it.
+  It is drawn on the 108-unit Android adaptive canvas, centred on (54,54), with every corner
+  within 33 units of the centre. That 66-unit circle is the safe zone: a device shows only the
+  central 72 units and masks them to a circle, squircle or square, and none of those masks cuts
+  into it. The mockup's previews crop to the same 72 units (`viewBox="18 18 72 72"`).
 - **Splash screen:** the same mark on the same teal (`splash.svg`), so the app opens on its
-  own icon.
-- **Themed icon (Android 13+):** the same shape, tinted by the wallpaper. Not built yet: it
-  needs a monochrome layer that MAUI does not generate.
+  own icon. Android 12+ shows it in a circle too, so it relies on the same safe zone.
+- **Themed icon (Android 13+):** the same shape, tinted by the wallpaper.
 
-Sharp corners (radius 2 on the lid, 3 on the box, 1.5 on the compartments) and a thin lid
-are deliberate: they keep it a box, not an app-grid symbol.
+Sharp corners (radius 1.68 on the lid, 2.52 on the box, 1.26 on the compartments) and a thin
+lid are deliberate: they keep it a box, not an app-grid symbol.
 
 ## Known differences
 
@@ -135,6 +136,11 @@ code and delete the line. An open question (rather than a decided difference) be
 - **Confirmations are the system's dialogs.** Delete and discard questions, including the
   location delete with its "Delete everything inside it" checkbox (`Services/CheckboxAlert.cs`),
   are Android's native alert, which the mockups do not draw.
+
+**App icon** (`app-icon.html`)
+- No themed icon: on Android 13+ with themed icons on, the app keeps its teal icon, because
+  MAUI does not generate the monochrome layer
+  ([VOL-82](https://linear.app/melnyk/issue/VOL-82/themed-app-icon-for-android-13)).
 
 **Home** (`home.html`)
 - No settings button (there is no settings page yet).
