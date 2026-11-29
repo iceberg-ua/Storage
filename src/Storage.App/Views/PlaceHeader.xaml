@@ -169,7 +169,7 @@
                                                FontSize="14"
                                                MaxLines="1"
                                                LineBreakMode="TailTruncation" />
-                                        <Label Text="{Binding Meta}"
+                                        <Label Text="{Binding TileMeta}"
                                                Style="{StaticResource Caption}"
                                                FontSize="12" />
                                     </VerticalStackLayout>

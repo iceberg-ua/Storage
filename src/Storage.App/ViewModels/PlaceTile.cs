@@ -59,4 +59,12 @@ public sealed class PlaceTile
     /// one, so the card's second line is never blank.
     /// </summary>
     public string Meta => LocationCounts.Describe(Card.ItemCount, Card.ChildCount) ?? Loc.Count(AppResources.Count_Items, 0);
+
+    /// <summary>
+    /// <see cref="Meta"/> for the narrow tiles on a location's page, which leave 112 dp for
+    /// text: with ordinary spaces, so at large text "3 Gegenstände" puts the number on a
+    /// line of its own. Tied together it was wider than the tile, and Android broke the
+    /// word itself ("Gegenständ / e").
+    /// </summary>
+    public string TileMeta => Meta.Replace('\u00A0', ' ');
 }
