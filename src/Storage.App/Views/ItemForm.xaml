@@ -184,7 +184,7 @@
               ColumnSpacing="10"
               RowSpacing="16"
               SizeChanged="OnQuantityRowSizeChanged">
-            <VerticalStackLayout x:Name="QuantityBlock" Spacing="6">
+            <VerticalStackLayout x:Name="QuantityBlock" Spacing="6" SizeChanged="OnQuantityRowSizeChanged">
                 <Label Text="Quantity" Style="{StaticResource FieldLabel}" />
                 <controls:NumericStepper Value="{Binding Quantity}" Minimum="1" />
             </VerticalStackLayout>

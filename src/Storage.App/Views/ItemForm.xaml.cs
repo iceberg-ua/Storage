@@ -11,12 +11,17 @@ public partial class ItemForm : ContentView
         InitializeComponent();
     }
 
-    private void OnQuantityRowSizeChanged(object? sender, EventArgs e) => ArrangeQuantityRow();
+    // Dispatched, not run in place. A new path raises PropertyChanged before the label's
+    // platform view has the text, so measuring then would see the old path. And a size
+    // change arrives during layout, where changing the grid's rows would ask for another
+    // layout in the middle of this one.
+    private void OnQuantityRowSizeChanged(object? sender, EventArgs e) =>
+        Dispatcher.Dispatch(ArrangeQuantityRow);
 
     private void OnLocationPathChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == Label.TextProperty.PropertyName)
-            ArrangeQuantityRow();
+            Dispatcher.Dispatch(ArrangeQuantityRow);
     }
 
     // Beside the stepper, the location field has what is left of the row. On a 360 dp

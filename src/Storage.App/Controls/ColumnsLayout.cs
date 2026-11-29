@@ -8,7 +8,7 @@ namespace Storage.App.Controls;
 /// every child in a row the height of the tallest, so cards line up. Used instead of a
 /// <c>FlexLayout</c> with a percentage basis, which on Android measures a child as if it
 /// had unlimited width: text that wraps in the card was given one line of height and
-/// cut off.
+/// cut off. Left to right only: it does not mirror for right-to-left languages.
 /// </summary>
 public class ColumnsLayout : Layout
 {
@@ -38,7 +38,8 @@ public class ColumnsLayout : Layout
             var padding = layout.Padding;
             var width = widthConstraint - padding.HorizontalThickness;
             var height = Rows(width, arrange: null);
-            return new Size(widthConstraint, height + padding.VerticalThickness);
+            // Meant for a vertical page; given no width limit, it claims none.
+            return new Size(double.IsInfinity(widthConstraint) ? 0 : widthConstraint, height + padding.VerticalThickness);
         }
 
         public Size ArrangeChildren(Rect bounds)

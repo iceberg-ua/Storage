@@ -6,7 +6,8 @@ namespace Storage.App.Controls;
 /// Lays its children out left to right, starting a new row when the next one would not
 /// fit: tag chips, filters, a path of links. Used instead of <c>FlexLayout</c>, which on
 /// Android counts a child's margin twice and places children in single precision, so a
-/// chip could come out a pixel narrower than its text and lose its last letter.
+/// chip could come out a pixel narrower than its text and lose its last letter. Left to
+/// right only: it does not mirror for right-to-left languages.
 /// </summary>
 public class WrapLayout : Layout
 {
@@ -62,7 +63,9 @@ public class WrapLayout : Layout
             foreach (var child in Visible())
             {
                 var size = child.DesiredSize;
-                if (!first && x + layout.Spacing + size.Width > width)
+                // A hair of tolerance: the arrange width is rounded to whole pixels, and a
+                // row that fitted when measured must still fit when arranged.
+                if (!first && x + layout.Spacing + size.Width > width + 0.01)
                 {
                     y += rowHeight + layout.RunSpacing;
                     x = 0;

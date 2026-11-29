@@ -54,9 +54,9 @@
         <!-- Where in the tree this list is; each step but the last goes back up to it.
              Hidden while searching, when the list holds matches from every level instead. -->
         <controls:WrapLayout Grid.Row="2"
-                    BindableLayout.ItemsSource="{Binding Crumbs}"
-                    Margin="0,-6"
-                    IsVisible="{Binding IsBrowsing}">
+                             BindableLayout.ItemsSource="{Binding Crumbs}"
+                             Margin="0,-6"
+                             IsVisible="{Binding IsBrowsing}">
             <BindableLayout.ItemTemplate>
                 <DataTemplate x:DataType="vm:PlaceCrumb">
                     <HorizontalStackLayout>
