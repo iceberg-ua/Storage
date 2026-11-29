@@ -46,6 +46,10 @@ public static class MauiProgram
 		// a page the gaps added up. Without it, lines sit as the mockups draw them.
 		Microsoft.Maui.Handlers.LabelHandler.Mapper.AppendToMapping("NoFontPadding", (handler, _) =>
 			handler.PlatformView.SetIncludeFontPadding(false));
+		// The same for a Button's text, which otherwise sat about 2 dp below the middle:
+		// the padding the font asks for is taller above the text than below it.
+		Microsoft.Maui.Handlers.ButtonHandler.Mapper.AppendToMapping("NoFontPadding", (handler, _) =>
+			handler.PlatformView.SetIncludeFontPadding(false));
 
 		// Jakarta has no Cyrillic; each weight falls back to the same weight of Manrope
 		// instead of Android's regular-only system font. Registered after ConfigureFonts,
