@@ -75,12 +75,10 @@
                          first: every swatch is dark enough for white chip text, so tags stay
                          legible by construction. The chosen one has a tick and a ring with
                          a canvas gap inside it. -->
-                    <FlexLayout BindableLayout.ItemsSource="{Binding Swatches}"
-                                Wrap="Wrap"
-                                Direction="Row">
+                    <controls:ColumnsLayout BindableLayout.ItemsSource="{Binding Swatches}"
+                                            Columns="5">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:PaletteSwatch">
-                                <ContentView FlexLayout.Basis="20%">
                                 <Border WidthRequest="64"
                                         HeightRequest="64"
                                         HorizontalOptions="Center"
@@ -109,10 +107,9 @@
                                                        IsVisible="{Binding IsSelected}" />
                                     </Border>
                                 </Border>
-                                </ContentView>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
-                    </FlexLayout>
+                    </controls:ColumnsLayout>
 
                     <Button Text="Custom colour…"
                             Style="{StaticResource SecondaryButton}"

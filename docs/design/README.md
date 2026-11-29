@@ -112,6 +112,8 @@ code and delete the line. An open question (rather than a decided difference) be
 **Item form** (`item-form.html`)
 - Two dashed add tiles (camera, gallery) instead of one "+".
 - The box for the next tag sits under the chips rather than after them on the same line.
+- When the location's path would not fit beside the quantity stepper (a phone narrower than
+  the mockups, or large text), the location field moves to a row of its own under it.
 
 **Location form** (`location-form.html`)
 - The photo row has camera, gallery and Remove buttons instead of Change and Remove.

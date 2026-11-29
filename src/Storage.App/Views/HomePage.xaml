@@ -57,56 +57,60 @@
                                 Command="{Binding SeeAllItemsCommand}" />
                     </Grid>
 
-                    <CollectionView ItemsSource="{Binding RecentItems}"
-                                    HeightRequest="174"
-                                    Margin="0,0,-20,0"
-                                    HorizontalScrollBarVisibility="Never">
-                        <CollectionView.ItemsLayout>
-                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="12" />
-                        </CollectionView.ItemsLayout>
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate x:DataType="models:Item">
-                                <VerticalStackLayout WidthRequest="116"
-                                                     Spacing="8"
-                                                     SemanticProperties.Description="{Binding Name, StringFormat='Open {0}'}">
-                                    <VerticalStackLayout.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=OpenItemCommand}"
-                                                              CommandParameter="{Binding .}" />
-                                    </VerticalStackLayout.GestureRecognizers>
-                                    <Border HeightRequest="132"
-                                            StrokeThickness="0"
-                                            StrokeShape="RoundRectangle 18"
-                                            BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceSunken}, Dark={StaticResource SurfaceSunkenDark}}">
-                                        <Grid>
-                                            <controls:Icon Glyph="{x:Static controls:Icons.Photo}"
-                                                           Size="28"
-                                                           Weight="1.6"
-                                                           Opacity="0.35"
-                                                           Color="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}" />
-                                            <Image Source="{Binding PrimaryPhotoFileName, Converter={StaticResource ThumbnailSourceConverter}}"
-                                                   Aspect="AspectFill"
-                                                   IsVisible="{Binding PrimaryPhotoFileName, Converter={StaticResource IsNotNullConverter}}"
-                                                   SemanticProperties.Description="{Binding Name, StringFormat='Photo of {0}'}" />
-                                        </Grid>
-                                    </Border>
-                                    <VerticalStackLayout Spacing="1">
-                                        <Label Text="{Binding Name}"
-                                               Style="{StaticResource StrongLabel}"
-                                               FontFamily="JakartaSemiBold"
-                                               FontSize="14"
-                                               MaxLines="1"
-                                               LineBreakMode="TailTruncation" />
-                                        <Label Text="{Binding Location.Name}"
-                                               Style="{StaticResource Caption}"
-                                               FontSize="12"
-                                               MaxLines="1"
-                                               LineBreakMode="TailTruncation"
-                                               IsVisible="{Binding Location, Converter={StaticResource IsNotNullConverter}}" />
+                    <!-- Ten at most, so a bound row in a ScrollView rather than a
+                         CollectionView: it takes the height its tiles need at any text size,
+                         where a sideways CollectionView needs a fixed one. It runs to the
+                         screen's edge and scrolls back to the margin. -->
+                    <ScrollView Orientation="Horizontal"
+                                HorizontalScrollBarVisibility="Never"
+                                Margin="0,0,-20,0">
+                        <HorizontalStackLayout BindableLayout.ItemsSource="{Binding RecentItems}"
+                                               Spacing="12"
+                                               Padding="0,0,20,0">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:Item">
+                                    <VerticalStackLayout WidthRequest="116"
+                                                         Spacing="8"
+                                                         SemanticProperties.Description="{Binding Name, StringFormat='Open {0}'}">
+                                        <VerticalStackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=OpenItemCommand}"
+                                                                  CommandParameter="{Binding .}" />
+                                        </VerticalStackLayout.GestureRecognizers>
+                                        <Border HeightRequest="132"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 18"
+                                                BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceSunken}, Dark={StaticResource SurfaceSunkenDark}}">
+                                            <Grid>
+                                                <controls:Icon Glyph="{x:Static controls:Icons.Photo}"
+                                                               Size="28"
+                                                               Weight="1.6"
+                                                               Opacity="0.35"
+                                                               Color="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}" />
+                                                <Image Source="{Binding PrimaryPhotoFileName, Converter={StaticResource ThumbnailSourceConverter}}"
+                                                       Aspect="AspectFill"
+                                                       IsVisible="{Binding PrimaryPhotoFileName, Converter={StaticResource IsNotNullConverter}}"
+                                                       SemanticProperties.Description="{Binding Name, StringFormat='Photo of {0}'}" />
+                                            </Grid>
+                                        </Border>
+                                        <VerticalStackLayout Spacing="1">
+                                            <Label Text="{Binding Name}"
+                                                   Style="{StaticResource StrongLabel}"
+                                                   FontFamily="JakartaSemiBold"
+                                                   FontSize="14"
+                                                   MaxLines="1"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding Location.Name}"
+                                                   Style="{StaticResource Caption}"
+                                                   FontSize="12"
+                                                   MaxLines="1"
+                                                   LineBreakMode="TailTruncation"
+                                                   IsVisible="{Binding Location, Converter={StaticResource IsNotNullConverter}}" />
+                                        </VerticalStackLayout>
                                     </VerticalStackLayout>
-                                </VerticalStackLayout>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </ScrollView>
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="12">
@@ -122,45 +126,44 @@
                                 Command="{Binding NewLocationCommand}" />
                     </Grid>
 
-                    <!-- Two to a row. A wrapping layout rather than a CollectionView: it
-                         sits inside the page's ScrollView, and there are only ever a
-                         handful of top-level locations. -->
-                    <FlexLayout BindableLayout.ItemsSource="{Binding Places}"
-                                Wrap="Wrap"
-                                Margin="-6,0"
-                                IsVisible="{Binding HasPlaces}">
+                    <!-- Two to a row, each row as tall as its taller card. A bound layout
+                         rather than a CollectionView: it sits inside the page's ScrollView,
+                         and there are only ever a handful of top-level locations. -->
+                    <controls:ColumnsLayout BindableLayout.ItemsSource="{Binding Places}"
+                                            Columns="2"
+                                            ColumnSpacing="12"
+                                            RowSpacing="12"
+                                            IsVisible="{Binding HasPlaces}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:PlaceTile">
-                                <ContentView FlexLayout.Basis="50%" Padding="6">
-                                    <Border Style="{StaticResource RaisedCard}"
-                                            StrokeShape="RoundRectangle 22"
-                                            Padding="8,8,8,12"
-                                            SemanticProperties.Description="{Binding Name, StringFormat='Open {0}'}">
-                                        <Border.GestureRecognizers>
-                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=OpenPlaceCommand}"
-                                                                  CommandParameter="{Binding .}" />
-                                        </Border.GestureRecognizers>
-                                        <VerticalStackLayout Spacing="10">
-                                            <Border HeightRequest="92"
-                                                    StrokeThickness="0"
-                                                    StrokeShape="RoundRectangle 16">
-                                                <views:PlaceCover />
-                                            </Border>
-                                            <VerticalStackLayout Spacing="2" Padding="6,0">
-                                                <Label Text="{Binding Name}"
-                                                       Style="{StaticResource StrongLabel}"
-                                                       MaxLines="1"
-                                                       LineBreakMode="TailTruncation" />
-                                                <Label Text="{Binding Meta}"
-                                                       Style="{StaticResource Caption}"
-                                                       FontSize="12" />
-                                            </VerticalStackLayout>
+                                <Border Style="{StaticResource RaisedCard}"
+                                        StrokeShape="RoundRectangle 22"
+                                        Padding="8,8,8,12"
+                                        SemanticProperties.Description="{Binding Name, StringFormat='Open {0}'}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=OpenPlaceCommand}"
+                                                              CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="10">
+                                        <Border HeightRequest="92"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 16">
+                                            <views:PlaceCover />
+                                        </Border>
+                                        <VerticalStackLayout Spacing="2" Padding="6,0">
+                                            <Label Text="{Binding Name}"
+                                                   Style="{StaticResource StrongLabel}"
+                                                   MaxLines="1"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding Meta}"
+                                                   Style="{StaticResource Caption}"
+                                                   FontSize="12" />
                                         </VerticalStackLayout>
-                                    </Border>
-                                </ContentView>
+                                    </VerticalStackLayout>
+                                </Border>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
-                    </FlexLayout>
+                    </controls:ColumnsLayout>
 
                     <!-- First run: say what a location is for, and offer to make one. -->
                     <Border Style="{StaticResource Card}" IsVisible="{Binding HasNoPlaces}">

@@ -53,9 +53,8 @@
 
         <!-- Where in the tree this list is; each step but the last goes back up to it.
              Hidden while searching, when the list holds matches from every level instead. -->
-        <FlexLayout Grid.Row="2"
+        <controls:WrapLayout Grid.Row="2"
                     BindableLayout.ItemsSource="{Binding Crumbs}"
-                    Wrap="Wrap"
                     Margin="0,-6"
                     IsVisible="{Binding IsBrowsing}">
             <BindableLayout.ItemTemplate>
@@ -89,7 +88,7 @@
                     </HorizontalStackLayout>
                 </DataTemplate>
             </BindableLayout.ItemTemplate>
-        </FlexLayout>
+        </controls:WrapLayout>
 
         <!-- One white card with the rows divided inside it, as in the mockup. A
              ScrollView of rows rather than a CollectionView, as on the Tags tab: a card
@@ -158,7 +157,7 @@
                                                              VerticalOptions="Center"
                                                              AutomationProperties.IsInAccessibleTree="False">
                                             <Label Text="{Binding Name}" Style="{StaticResource StrongLabel}" MaxLines="1" LineBreakMode="TailTruncation" />
-                                            <Label Text="{Binding Meta}" Style="{StaticResource Caption}" FontSize="12" MaxLines="1" LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding Meta}" Style="{StaticResource Caption}" FontSize="12" MaxLines="2" LineBreakMode="TailTruncation" />
                                         </VerticalStackLayout>
                                     </Grid>
 

@@ -78,7 +78,7 @@
         <VerticalStackLayout Spacing="4">
             <!-- The way here, each step a link: going up three levels is one tap, not
                  three presses of Back. -->
-            <FlexLayout BindableLayout.ItemsSource="{Binding Crumbs}" Wrap="Wrap">
+            <controls:WrapLayout BindableLayout.ItemsSource="{Binding Crumbs}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:PlaceCrumb">
                         <HorizontalStackLayout>
@@ -101,7 +101,7 @@
                         </HorizontalStackLayout>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
-            </FlexLayout>
+            </controls:WrapLayout>
             <Label Text="{Binding Name}"
                    Style="{StaticResource Display}"
                    FontSize="32"
