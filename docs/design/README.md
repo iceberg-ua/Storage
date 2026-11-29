@@ -29,6 +29,7 @@ a few lead nowhere (`href="#"`), such as "See all" on Home. The font
 | `find-results.html` | `Views/FindPage.xaml`, with a search |
 | `tags.html` | `Views/TagsPage.xaml` |
 | `edit-tag.html` | `Views/EditTagPage.xaml` |
+| `app-icon.html` | `Resources/AppIcon/appicon.svg` (teal), `Resources/AppIcon/appiconfg.svg` (the mark), `Resources/Splash/splash.svg` (the same mark) |
 
 Three screens also have a dark-mode version, to review the dark theme against:
 `home-dark.html`, `location-dark.html` and `item-form-dark.html`. The other screens follow the
@@ -102,6 +103,24 @@ no dark-only colours. On top of that swap:
 A new screen or component needs no dark mockup of its own as long as it uses the tokens. Add
 one when it does something the rules above don't cover, and update a `…-dark.html` whenever
 its light screen changes.
+
+## App icon
+
+The **Tile box**: an organiser box with a lid, its front split into four compartments, one
+of them full (the thing you found). It is the tile grid from the location cards, made into a
+box. One flat shape in one colour: the line under the lid and the three empty compartments
+are cut out, so whatever is behind shows through. That keeps every version the same drawing:
+
+- **App icon:** white on teal. `appiconfg.svg` is the mark, `appicon.svg` the teal behind it.
+  It is drawn on the 108-unit Android adaptive canvas and stays inside the central 66, so no
+  launcher's circle, squircle or square crop cuts it.
+- **Splash screen:** the same mark on the same teal (`splash.svg`), so the app opens on its
+  own icon.
+- **Themed icon (Android 13+):** the same shape, tinted by the wallpaper. Not built yet: it
+  needs a monochrome layer that MAUI does not generate.
+
+Sharp corners (radius 2 on the lid, 3 on the box, 1.5 on the compartments) and a thin lid
+are deliberate: they keep it a box, not an app-grid symbol.
 
 ## Known differences
 
