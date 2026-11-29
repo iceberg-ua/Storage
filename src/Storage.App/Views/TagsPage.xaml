@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:views="clr-namespace:Storage.App.Views"
              xmlns:controls="clr-namespace:Storage.App.Controls"
              x:Class="Storage.App.Views.TagsPage"
              x:DataType="vm:TagsViewModel"
-             Title="Tags"
+             Title="{x:Static strings:AppResources.Tab_Tags}"
              Shell.NavBarIsVisible="False">
 
     <!-- A ScrollView of rows rather than a CollectionView: the rows sit together in one
@@ -20,17 +21,17 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                     <VerticalStackLayout Spacing="2" VerticalOptions="End">
                         <Label Text="{Binding Summary}" Style="{StaticResource Caption}" FontFamily="JakartaSemiBold" />
-                        <Label Text="Tags"
+                        <Label Text="{x:Static strings:AppResources.Tab_Tags}"
                                Style="{StaticResource Display}"
                                SemanticProperties.HeadingLevel="Level1" />
                     </VerticalStackLayout>
                     <controls:IconButton Grid.Column="1"
                             Glyph="{x:Static controls:Icons.Plus}"
-                            Text="New tag"
+                            Text="{x:Static strings:AppResources.Tags_New}"
                             Style="{StaticResource StrongPill}"
                             VerticalOptions="Center"
                             Command="{Binding NewTagCommand}"
-                            SemanticProperties.Description="New tag" />
+                            SemanticProperties.Description="{x:Static strings:AppResources.Tags_New}" />
                 </Grid>
 
                 <Border Style="{StaticResource Card}"
@@ -52,7 +53,7 @@
                                                     <VerticalStackLayout Spacing="4" HorizontalOptions="Center" VerticalOptions="Center">
                                                         <controls:Icon Glyph="{x:Static controls:Icons.Trash}"
                                                                        Color="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}" />
-                                                        <Label Text="Delete"
+                                                        <Label Text="{x:Static strings:AppResources.Common_Delete}"
                                                                FontFamily="JakartaBold"
                                                                FontSize="14"
                                                                TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}"
@@ -79,7 +80,7 @@
                                               Padding="14,0,0,0"
                                               BackgroundColor="Transparent"
                                               SemanticProperties.Description="{Binding Description}"
-                                              SemanticProperties.Hint="Shows the items with this tag">
+                                              SemanticProperties.Hint="{x:Static strings:AppResources.Tags_ShowsItemsHint}">
                                             <Grid.GestureRecognizers>
                                                 <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TagsViewModel}}, Path=OpenTagCommand}"
                                                                       CommandParameter="{Binding .}" />
@@ -118,7 +119,7 @@
                                                 HeightRequest="64"
                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TagsViewModel}}, Path=EditTagCommand}"
                                                 CommandParameter="{Binding .}"
-                                                SemanticProperties.Description="{Binding Tag.Name, StringFormat='Edit tag {0}'}" />
+                                                SemanticProperties.Description="{Binding Tag.Name, StringFormat={x:Static strings:AppResources.Tags_EditNamed}}" />
                                     </Grid>
                                 </SwipeView>
                             </DataTemplate>
@@ -129,10 +130,10 @@
                 <!-- No tags yet: say what they are for, and how they usually start. -->
                 <Border Style="{StaticResource Card}" IsVisible="{Binding HasNoTags}">
                     <VerticalStackLayout Spacing="12">
-                        <Label Text="No tags yet" Style="{StaticResource StrongLabel}" />
-                        <Label Text="A tag groups items across locations: everything for camping, say, wherever it is kept. Add one here, or type one on an item."
+                        <Label Text="{x:Static strings:AppResources.Tags_Empty}" Style="{StaticResource StrongLabel}" />
+                        <Label Text="{x:Static strings:AppResources.Tags_EmptyBody}"
                                Style="{StaticResource Caption}" />
-                        <Button Text="Add a tag"
+                        <Button Text="{x:Static strings:AppResources.Tags_Add}"
                                 Style="{StaticResource SecondaryButton}"
                                 Command="{Binding NewTagCommand}"
                                 HorizontalOptions="Start" />

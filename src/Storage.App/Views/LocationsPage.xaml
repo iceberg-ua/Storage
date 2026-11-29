@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:views="clr-namespace:Storage.App.Views"
              xmlns:controls="clr-namespace:Storage.App.Controls"
              x:Class="Storage.App.Views.LocationsPage"
              x:DataType="vm:LocationsViewModel"
-             Title="Locations"
+             Title="{x:Static strings:AppResources.Tab_Locations}"
              Shell.NavBarIsVisible="False">
 
     <ContentPage.Resources>
@@ -23,7 +24,7 @@
                                 <VerticalStackLayout Spacing="4" HorizontalOptions="Center" VerticalOptions="Center">
                                     <controls:Icon Glyph="{x:Static controls:Icons.Trash}"
                                                    Color="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}" />
-                                    <Label Text="Delete"
+                                    <Label Text="{x:Static strings:AppResources.Common_Delete}"
                                            FontFamily="JakartaBold"
                                            FontSize="14"
                                            TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}"
@@ -37,7 +38,7 @@
                 <Border Style="{StaticResource RaisedCard}"
                         StrokeShape="RoundRectangle 22"
                         Padding="10,10,14,10"
-                        SemanticProperties.Description="{Binding Name, StringFormat='Open {0}'}">
+                        SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Common_Open}}">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LocationsViewModel}}, Path=OpenPlaceCommand}"
                                               CommandParameter="{Binding .}" />
@@ -85,7 +86,7 @@
               Padding="20,28,20,18">
             <VerticalStackLayout Spacing="2" VerticalOptions="End">
                 <Label Text="{Binding Summary}" Style="{StaticResource Caption}" FontFamily="JakartaSemiBold" />
-                <Label Text="Locations"
+                <Label Text="{x:Static strings:AppResources.Tab_Locations}"
                        Style="{StaticResource Display}"
                        SemanticProperties.HeadingLevel="Level1" />
             </VerticalStackLayout>
@@ -94,15 +95,15 @@
                     Style="{StaticResource RoundIcon}"
                     Command="{Binding SearchCommand}"
                     VerticalOptions="Center"
-                    SemanticProperties.Description="Search locations"
-                    ToolTipProperties.Text="Search locations" />
+                    SemanticProperties.Description="{x:Static strings:AppResources.Locations_Search}"
+                    ToolTipProperties.Text="{x:Static strings:AppResources.Locations_Search}" />
             <controls:IconButton Grid.Column="2"
                     Glyph="{x:Static controls:Icons.Plus}"
-                    Text="New"
+                    Text="{x:Static strings:AppResources.Locations_New}"
                     Style="{StaticResource StrongPill}"
                     VerticalOptions="Center"
                     Command="{Binding NavigateToCreateCommand}"
-                    SemanticProperties.Description="Add a location" />
+                    SemanticProperties.Description="{x:Static strings:AppResources.Locations_Add}" />
         </Grid>
 
         <RefreshView Grid.Row="1"
@@ -114,10 +115,10 @@
                     <!-- Only after the first load, so it does not flash up on a cold start. -->
                     <VerticalStackLayout Padding="32" Spacing="8" VerticalOptions="Center"
                                          IsVisible="{Binding IsLoaded}">
-                        <Label Text="No locations yet"
+                        <Label Text="{x:Static strings:AppResources.Locations_Empty}"
                                Style="{StaticResource Title}"
                                HorizontalTextAlignment="Center" />
-                        <Label Text="Tap New to add the first location where you keep things."
+                        <Label Text="{x:Static strings:AppResources.Locations_EmptyBody}"
                                Style="{StaticResource Caption}"
                                HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>

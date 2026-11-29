@@ -266,7 +266,7 @@ public class TagRepositoryTests : IDisposable
     // The tag page pairs the two by index; a colour added without a name would throw there.
     [Fact]
     public void EveryPaletteColourHasAName() =>
-        Assert.Equal(TagPalette.Colors.Length, TagPalette.Names.Length);
+        Assert.Equal(TagPalette.Colors.Length, TagPalette.NameKeys.Length);
 
     public void Dispose()
     {

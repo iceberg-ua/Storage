@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:models="clr-namespace:Storage.Core.Models;assembly=Storage.Core"
              xmlns:controls="clr-namespace:Storage.App.Controls"
@@ -36,7 +37,7 @@
                                 <DataTemplate x:DataType="models:ItemPhoto">
                                     <Image Source="{Binding FileName, Converter={StaticResource PhotoSourceConverter}}"
                                            Aspect="AspectFill"
-                                           SemanticProperties.Description="{Binding Source={RelativeSource AncestorType={x:Type vm:ItemDetailViewModel}}, Path=Name, StringFormat='Photo of {0}'}" />
+                                           SemanticProperties.Description="{Binding Source={RelativeSource AncestorType={x:Type vm:ItemDetailViewModel}}, Path=Name, StringFormat={x:Static strings:AppResources.Common_PhotoOf}}" />
                                 </DataTemplate>
                             </CarouselView.ItemTemplate>
                         </CarouselView>
@@ -66,7 +67,7 @@
                                              Glyph="{x:Static controls:Icons.Back}"
                                              Style="{StaticResource RoundIcon}"
                                              Command="{Binding BackCommand}"
-                                             SemanticProperties.Description="Back">
+                                             SemanticProperties.Description="{x:Static strings:AppResources.Common_Back}">
                             <controls:IconButton.Triggers>
                                 <DataTrigger TargetType="controls:IconButton" Binding="{Binding HasPhotos}" Value="True">
                                     <Setter Property="BackgroundColor" Value="#EBFFFFFF" />
@@ -79,7 +80,7 @@
                                              IconFilled="True"
                                              Style="{StaticResource RoundIcon}"
                                              Command="{Binding ShowActionsCommand}"
-                                             SemanticProperties.Description="{Binding Name, StringFormat='More for {0}, including delete'}">
+                                             SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Item_More}}">
                             <controls:IconButton.Triggers>
                                 <DataTrigger TargetType="controls:IconButton" Binding="{Binding HasPhotos}" Value="True">
                                     <Setter Property="BackgroundColor" Value="#EBFFFFFF" />
@@ -118,7 +119,7 @@
                                 HorizontalOptions="Start"
                                 Padding="10,0,14,0"
                                 IsVisible="{Binding HasLocation}"
-                                SemanticProperties.Description="{Binding LocationPath, StringFormat='Stored in {0}. Opens that location'}">
+                                SemanticProperties.Description="{Binding LocationPath, StringFormat={x:Static strings:AppResources.Item_StoredIn}}">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding OpenLocationCommand}" />
                             </Border.GestureRecognizers>
@@ -133,7 +134,7 @@
                                        TextColor="{AppThemeBinding Light={StaticResource OnPrimarySoft}, Dark={StaticResource OnPrimarySoftDark}}" />
                             </HorizontalStackLayout>
                         </Border>
-                        <Label Text="No location yet"
+                        <Label Text="{x:Static strings:AppResources.Item_NoLocationYet}"
                                Style="{StaticResource Caption}"
                                IsVisible="{Binding HasLocation, Converter={StaticResource InvertedBoolConverter}}" />
                     </VerticalStackLayout>
@@ -144,10 +145,10 @@
                     <Border Style="{StaticResource Card}" Padding="18,12,12,12">
                         <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
                             <VerticalStackLayout VerticalOptions="Center">
-                                <Label Text="Quantity" Style="{StaticResource Caption}" FontFamily="JakartaSemiBold" FontSize="12" />
+                                <Label Text="{x:Static strings:AppResources.Common_Quantity}" Style="{StaticResource Caption}" FontFamily="JakartaSemiBold" FontSize="12" />
                                 <Label Text="{Binding Quantity}"
                                        Style="{StaticResource Title}"
-                                       SemanticProperties.Description="{Binding Quantity, StringFormat='Quantity {0}'}" />
+                                       SemanticProperties.Description="{Binding Quantity, StringFormat={x:Static strings:AppResources.Item_QuantityValue}}" />
                             </VerticalStackLayout>
                             <!-- Drawn icons rather than "−" and "+" as text, which the
                                  font sets below the middle of a round button. -->
@@ -161,7 +162,7 @@
                                                  Stroke="{AppThemeBinding Light={StaticResource Hairline}, Dark={StaticResource HairlineDark}}"
                                                  StrokeThickness="1"
                                                  Command="{Binding DecreaseQuantityCommand}"
-                                                 SemanticProperties.Description="Decrease quantity" />
+                                                 SemanticProperties.Description="{x:Static strings:AppResources.Common_DecreaseQuantity}" />
                             <controls:IconButton Grid.Column="2"
                                                  Glyph="{x:Static controls:Icons.Plus}"
                                                  IconSize="18"
@@ -171,7 +172,7 @@
                                                  TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource PrimaryDarkText}}"
                                                  BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
                                                  Command="{Binding IncreaseQuantityCommand}"
-                                                 SemanticProperties.Description="Increase quantity" />
+                                                 SemanticProperties.Description="{x:Static strings:AppResources.Common_IncreaseQuantity}" />
                         </Grid>
                     </Border>
 
@@ -195,13 +196,13 @@
                     </controls:WrapLayout>
 
                     <VerticalStackLayout Spacing="6" IsVisible="{Binding HasDescription}">
-                        <Label Text="Description" Style="{StaticResource Caption}" FontFamily="JakartaSemiBold" FontSize="12" />
+                        <Label Text="{x:Static strings:AppResources.Common_Description}" Style="{StaticResource Caption}" FontFamily="JakartaSemiBold" FontSize="12" />
                         <!-- Android scales the font's own line height, 1.26 em for Plus Jakarta
                              Sans, where CSS scales the size: 1.19 here is the mockup's 1.5. -->
                         <Label Text="{Binding Description}" LineHeight="1.19" />
                     </VerticalStackLayout>
 
-                    <Label Text="{Binding CreatedAt, StringFormat='Added {0:d MMM yyyy}'}"
+                    <Label Text="{Binding CreatedAt, StringFormat={x:Static strings:AppResources.Item_Added}}"
                            Style="{StaticResource Caption}"
                            FontSize="12"
                            Margin="0,-14,0,0" />
@@ -218,15 +219,15 @@
               ColumnSpacing="10"
               Padding="20,8,20,24"
               IsVisible="{Binding IsMissing, Converter={StaticResource InvertedBoolConverter}}">
-            <Button Text="Move"
+            <Button Text="{x:Static strings:AppResources.Common_Move}"
                     Style="{StaticResource SecondaryButton}"
                     Command="{Binding MoveCommand}"
-                    SemanticProperties.Description="{Binding Name, StringFormat='Move {0} to another location'}" />
+                    SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Item_MoveDescription}}" />
             <Button Grid.Column="1"
-                    Text="Edit"
+                    Text="{x:Static strings:AppResources.Common_Edit}"
                     Style="{StaticResource StrongButton}"
                     Command="{Binding EditCommand}"
-                    SemanticProperties.Description="{Binding Name, StringFormat='Edit {0}'}" />
+                    SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Common_EditNamed}}" />
         </Grid>
 
         <!-- Deleted while this page was underneath another one. Said plainly, with a
@@ -236,11 +237,11 @@
                              BackgroundColor="{AppThemeBinding Light={StaticResource Canvas}, Dark={StaticResource CanvasDark}}"
                              Padding="32"
                              Spacing="16">
-            <Label Text="This item no longer exists"
+            <Label Text="{x:Static strings:AppResources.Item_Gone}"
                    Style="{StaticResource Title}"
                    HorizontalTextAlignment="Center"
                    Margin="0,120,0,0" />
-            <Button Text="Back"
+            <Button Text="{x:Static strings:AppResources.Common_Back}"
                     Style="{StaticResource SecondaryButton}"
                     Command="{Binding BackCommand}"
                     HorizontalOptions="Center" />

@@ -8,6 +8,7 @@ using Storage.Core.Data;
 using Storage.Core.Models;
 using Storage.Core.Repositories;
 using StorageLocation = Storage.Core.Models.Location;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.ViewModels;
 
@@ -16,14 +17,14 @@ public sealed record FindItemRow(Item Item, string Before, string Match, string 
 {
     public bool HasPath => Path.Length > 0;
     public bool ShowQuantity => Item.Quantity > 1;
-    public string Description => HasPath ? $"{Item.Name}, in {Path}" : Item.Name;
+    public string Description => HasPath ? Loc.Format(AppResources.Find_ResultIn, Item.Name, Path) : Item.Name;
 }
 
 /// <summary>A location in the results, with where it sits.</summary>
 public sealed record FindPlaceRow(StorageLocation Location, string Before, string Match, string After, string Path)
 {
     public bool HasPath => Path.Length > 0;
-    public string Description => HasPath ? $"{Location.Name}, in {Path}" : Location.Name;
+    public string Description => HasPath ? Loc.Format(AppResources.Find_ResultIn, Location.Name, Path) : Location.Name;
 }
 
 /// <summary>A filter offered while typing: "tag: Car" or "in: Shelf · Garage".</summary>
@@ -33,8 +34,8 @@ public sealed record FindSuggestion(string Label, int? TagId, int? LocationId);
 public sealed record RecentSearch(string Text, int? PlaceId, string? PlaceName, int[] TagIds, string[] TagNames)
 {
     public string Label => string.Join(" · ",
-        new[] { PlaceName is null ? null : $"in: {PlaceName}" }
-            .Concat(TagNames.Select(t => $"tag: {t}"))
+        new[] { PlaceName is null ? null : Loc.Format(AppResources.Find_InFilter, PlaceName) }
+            .Concat(TagNames.Select(t => Loc.Format(AppResources.Find_TagFilter, t)))
             .Append(Text.Length > 0 ? Text : null)
             .OfType<string>());
 }
@@ -122,7 +123,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
 
     public bool HasPlaceFilter => PlaceFilter is not null;
 
-    public string PlaceFilterLabel => PlaceFilter is null ? string.Empty : $"in: {PlaceFilter.Name}";
+    public string PlaceFilterLabel => PlaceFilter is null ? string.Empty : Loc.Format(AppResources.Find_InFilter, PlaceFilter.Name);
 
     public ObservableCollection<Tag> TagFilters { get; } = [];
 
@@ -165,16 +166,16 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ItemsTabDescription))]
-    private string _itemsTabText = "Items";
+    private string _itemsTabText = AppResources.Find_Items;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(PlacesTabDescription))]
-    private string _placesTabText = "Locations";
+    private string _placesTabText = AppResources.Tab_Locations;
 
     // The segment's selection is only colour and weight; a screen reader hears it here.
-    public string ItemsTabDescription => ShowingItems ? $"{ItemsTabText}, selected" : ItemsTabText;
+    public string ItemsTabDescription => ShowingItems ? Loc.Format(AppResources.Common_Selected, ItemsTabText) : ItemsTabText;
 
-    public string PlacesTabDescription => ShowingPlaces ? $"{PlacesTabText}, selected" : PlacesTabText;
+    public string PlacesTabDescription => ShowingPlaces ? Loc.Format(AppResources.Common_Selected, PlacesTabText) : PlacesTabText;
 
     /// <summary>"3 more outside Garage — search everywhere", or empty.</summary>
     [ObservableProperty]
@@ -319,7 +320,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
                 _pendingPlaceId = null;
                 PlaceFilter = _locationsById.GetValueOrDefault(id);
                 if (PlaceFilter is null)
-                    await Shell.Current.DisplayAlertAsync(null, "That location no longer exists, so this searches everywhere.", "OK");
+                    await Shell.Current.DisplayAlertAsync(null, AppResources.Find_LocationGone, AppResources.Common_OK);
             }
 
             if (_pendingTagId is int tagId)
@@ -333,7 +334,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
                 }
                 else
                 {
-                    await Shell.Current.DisplayAlertAsync(null, "That tag no longer exists, so this shows everything.", "OK");
+                    await Shell.Current.DisplayAlertAsync(null, AppResources.Find_TagGone, AppResources.Common_OK);
                 }
             }
 
@@ -442,20 +443,20 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
             _hasMoreItems = items.Count == PageSize;
 
             PlaceResults = new ObservableCollection<FindPlaceRow>(places.Select(l => PlaceRow(l, term)));
-            ItemsTabText = $"Items\u00A0· {total}";
+            ItemsTabText = Loc.Format(AppResources.Find_ItemsCount, total);
             // The dot stays with the word, so a wrapped label reads "Locations ·" over the count.
-            PlacesTabText = $"Locations\u00A0· {places.Count}";
+            PlacesTabText = Loc.Format(AppResources.Find_LocationsCount, places.Count);
             OutsideText = outside > 0 && place is not null
-                ? $"{outside} more outside {place.Name} — search everywhere"
+                ? Loc.Format(AppResources.Find_MoreOutside, outside, place.Name)
                 : string.Empty;
             Suggestions = new ObservableCollection<FindSuggestion>(SuggestionsFor(term));
             ShowAddFilter = !IsIdle && (Suggestions.Count > 0 || place is null);
             EmptyText = IsIdle
-                ? "Nothing stored yet. Add something with the camera button below."
-                : term.Length > 0 ? $"Nothing matches “{term}”" : "Nothing matches these filters";
+                ? AppResources.Find_NothingStoredYet
+                : term.Length > 0 ? Loc.Format(AppResources.Find_NothingMatchesTerm, term) : AppResources.Find_NothingMatchesFilters;
             PlacesEmptyText = tags.Count > 0
-                ? "Tags are on items, not locations"
-                : IsIdle ? "No locations yet" : "No location matches";
+                ? AppResources.Find_TagsNotOnLocations
+                : IsIdle ? AppResources.Locations_Empty : AppResources.Find_NoLocationMatches;
         }
         catch (Exception ex)
         {
@@ -561,7 +562,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         var tags = _allTags
             .Where(t => t.Name.Contains(term, StringComparison.CurrentCultureIgnoreCase) && TagFilters.All(f => f.Id != t.Id))
             .Take(MaxSuggestions)
-            .Select(t => new FindSuggestion($"tag: {t.Name}", t.Id, null));
+            .Select(t => new FindSuggestion(Loc.Format(AppResources.Find_TagFilter, t.Name), t.Id, null));
 
         // With where it sits, since two shelves can share a name.
         var places = _locationsById.Values
@@ -571,7 +572,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
             .Select(l =>
             {
                 var parent = LocationPathOf(l.ParentId);
-                return new FindSuggestion(parent.Length == 0 ? $"in: {l.Name}" : $"in: {l.Name} · {parent}", null, l.Id);
+                return new FindSuggestion(parent.Length == 0 ? Loc.Format(AppResources.Find_InFilter, l.Name) : Loc.Format(AppResources.Find_InFilterWithParent, l.Name, parent), null, l.Id);
             });
 
         return tags.Concat(places);
@@ -625,11 +626,11 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         if (choices.Count == 0)
         {
             await Shell.Current.DisplayAlertAsync(null,
-                _allTags.Count == 0 ? "There are no tags yet. Add one on the Tags tab or on an item." : "Every tag is already a filter.", "OK");
+                _allTags.Count == 0 ? AppResources.Find_NoTagsYet : AppResources.Find_EveryTagIsAFilter, AppResources.Common_OK);
             return;
         }
 
-        var name = await Shell.Current.DisplayActionSheetAsync("Search by tag", "Cancel", null, choices.Select(t => t.Name).ToArray());
+        var name = await Shell.Current.DisplayActionSheetAsync(AppResources.Find_SearchByTag, AppResources.Common_Cancel, null, choices.Select(t => t.Name).ToArray());
         if (choices.FirstOrDefault(t => t.Name == name) is { } tag)
             await AddTagFilterAsync(tag);
     }
@@ -649,7 +650,7 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
     private async Task PickPlaceFilterAsync()
     {
         var pick = await _placePicker.PickAsync(new PlacePickRequest(
-            "Search in…", null, PlaceFilter?.Id, "Search in {0}", AllowNone: false));
+            AppResources.Find_SearchInTitle, null, PlaceFilter?.Id, AppResources.Place_SearchIn, AllowNone: false));
 
         if (pick?.LocationId is not int id)
             return;
@@ -742,11 +743,11 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
     {
         var chips = new List<RecentChip>();
         if (search.PlaceName is not null)
-            chips.Add(new RecentChip($"in: {search.PlaceName}", null));
+            chips.Add(new RecentChip(Loc.Format(AppResources.Find_InFilter, search.PlaceName), null));
         for (var i = 0; i < search.TagIds.Length && i < search.TagNames.Length; i++)
         {
             var color = _allTags.FirstOrDefault(t => t.Id == search.TagIds[i])?.Color ?? TagPalette.Colors[^1];
-            chips.Add(new RecentChip($"tag: {search.TagNames[i]}", color));
+            chips.Add(new RecentChip(Loc.Format(AppResources.Find_TagFilter, search.TagNames[i]), color));
         }
 
         return chips;
@@ -791,5 +792,5 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
         Preferences.Default.Set(RecentKey, JsonSerializer.Serialize(list));
 
     private static Task ShowFailureAsync(Exception ex) =>
-        Shell.Current.DisplayAlertAsync("Couldn't search", $"Try again in a moment.\n\n{ex.Message}".TrimEnd(), "OK");
+        Shell.Current.DisplayAlertAsync(AppResources.Find_CouldNotSearch, $"{AppResources.Error_TryAgainInAMoment}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
 }

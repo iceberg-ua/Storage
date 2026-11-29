@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:views="clr-namespace:Storage.App.Views"
              xmlns:controls="clr-namespace:Storage.App.Controls"
              xmlns:models="clr-namespace:Storage.Core.Models;assembly=Storage.Core"
              x:Class="Storage.App.Views.FindPage"
              x:DataType="vm:FindViewModel"
-             Title="Find"
+             Title="{x:Static strings:AppResources.Tab_Find}"
              Shell.NavBarIsVisible="False">
 
     <ContentPage.Resources>
@@ -19,7 +20,7 @@
                     StrokeShape="RoundRectangle 17"
                     BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}">
                 <HorizontalStackLayout Spacing="4" VerticalOptions="Center">
-                    <Label Text="{Binding Name, StringFormat='tag: {0}'}"
+                    <Label Text="{Binding Name, StringFormat={x:Static strings:AppResources.Find_TagFilter}}"
                            FontFamily="JakartaBold"
                            FontSize="14"
                            VerticalOptions="Center"
@@ -37,7 +38,7 @@
                                          TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}"
                                          Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FindViewModel}}, Path=RemoveTagFilterCommand}"
                                          CommandParameter="{Binding .}"
-                                         SemanticProperties.Description="{Binding Name, StringFormat='Remove the tag filter {0}'}" />
+                                         SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Find_RemoveTagFilter}}" />
                 </HorizontalStackLayout>
             </Border>
         </DataTemplate>
@@ -64,7 +65,7 @@
                                  Margin="0,0,10,0"
                                  Command="{Binding BackCommand}"
                                  IsVisible="{Binding IsPushed}"
-                                 SemanticProperties.Description="Back" />
+                                 SemanticProperties.Description="{x:Static strings:AppResources.Common_Back}" />
             <Border Grid.Column="1"
                     Style="{StaticResource FieldSurface}"
                     StrokeShape="RoundRectangle 28"
@@ -108,17 +109,17 @@
                                                  BackgroundColor="#1F0B5555"
                                                  TextColor="{AppThemeBinding Light={StaticResource OnPrimarySoft}, Dark={StaticResource OnPrimarySoftDark}}"
                                                  Command="{Binding RemovePlaceFilterCommand}"
-                                                 SemanticProperties.Description="Remove the location filter and search everywhere" />
+                                                 SemanticProperties.Description="{x:Static strings:AppResources.Find_RemoveLocationFilter}" />
                         </HorizontalStackLayout>
                     </Border>
 
                     <Entry x:Name="Input"
                            Grid.Column="1"
                            Text="{Binding Text}"
-                           Placeholder="Search items, locations, tags"
+                           Placeholder="{x:Static strings:AppResources.Find_SearchPlaceholder}"
                            ReturnType="Search"
                            VerticalOptions="Center"
-                           SemanticProperties.Description="Search items, locations and tags" />
+                           SemanticProperties.Description="{x:Static strings:AppResources.Find_SearchDescription}" />
 
                     <controls:IconButton Grid.Column="2"
                                          Glyph="{x:Static controls:Icons.Close}"
@@ -134,7 +135,7 @@
                                          TextColor="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}"
                                          Command="{Binding ClearTextCommand}"
                                          IsVisible="{Binding HasText}"
-                                         SemanticProperties.Description="Clear text" />
+                                         SemanticProperties.Description="{x:Static strings:AppResources.Find_ClearText}" />
                 </Grid>
             </Border>
         </Grid>
@@ -154,21 +155,21 @@
                     Margin="0,0,-20,0"
                     IsVisible="{Binding ShowAddFilter}">
             <HorizontalStackLayout Spacing="8" Padding="0,0,20,0">
-                <Label Text="Add filter" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                <Label Text="{x:Static strings:AppResources.Find_AddFilter}" Style="{StaticResource Caption}" VerticalOptions="Center" />
                 <Border Style="{StaticResource AddFilterChip}"
                         IsVisible="{Binding HasPlaceFilter, Converter={StaticResource InvertedBoolConverter}}"
-                        SemanticProperties.Description="Search in one location only"
-                        SemanticProperties.Hint="Opens the list of locations">
+                        SemanticProperties.Description="{x:Static strings:AppResources.Find_SearchInOneLocation}"
+                        SemanticProperties.Hint="{x:Static strings:AppResources.Common_OpensLocationList}">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding PickPlaceFilterCommand}" />
                     </Border.GestureRecognizers>
-                    <Label Text="in: a location" FontFamily="JakartaSemiBold" FontSize="13" VerticalOptions="Center" />
+                    <Label Text="{x:Static strings:AppResources.Find_InALocation}" FontFamily="JakartaSemiBold" FontSize="13" VerticalOptions="Center" />
                 </Border>
                 <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Suggestions}" Spacing="8">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:FindSuggestion">
                             <Border Style="{StaticResource AddFilterChip}"
-                                    SemanticProperties.Description="{Binding Label, StringFormat='Add the filter {0}'}">
+                                    SemanticProperties.Description="{Binding Label, StringFormat={x:Static strings:AppResources.Find_AddFilterNamed}}">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FindViewModel}}, Path=ApplySuggestionCommand}"
                                                           CommandParameter="{Binding .}" />
@@ -240,15 +241,15 @@
                                              Spacing="22">
 
                             <VerticalStackLayout Spacing="10">
-                                <Label Text="Narrow it down" Style="{StaticResource Caption}" FontFamily="JakartaBold" SemanticProperties.HeadingLevel="Level2" />
+                                <Label Text="{x:Static strings:AppResources.Find_NarrowItDown}" Style="{StaticResource Caption}" FontFamily="JakartaBold" SemanticProperties.HeadingLevel="Level2" />
                                 <!-- Wraps, so the second chip moves down at large text sizes instead of
                                      running off the screen. -->
                                 <controls:WrapLayout Spacing="8" RunSpacing="8">
                                     <Border Style="{StaticResource SuggestionChip}"
                                             HeightRequest="38"
                                             StrokeShape="RoundRectangle 19"
-                                            SemanticProperties.Description="Search in one location only"
-                                            SemanticProperties.Hint="Opens the list of locations">
+                                            SemanticProperties.Description="{x:Static strings:AppResources.Find_SearchInOneLocation}"
+                                            SemanticProperties.Hint="{x:Static strings:AppResources.Common_OpensLocationList}">
                                         <Border.GestureRecognizers>
                                             <TapGestureRecognizer Command="{Binding PickPlaceFilterCommand}" />
                                         </Border.GestureRecognizers>
@@ -256,14 +257,14 @@
                                             <controls:Icon Glyph="{x:Static controls:Icons.Pin}"
                                                            Size="16"
                                                            Color="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}" />
-                                            <Label Text="in: a location" FontFamily="JakartaSemiBold" FontSize="14" VerticalOptions="Center" />
+                                            <Label Text="{x:Static strings:AppResources.Find_InALocation}" FontFamily="JakartaSemiBold" FontSize="14" VerticalOptions="Center" />
                                         </HorizontalStackLayout>
                                     </Border>
                                     <Border Style="{StaticResource SuggestionChip}"
                                             HeightRequest="38"
                                             StrokeShape="RoundRectangle 19"
-                                            SemanticProperties.Description="Search by tag"
-                                            SemanticProperties.Hint="Opens the list of tags">
+                                            SemanticProperties.Description="{x:Static strings:AppResources.Find_SearchByTag}"
+                                            SemanticProperties.Hint="{x:Static strings:AppResources.Find_OpensTagList}">
                                         <Border.GestureRecognizers>
                                             <TapGestureRecognizer Command="{Binding PickTagFilterCommand}" />
                                         </Border.GestureRecognizers>
@@ -271,7 +272,7 @@
                                             <controls:Icon Glyph="{x:Static controls:Icons.Tag}"
                                                            Size="16"
                                                            Color="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}" />
-                                            <Label Text="tag: a tag" FontFamily="JakartaSemiBold" FontSize="14" VerticalOptions="Center" />
+                                            <Label Text="{x:Static strings:AppResources.Find_TagATag}" FontFamily="JakartaSemiBold" FontSize="14" VerticalOptions="Center" />
                                         </HorizontalStackLayout>
                                     </Border>
                                 </controls:WrapLayout>
@@ -279,15 +280,15 @@
 
                             <VerticalStackLayout Spacing="4" IsVisible="{Binding HasRecent}">
                                 <Grid ColumnDefinitions="*,Auto" HeightRequest="32">
-                                    <Label Text="Recent searches" Style="{StaticResource Caption}" FontFamily="JakartaBold" VerticalOptions="Center" SemanticProperties.HeadingLevel="Level2" />
+                                    <Label Text="{x:Static strings:AppResources.Find_RecentSearches}" Style="{StaticResource Caption}" FontFamily="JakartaBold" VerticalOptions="Center" SemanticProperties.HeadingLevel="Level2" />
                                     <Button Grid.Column="1"
-                                            Text="Clear"
+                                            Text="{x:Static strings:AppResources.Find_Clear}"
                                             Style="{StaticResource TextButton}"
                                             FontSize="13"
                                             Padding="0"
                                             Margin="0,-6"
                                             Command="{Binding ClearRecentCommand}"
-                                            SemanticProperties.Description="Clear recent searches" />
+                                            SemanticProperties.Description="{x:Static strings:AppResources.Find_ClearRecent}" />
                                 </Grid>
                                 <!-- One card, the searches divided inside it. -->
                                 <Border Style="{StaticResource Card}" Padding="0,4">
@@ -296,7 +297,7 @@
                                             <DataTemplate x:DataType="vm:RecentRow">
                                                 <Grid RowDefinitions="Auto,52"
                                                       BackgroundColor="Transparent"
-                                                      SemanticProperties.Description="{Binding Search.Label, StringFormat='Search again: {0}'}">
+                                                      SemanticProperties.Description="{Binding Search.Label, StringFormat={x:Static strings:AppResources.Find_SearchAgain}}">
                                                     <Grid.GestureRecognizers>
                                                         <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FindViewModel}}, Path=RunRecentCommand}"
                                                                               CommandParameter="{Binding Search}" />
@@ -364,7 +365,7 @@
                             </VerticalStackLayout>
 
                             <VerticalStackLayout Spacing="10" IsVisible="{Binding HasBrowseTags}">
-                                <Label Text="Browse by tag" Style="{StaticResource Caption}" FontFamily="JakartaBold" SemanticProperties.HeadingLevel="Level2" />
+                                <Label Text="{x:Static strings:AppResources.Find_BrowseByTag}" Style="{StaticResource Caption}" FontFamily="JakartaBold" SemanticProperties.HeadingLevel="Level2" />
                                 <controls:WrapLayout BindableLayout.ItemsSource="{Binding BrowseTags}" Spacing="8" RunSpacing="8">
                                     <BindableLayout.ItemTemplate>
                                         <DataTemplate x:DataType="vm:TagRow">
@@ -372,7 +373,7 @@
                                                     HeightRequest="36"
                                                     StrokeShape="RoundRectangle 18"
                                                     BackgroundColor="{Binding Tag.Color, Converter={StaticResource HexToColorConverter}}"
-                                                    SemanticProperties.Description="{Binding Description, StringFormat='Show items tagged {0}'}">
+                                                    SemanticProperties.Description="{Binding Description, StringFormat={x:Static strings:AppResources.Find_ShowItemsTagged}}">
                                                 <Border.GestureRecognizers>
                                                     <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FindViewModel}}, Path=AddTagFilterCommand}"
                                                                           CommandParameter="{Binding Tag}" />
@@ -395,7 +396,7 @@
                                 </controls:WrapLayout>
                             </VerticalStackLayout>
 
-                            <Label Text="Everything stored" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="{x:Static strings:AppResources.Find_EverythingStored}" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="Level2" />
                         </VerticalStackLayout>
                     </CollectionView.Header>
 
@@ -492,7 +493,7 @@
                                                 <VerticalStackLayout Spacing="4" HorizontalOptions="Center" VerticalOptions="Center">
                                                     <controls:Icon Glyph="{x:Static controls:Icons.Trash}"
                                                                    Color="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}" />
-                                                    <Label Text="Delete"
+                                                    <Label Text="{x:Static strings:AppResources.Common_Delete}"
                                                            FontFamily="JakartaBold"
                                                            FontSize="14"
                                                            TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}"
@@ -521,7 +522,7 @@
                                                 </FormattedString>
                                             </Label.FormattedText>
                                         </Label>
-                                        <Label Text="{Binding Path, StringFormat='Inside {0}'}"
+                                        <Label Text="{Binding Path, StringFormat={x:Static strings:AppResources.Find_InsidePath}}"
                                                Style="{StaticResource Caption}"
                                                IsVisible="{Binding HasPath}" />
                                     </VerticalStackLayout>

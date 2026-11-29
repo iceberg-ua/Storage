@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Storage.App.Services;
 using Storage.Core.Data;
 using Storage.Core.Repositories;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.ViewModels;
 
@@ -63,7 +64,7 @@ public partial class LocationsViewModel : ObservableObject
             // Called from OnAppearing, an async void handler, where an exception would
             // end the app.
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't load locations", $"Try again in a moment.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.Locations_CouldNotLoad, $"{AppResources.Error_TryAgainInAMoment}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
         finally
         {
@@ -75,8 +76,8 @@ public partial class LocationsViewModel : ObservableObject
     // breaks at the dot rather than leaving "level" on a line of its own.
     private static string FormatSummary(int total, int topLevel)
     {
-        var all = total == 1 ? "1\u00A0location" : $"{total}\u00A0locations";
-        return total == topLevel ? all : $"{all} · {topLevel}\u00A0at\u00A0the\u00A0top\u00A0level";
+        var all = Loc.Count(AppResources.Count_Locations, total);
+        return total == topLevel ? all : Loc.Format(AppResources.Locations_AtTopLevel, all, topLevel);
     }
 
     [RelayCommand]

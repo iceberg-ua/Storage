@@ -5,6 +5,7 @@ using Storage.App.Services;
 using Storage.Core.Models;
 using Storage.Core.Repositories;
 using Storage.Core.Services;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.ViewModels;
 
@@ -143,7 +144,7 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
             // The page calls this from OnAppearing, an async void handler, where an
             // exception would take the app down.
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't open this item", $"Go back and try again.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.Item_CouldNotOpen, $"{AppResources.Error_GoBackAndTryAgain}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
     }
 
@@ -163,7 +164,7 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
 
         // The label's description only refreshes when focus returns to it, so the
         // change is spoken here.
-        SemanticScreenReader.Announce($"Quantity {Quantity}");
+        SemanticScreenReader.Announce(Loc.Format(AppResources.Item_QuantityValue, Quantity));
 
         await ExclusiveAsync(async () =>
         {
@@ -176,7 +177,7 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
             {
                 // The failed write changed nothing, so this reload shows the saved value.
                 await Shell.Current.DisplayAlertAsync(
-                    "Couldn't change the quantity", $"It is back to what was saved.\n\n{ex.Message}".TrimEnd(), "OK");
+                    AppResources.Item_CouldNotChangeQuantity, $"{AppResources.Item_QuantityReverted}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
                 await LoadCoreAsync();
             }
         });
@@ -196,11 +197,12 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
     private Task MoveAsync() => LeaveAsync(async () =>
     {
         var pick = await _placePicker.PickAsync(new PlacePickRequest(
-            "Move to…",
-            HasLocation ? $"{Name} · now in {LocationPath}" : Name,
+            AppResources.Item_MoveTitle,
+            HasLocation ? Loc.Format(AppResources.Item_MoveSubject, Name, LocationPath) : Name,
             LocationId,
-            "Move to {0}",
-            AllowNone: true));
+            AppResources.Item_MoveTo,
+            AllowNone: true,
+            NoneConfirm: AppResources.Item_MoveToNoLocation));
 
         if (pick is null || pick.LocationId == LocationId)
             return;
@@ -218,7 +220,7 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
             catch (Exception ex)
             {
                 await Shell.Current.DisplayAlertAsync(
-                    "Couldn't move the item", $"It is still where it was.\n\n{ex.Message}".TrimEnd(), "OK");
+                    AppResources.Item_CouldNotMove, $"{AppResources.Item_StillWhereItWas}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
             }
 
             await LoadCoreAsync();
@@ -265,10 +267,10 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
     [RelayCommand]
     private async Task ShowActionsAsync()
     {
-        const string move = "Move";
-        const string delete = "Delete item";
+        var move = AppResources.Common_Move;
+        var delete = AppResources.Item_Delete;
 
-        var choice = await Shell.Current.DisplayActionSheetAsync(Name, "Cancel", delete, move);
+        var choice = await Shell.Current.DisplayActionSheetAsync(Name, AppResources.Common_Cancel, delete, move);
         if (choice == move)
             await MoveAsync();
         else if (choice == delete)
@@ -278,10 +280,10 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
     private async Task DeleteAsync()
     {
         var confirm = await Shell.Current.DisplayAlertAsync(
-            "Delete Item",
-            $"Are you sure you want to delete '{Name}'?",
-            "Delete",
-            "Cancel");
+            AppResources.Item_DeleteTitle,
+            Loc.Format(AppResources.Item_DeleteConfirm, Name),
+            AppResources.Common_Delete,
+            AppResources.Common_Cancel);
 
         if (!confirm)
             return;
@@ -297,7 +299,7 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
         catch (Exception ex)
         {
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't delete the item", $"Try again in a moment.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.Item_CouldNotDelete, $"{AppResources.Error_TryAgainInAMoment}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
             return;
         }
 

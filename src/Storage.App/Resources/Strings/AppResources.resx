@@ -1,0 +1,1161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>Storage</value>
+    <comment>The app's name, the title on Home.</comment>
+  </data>
+  <data name="Tab_Home" xml:space="preserve">
+    <value>Home</value>
+    <comment>Tab, and the title of the Home page.</comment>
+  </data>
+  <data name="Tab_Locations" xml:space="preserve">
+    <value>Locations</value>
+    <comment>Tab, and the heading on Home and on the Locations page.</comment>
+  </data>
+  <data name="Tab_Tags" xml:space="preserve">
+    <value>Tags</value>
+    <comment>Tab, and the title of the Tags page.</comment>
+  </data>
+  <data name="Tab_Find" xml:space="preserve">
+    <value>Find</value>
+    <comment>Tab: search.</comment>
+  </data>
+  <data name="Tab_OpensCamera" xml:space="preserve">
+    <value>Opens the camera</value>
+    <comment>The raised camera button in the tab bar. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+    <comment>Button that closes a message.</comment>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Common_EditNamed" xml:space="preserve">
+    <value>Edit {0}</value>
+    <comment>{0} is an item name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Common_Move" xml:space="preserve">
+    <value>Move</value>
+    <comment>Move an item to another location.</comment>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Common_Keep" xml:space="preserve">
+    <value>Keep</value>
+    <comment>Answer to "Remove this photo?": keep it.</comment>
+  </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Common_Name" xml:space="preserve">
+    <value>Name</value>
+    <comment>Field label.</comment>
+  </data>
+  <data name="Common_Description" xml:space="preserve">
+    <value>Description</value>
+    <comment>Field label.</comment>
+  </data>
+  <data name="Common_Quantity" xml:space="preserve">
+    <value>Quantity</value>
+    <comment>Field label: how many of the item there are.</comment>
+  </data>
+  <data name="Common_Location" xml:space="preserve">
+    <value>Location</value>
+    <comment>Field label: where the item is kept.</comment>
+  </data>
+  <data name="Common_Tags" xml:space="preserve">
+    <value>Tags</value>
+    <comment>Field label on the item form.</comment>
+  </data>
+  <data name="Common_Optional" xml:space="preserve">
+    <value>· optional</value>
+    <comment>After a field label.</comment>
+  </data>
+  <data name="Common_NewItem" xml:space="preserve">
+    <value>New item</value>
+    <comment>Page title, and the camera button for a screen reader.</comment>
+  </data>
+  <data name="Common_NewLocation" xml:space="preserve">
+    <value>New location</value>
+    <comment>Page title.</comment>
+  </data>
+  <data name="Common_SaveChanges" xml:space="preserve">
+    <value>Save changes</value>
+    <comment>Button on an edit page.</comment>
+  </data>
+  <data name="Common_NoLocation" xml:space="preserve">
+    <value>No location</value>
+    <comment>An item not stored anywhere.</comment>
+  </data>
+  <data name="Common_TopLevel" xml:space="preserve">
+    <value>Top level</value>
+    <comment>A location not inside another one.</comment>
+  </data>
+  <data name="Common_PutItIn" xml:space="preserve">
+    <value>Put it in {0}</value>
+    <comment>Confirm button in the location picker; {0} is a location name.</comment>
+  </data>
+  <data name="Common_Selected" xml:space="preserve">
+    <value>{0}, selected</value>
+    <comment>{0} is a tab, tag or row name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Common_PhotoOf" xml:space="preserve">
+    <value>Photo of {0}</value>
+    <comment>{0} is an item or location name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Common_Open" xml:space="preserve">
+    <value>Open {0}</value>
+    <comment>{0} is an item or location name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Common_GoTo" xml:space="preserve">
+    <value>Go to {0}</value>
+    <comment>A step in a location path; {0} is a location name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Common_TakeAPhoto" xml:space="preserve">
+    <value>Take a photo</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Common_ChooseAPhoto" xml:space="preserve">
+    <value>Choose a photo from the gallery</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Common_OpensLocationList" xml:space="preserve">
+    <value>Opens the list of locations</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Common_DecreaseQuantity" xml:space="preserve">
+    <value>Decrease quantity</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Common_IncreaseQuantity" xml:space="preserve">
+    <value>Increase quantity</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Count_Items" xml:space="preserve">
+    <value>one: {0} item | other: {0} items</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. The space after {0} is a no-break space, so the number stays with its word.</comment>
+  </data>
+  <data name="Count_Locations" xml:space="preserve">
+    <value>one: {0} location | other: {0} locations</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. The space after {0} is a no-break space, so the number stays with its word.</comment>
+  </data>
+  <data name="Count_SubLocations" xml:space="preserve">
+    <value>one: {0} sub-location | other: {0} sub-locations</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. The space after {0} is a no-break space, so the number stays with its word.</comment>
+  </data>
+  <data name="Error_TryAgainInAMoment" xml:space="preserve">
+    <value>Try again in a moment.</value>
+    <comment>Under an error title.</comment>
+  </data>
+  <data name="Error_GoBackAndTryAgain" xml:space="preserve">
+    <value>Go back and try again.</value>
+    <comment>Under an error title.</comment>
+  </data>
+  <data name="Error_TryAgain" xml:space="preserve">
+    <value>Try again.</value>
+    <comment>Under an error title.</comment>
+  </data>
+  <data name="Error_CloseAndTryAgain" xml:space="preserve">
+    <value>Close this and try again.</value>
+    <comment>Under an error title.</comment>
+  </data>
+  <data name="Error_TryDifferentImage" xml:space="preserve">
+    <value>Try a different image.</value>
+    <comment>Under an error title.</comment>
+  </data>
+  <data name="Error_CouldNotImportPhoto" xml:space="preserve">
+    <value>Couldn't import photo</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Photos_TooMany" xml:space="preserve">
+    <value>Too many photos</value>
+    <comment>Message title.</comment>
+  </data>
+  <data name="Photos_MostForOneItem" xml:space="preserve">
+    <value>That's the most for one item</value>
+    <comment>Message title: the photo limit is reached.</comment>
+  </data>
+  <data name="Photos_Limit" xml:space="preserve">
+    <value>An item takes up to {0} photos.</value>
+    <comment>{0} is the limit (5).</comment>
+  </data>
+  <data name="Photos_LimitTapNext" xml:space="preserve">
+    <value>An item takes up to {0} photos. Tap Next to describe it.</value>
+    <comment>{0} is the limit (5). "Next" is the camera's button.</comment>
+  </data>
+  <data name="Home_OpensFind" xml:space="preserve">
+    <value>Opens the Find tab</value>
+    <comment>The search box on Home. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Home_RecentlyAdded" xml:space="preserve">
+    <value>Recently added</value>
+    <comment>Section heading.</comment>
+  </data>
+  <data name="Home_SeeAll" xml:space="preserve">
+    <value>See all</value>
+    <comment>Link beside a section heading.</comment>
+  </data>
+  <data name="Home_NewLocation" xml:space="preserve">
+    <value>+ New location</value>
+    <comment>Link beside the Locations heading.</comment>
+  </data>
+  <data name="Home_EmptyBody" xml:space="preserve">
+    <value>A location is anywhere you keep things: a garage, a shelf, a box.</value>
+    <comment>Shown when there are no locations.</comment>
+  </data>
+  <data name="Home_CouldNotLoad" xml:space="preserve">
+    <value>Couldn't load your inventory</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Locations_Empty" xml:space="preserve">
+    <value>No locations yet</value>
+  </data>
+  <data name="Locations_EmptyBody" xml:space="preserve">
+    <value>Tap New to add the first location where you keep things.</value>
+    <comment>"New" is the button above (Locations_New).</comment>
+  </data>
+  <data name="Locations_New" xml:space="preserve">
+    <value>New</value>
+    <comment>Button: a new location. Short: it sits beside the title.</comment>
+  </data>
+  <data name="Locations_Add" xml:space="preserve">
+    <value>Add a location</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Locations_Search" xml:space="preserve">
+    <value>Search locations</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Locations_AtTopLevel" xml:space="preserve">
+    <value>{0} · {1} at the top level</value>
+    <comment>{0} is the counted total ("12 locations"), {1} the number not inside another location. The spaces after {1} are no-break spaces, so the phrase stays on one line.</comment>
+  </data>
+  <data name="Locations_CouldNotLoad" xml:space="preserve">
+    <value>Couldn't load locations</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Location_Delete" xml:space="preserve">
+    <value>Delete location</value>
+    <comment>Button and menu choice.</comment>
+  </data>
+  <data name="Place_SearchIn" xml:space="preserve">
+    <value>Search in {0}</value>
+    <comment>{0} is a location name. Also the confirm button when choosing where to search.</comment>
+  </data>
+  <data name="Place_EditOrDelete" xml:space="preserve">
+    <value>Edit or delete {0}</value>
+    <comment>{0} is a location name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Place_Empty" xml:space="preserve">
+    <value>Nothing stored here itself yet. Tap New item here to add something.</value>
+    <comment>"New item here" is Place_NewItemHere.</comment>
+  </data>
+  <data name="Place_NewItemHere" xml:space="preserve">
+    <value>New item here</value>
+    <comment>Floating button at the foot of a location's page. Keep it short.</comment>
+  </data>
+  <data name="Place_NewItemDescription" xml:space="preserve">
+    <value>New item in {0}: opens the camera</value>
+    <comment>{0} is a location name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Place_SubLocation" xml:space="preserve">
+    <value>Sub-location</value>
+    <comment>Floating button: a new location inside this one. Keep it short.</comment>
+  </data>
+  <data name="Place_SubLocationDescription" xml:space="preserve">
+    <value>New location inside {0}</value>
+    <comment>{0} is a location name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Place_Gone" xml:space="preserve">
+    <value>This location no longer exists</value>
+  </data>
+  <data name="Place_CouldNotOpen" xml:space="preserve">
+    <value>Couldn't open this location</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Item_More" xml:space="preserve">
+    <value>More for {0}, including delete</value>
+    <comment>The ⋯ button; {0} is the item name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Item_StoredIn" xml:space="preserve">
+    <value>Stored in {0}. Opens that location</value>
+    <comment>{0} is a location path. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Item_NoLocationYet" xml:space="preserve">
+    <value>No location yet</value>
+  </data>
+  <data name="Item_QuantityValue" xml:space="preserve">
+    <value>Quantity {0}</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Item_Added" xml:space="preserve">
+    <value>Added {0:d MMM yyyy}</value>
+    <comment>The date the item was added. {0:d MMM yyyy} is the date as "3 Nov 2026"; the month name follows the language. Change the pattern inside the braces if the language orders a date differently.</comment>
+  </data>
+  <data name="Item_MoveDescription" xml:space="preserve">
+    <value>Move {0} to another location</value>
+    <comment>{0} is the item name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Item_Gone" xml:space="preserve">
+    <value>This item no longer exists</value>
+  </data>
+  <data name="Item_CouldNotOpen" xml:space="preserve">
+    <value>Couldn't open this item</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Item_CouldNotChangeQuantity" xml:space="preserve">
+    <value>Couldn't change the quantity</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Item_QuantityReverted" xml:space="preserve">
+    <value>It is back to what was saved.</value>
+    <comment>Under Item_CouldNotChangeQuantity.</comment>
+  </data>
+  <data name="Item_MoveTitle" xml:space="preserve">
+    <value>Move to…</value>
+    <comment>Title of the location picker.</comment>
+  </data>
+  <data name="Item_MoveSubject" xml:space="preserve">
+    <value>{0} · now in {1}</value>
+    <comment>Under the picker title. {0} is the item, {1} where it is now.</comment>
+  </data>
+  <data name="Item_MoveTo" xml:space="preserve">
+    <value>Move to {0}</value>
+    <comment>Confirm button; {0} is a location name.</comment>
+  </data>
+  <data name="Item_MoveToNoLocation" xml:space="preserve">
+    <value>Move to no location</value>
+    <comment>Confirm button when "No location" is chosen.</comment>
+  </data>
+  <data name="Item_CouldNotMove" xml:space="preserve">
+    <value>Couldn't move the item</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Item_StillWhereItWas" xml:space="preserve">
+    <value>It is still where it was.</value>
+    <comment>Under Item_CouldNotMove.</comment>
+  </data>
+  <data name="Item_Delete" xml:space="preserve">
+    <value>Delete item</value>
+    <comment>Menu choice.</comment>
+  </data>
+  <data name="Item_DeleteTitle" xml:space="preserve">
+    <value>Delete Item</value>
+    <comment>Question title.</comment>
+  </data>
+  <data name="Item_DeleteConfirm" xml:space="preserve">
+    <value>Are you sure you want to delete '{0}'?</value>
+    <comment>{0} is the item name.</comment>
+  </data>
+  <data name="Item_CouldNotDelete" xml:space="preserve">
+    <value>Couldn't delete the item</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="ItemForm_EditTitle" xml:space="preserve">
+    <value>Edit item</value>
+    <comment>Page title.</comment>
+  </data>
+  <data name="ItemForm_Save" xml:space="preserve">
+    <value>Save item</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="ItemForm_MakeMainPhoto" xml:space="preserve">
+    <value>Make this the main photo</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="ItemForm_RemovePhoto" xml:space="preserve">
+    <value>Remove this photo</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="ItemForm_NamePlaceholder" xml:space="preserve">
+    <value>What is it?</value>
+    <comment>Hint in the empty name field.</comment>
+  </data>
+  <data name="ItemForm_NameRequired" xml:space="preserve">
+    <value>Please enter an item name</value>
+    <comment>Under the name field.</comment>
+  </data>
+  <data name="ItemForm_LocationDescription" xml:space="preserve">
+    <value>Location: {0}. Change</value>
+    <comment>{0} is a location path. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="ItemForm_TagChipDescription" xml:space="preserve">
+    <value>Tag {0}. Double tap to remove it</value>
+    <comment>{0} is a tag name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="ItemForm_AddTag" xml:space="preserve">
+    <value>Add or create a tag</value>
+    <comment>Hint in the empty tag field.</comment>
+  </data>
+  <data name="ItemForm_AddTagNamed" xml:space="preserve">
+    <value>Add tag {0}</value>
+    <comment>{0} is a tag name. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="ItemForm_DescriptionPlaceholder" xml:space="preserve">
+    <value>Size, condition, anything that helps find it</value>
+    <comment>Hint in the empty description field.</comment>
+  </data>
+  <data name="ItemForm_TagCount" xml:space="preserve">
+    <value>· {0} of {1}</value>
+    <comment>After the Tags label: {0} tags of at most {1}.</comment>
+  </data>
+  <data name="ItemForm_TagCountFull" xml:space="preserve">
+    <value>· {0} of {1}, the most for one item</value>
+    <comment>After the Tags label, at the limit.</comment>
+  </data>
+  <data name="ItemForm_PhotosNone" xml:space="preserve">
+    <value>Up to {0} photos</value>
+    <comment>Under the photos; {0} is the limit (5).</comment>
+  </data>
+  <data name="ItemForm_PhotosOne" xml:space="preserve">
+    <value>1 of {0} photos</value>
+    <comment>Under the photos; {0} is the limit (5).</comment>
+  </data>
+  <data name="ItemForm_PhotosSome" xml:space="preserve">
+    <value>{0} of {1} photos · the filled heart marks the main photo</value>
+    <comment>Under the photos.</comment>
+  </data>
+  <data name="ItemForm_PhotosFull" xml:space="preserve">
+    <value>{0} of {1} photos, the most for one item · the filled heart marks the main photo</value>
+    <comment>Under the photos, at the limit.</comment>
+  </data>
+  <data name="ItemForm_CouldNotSetLocation" xml:space="preserve">
+    <value>Couldn't set the location</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="LocationForm_EditTitle" xml:space="preserve">
+    <value>Edit location</value>
+    <comment>Page title.</comment>
+  </data>
+  <data name="LocationForm_Save" xml:space="preserve">
+    <value>Save location</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="LocationForm_AddItemHere" xml:space="preserve">
+    <value>Add item here</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="LocationForm_AddItemHereDescription" xml:space="preserve">
+    <value>Add an item here: opens the camera</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="LocationForm_Photo" xml:space="preserve">
+    <value>Photo</value>
+    <comment>Field label.</comment>
+  </data>
+  <data name="LocationForm_PhotoHint" xml:space="preserve">
+    <value>Shown at the top of the location and on its card</value>
+    <comment>Under the photo field.</comment>
+  </data>
+  <data name="LocationForm_PhotoFrameHasPhoto" xml:space="preserve">
+    <value>Location photo. Double tap to take a new one</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="LocationForm_PhotoFrameNoPhoto" xml:space="preserve">
+    <value>No photo yet. Double tap to take one</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="LocationForm_RemovePhoto" xml:space="preserve">
+    <value>Remove the photo</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="LocationForm_NamePlaceholder" xml:space="preserve">
+    <value>Garage, kitchen, a box…</value>
+    <comment>Hint in the empty name field.</comment>
+  </data>
+  <data name="LocationForm_NameRequired" xml:space="preserve">
+    <value>Please enter a location name</value>
+    <comment>Under the name field.</comment>
+  </data>
+  <data name="LocationForm_Inside" xml:space="preserve">
+    <value>Inside</value>
+    <comment>Field label: the location this one is in.</comment>
+  </data>
+  <data name="LocationForm_InsideDescription" xml:space="preserve">
+    <value>Inside: {0}. Change</value>
+    <comment>{0} is a location path. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="LocationForm_DescriptionHint" xml:space="preserve">
+    <value>· shown on one line in lists, found by search</value>
+    <comment>After the Description label.</comment>
+  </data>
+  <data name="LocationForm_DescriptionPlaceholder" xml:space="preserve">
+    <value>What's here, or how to find it</value>
+    <comment>Hint in the empty description field.</comment>
+  </data>
+  <data name="LocationForm_PickTitle" xml:space="preserve">
+    <value>Put it inside…</value>
+    <comment>Title of the location picker, choosing where this location goes.</comment>
+  </data>
+  <data name="LocationForm_TopLevelMeta" xml:space="preserve">
+    <value>Not inside another location</value>
+    <comment>Under "Top level" in the picker.</comment>
+  </data>
+  <data name="LocationForm_PutAtTopLevel" xml:space="preserve">
+    <value>Put it at the top level</value>
+    <comment>Confirm button when "Top level" is chosen.</comment>
+  </data>
+  <data name="LocationForm_AlreadyAtTopLevel" xml:space="preserve">
+    <value>Already at the top level</value>
+    <comment>Confirm button, greyed out: it is there already.</comment>
+  </data>
+  <data name="LocationForm_ParentCantHold" xml:space="preserve">
+    <value>That location can't hold this one any more, so it stays where it was.</value>
+    <comment>Message.</comment>
+  </data>
+  <data name="LocationForm_CouldNotSetParent" xml:space="preserve">
+    <value>Couldn't set where it goes</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="LocationForm_ParentGoneTitle" xml:space="preserve">
+    <value>Choose where it goes again</value>
+    <comment>Message title.</comment>
+  </data>
+  <data name="LocationForm_ParentGoneBody" xml:space="preserve">
+    <value>{0} no longer exists, so it can't hold this location. It is set to Top level for now; change it or save as it is.</value>
+    <comment>{0} is a location name.</comment>
+  </data>
+  <data name="LocationForm_CycleTitle" xml:space="preserve">
+    <value>Can't use that parent</value>
+    <comment>Message title.</comment>
+  </data>
+  <data name="LocationForm_CycleBody" xml:space="preserve">
+    <value>{0} is inside {1}, so it can't be its parent</value>
+    <comment>{0} and {1} are location names.</comment>
+  </data>
+  <data name="LocationForm_CouldNotSave" xml:space="preserve">
+    <value>Couldn't save the location</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="LocationForm_CouldNotSaveBody" xml:space="preserve">
+    <value>Nothing was saved. Check where it goes and try again.</value>
+    <comment>Under LocationForm_CouldNotSave.</comment>
+  </data>
+  <data name="Create_Item" xml:space="preserve">
+    <value>Item</value>
+    <comment>Switch between making an item and a location.</comment>
+  </data>
+  <data name="Create_ItemDescription" xml:space="preserve">
+    <value>Create an item</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Create_LocationDescription" xml:space="preserve">
+    <value>Create a location</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Create_CouldNotOpen" xml:space="preserve">
+    <value>Couldn't open the form</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="LocationDelete_Confirm" xml:space="preserve">
+    <value>Delete '{0}'?</value>
+    <comment>{0} is a location name.</comment>
+  </data>
+  <data name="LocationDelete_SubsToTopLevel" xml:space="preserve">
+    <value>one: Its {0} location will move to the top level. | other: Its {0} locations will move to the top level.</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number.</comment>
+  </data>
+  <data name="LocationDelete_SubsToParent" xml:space="preserve">
+    <value>one: Its {0} location will move to '{1}'. | other: Its {0} locations will move to '{1}'.</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. {1} is a location name.</comment>
+  </data>
+  <data name="LocationDelete_ItemsLoseLocation" xml:space="preserve">
+    <value>one: The item directly in it will have no location. | other: The {0} items directly in it will have no location.</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. In Ukrainian "one" is also used for 21, 31…, so put {0} in that form too.</comment>
+  </data>
+  <data name="LocationDelete_ItemsToParent" xml:space="preserve">
+    <value>one: The item directly in it will move to '{1}'. | other: The {0} items directly in it will move to '{1}'.</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. {1} is a location name. In Ukrainian "one" is also used for 21, 31…, so put {0} in that form too.</comment>
+  </data>
+  <data name="LocationDelete_EverythingInside" xml:space="preserve">
+    <value>Delete everything inside it</value>
+    <comment>Checkbox.</comment>
+  </data>
+  <data name="LocationDelete_ContentsGoToo" xml:space="preserve">
+    <value>Its {0} will be deleted too, with their photos.</value>
+    <comment>{0} is what is inside: "2 sub-locations and 5 items".</comment>
+  </data>
+  <data name="LocationDelete_LocationsAndItems" xml:space="preserve">
+    <value>{0} and {1}</value>
+    <comment>"2 sub-locations and 5 items": {0} and {1} are counted already.</comment>
+  </data>
+  <data name="LocationDelete_SureTitle" xml:space="preserve">
+    <value>Delete everything?</value>
+    <comment>Question title.</comment>
+  </data>
+  <data name="LocationDelete_SureBody" xml:space="preserve">
+    <value>Are you sure you want to delete '{0}' and its {1}? This can't be undone.</value>
+    <comment>{0} is the location, {1} what is inside it.</comment>
+  </data>
+  <data name="LocationDelete_DeleteAll" xml:space="preserve">
+    <value>Delete all</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="LocationDelete_CouldNotDelete" xml:space="preserve">
+    <value>Couldn't delete location</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="LocationDelete_NothingChanged" xml:space="preserve">
+    <value>Nothing was changed. Try again.</value>
+    <comment>Under LocationDelete_CouldNotDelete.</comment>
+  </data>
+  <data name="Camera_TakePhoto" xml:space="preserve">
+    <value>Take photo</value>
+    <comment>The shutter. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Camera_ChooseFromGallery" xml:space="preserve">
+    <value>Choose from gallery</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Camera_AddFromGallery" xml:space="preserve">
+    <value>Add photos from the gallery</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Camera_Close" xml:space="preserve">
+    <value>Close the camera</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Camera_Next" xml:space="preserve">
+    <value>Next</value>
+    <comment>Button: go on to describe the item. Keep it short.</comment>
+  </data>
+  <data name="Camera_Retake" xml:space="preserve">
+    <value>Retake</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Camera_UsePhoto" xml:space="preserve">
+    <value>Use photo</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Camera_OpenSettings" xml:space="preserve">
+    <value>Open app settings</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Camera_ContinueWithout" xml:space="preserve">
+    <value>Continue without the camera</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Camera_NeedsAccess" xml:space="preserve">
+    <value>Storage needs camera access to take photos.</value>
+    <comment>"Storage" is the app's name.</comment>
+  </data>
+  <data name="Camera_AccessOff" xml:space="preserve">
+    <value>Camera access is turned off for Storage. Enable it in app settings to take photos.</value>
+    <comment>"Storage" is the app's name.</comment>
+  </data>
+  <data name="Camera_NoCamera" xml:space="preserve">
+    <value>No camera was found on this device.</value>
+  </data>
+  <data name="Camera_DidNotStart" xml:space="preserve">
+    <value>The camera did not finish starting up. Go back and try again.</value>
+  </data>
+  <data name="Camera_CouldNotOpen" xml:space="preserve">
+    <value>The camera could not be opened.</value>
+  </data>
+  <data name="Camera_CouldNotTake" xml:space="preserve">
+    <value>The camera could not take that photo.</value>
+  </data>
+  <data name="Camera_CouldNotSave" xml:space="preserve">
+    <value>Couldn't save photo</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Camera_TryTakingAgain" xml:space="preserve">
+    <value>Try taking it again.</value>
+    <comment>Under Camera_CouldNotSave.</comment>
+  </data>
+  <data name="Camera_CouldNotOpenForm" xml:space="preserve">
+    <value>Couldn't open the item form</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Camera_DiscardTitle" xml:space="preserve">
+    <value>Discard the photos?</value>
+    <comment>Question title, on closing the camera.</comment>
+  </data>
+  <data name="Camera_DiscardBody" xml:space="preserve">
+    <value>one: No item was made yet; the photo will be deleted. | other: No item was made yet; the {0} photos will be deleted.</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. In Ukrainian "one" is also used for 21, 31…, so put {0} in that form too.</comment>
+  </data>
+  <data name="Camera_Discard" xml:space="preserve">
+    <value>Discard</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Camera_KeepTaking" xml:space="preserve">
+    <value>Keep taking</value>
+    <comment>Button: stay in the camera.</comment>
+  </data>
+  <data name="Camera_RemovePhotoTitle" xml:space="preserve">
+    <value>Remove this photo?</value>
+    <comment>Question title.</comment>
+  </data>
+  <data name="Camera_RemovePhotoBody" xml:space="preserve">
+    <value>It will be deleted.</value>
+  </data>
+  <data name="Camera_Thumb" xml:space="preserve">
+    <value>Photo {0} of {1}. Double tap to remove it</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Camera_ThumbMain" xml:space="preserve">
+    <value>Photo {0} of {1}, the main photo. Double tap to remove it</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Camera_PhotoCount" xml:space="preserve">
+    <value>{0} of {1} photos</value>
+    <comment>Over the shutter: photos taken of the limit.</comment>
+  </data>
+  <data name="Camera_NextNoPhoto" xml:space="preserve">
+    <value>Next: describe the item, without a photo</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Camera_NextWithPhotos" xml:space="preserve">
+    <value>one: Next: describe the item, with {0} photo | other: Next: describe the item, with {0} photos</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Camera_WhereDoesItGo" xml:space="preserve">
+    <value>Where does it go?</value>
+    <comment>Title of the location picker.</comment>
+  </data>
+  <data name="Camera_Into" xml:space="preserve">
+    <value>Into {0}</value>
+    <comment>At the top of the camera; {0} is a location path.</comment>
+  </data>
+  <data name="Camera_ChooseWhere" xml:space="preserve">
+    <value>Choose where it goes</value>
+    <comment>At the top of the camera.</comment>
+  </data>
+  <data name="Camera_Where" xml:space="preserve">
+    <value>Where it goes: {0}. Change</value>
+    <comment>{0} is a location path. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Camera_WhereNoLocation" xml:space="preserve">
+    <value>Where it goes: no location. Change</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_SearchPlaceholder" xml:space="preserve">
+    <value>Search items, locations, tags</value>
+    <comment>Hint in the empty search box.</comment>
+  </data>
+  <data name="Find_SearchDescription" xml:space="preserve">
+    <value>Search items, locations and tags</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_ClearText" xml:space="preserve">
+    <value>Clear text</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_AddFilter" xml:space="preserve">
+    <value>Add filter</value>
+    <comment>Before the filter chips.</comment>
+  </data>
+  <data name="Find_InFilter" xml:space="preserve">
+    <value>in: {0}</value>
+    <comment>A filter chip: only what is inside location {0}. Keep it short.</comment>
+  </data>
+  <data name="Find_InFilterWithParent" xml:space="preserve">
+    <value>in: {0} · {1}</value>
+    <comment>A suggested filter: location {0}, which is inside {1}.</comment>
+  </data>
+  <data name="Find_TagFilter" xml:space="preserve">
+    <value>tag: {0}</value>
+    <comment>A filter chip: only items with tag {0}. Keep it short.</comment>
+  </data>
+  <data name="Find_InALocation" xml:space="preserve">
+    <value>in: a location</value>
+    <comment>Chip that adds a location filter.</comment>
+  </data>
+  <data name="Find_TagATag" xml:space="preserve">
+    <value>tag: a tag</value>
+    <comment>Chip that adds a tag filter.</comment>
+  </data>
+  <data name="Find_AddFilterNamed" xml:space="preserve">
+    <value>Add the filter {0}</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_RemoveTagFilter" xml:space="preserve">
+    <value>Remove the tag filter {0}</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_RemoveLocationFilter" xml:space="preserve">
+    <value>Remove the location filter and search everywhere</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_SearchInOneLocation" xml:space="preserve">
+    <value>Search in one location only</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_SearchInTitle" xml:space="preserve">
+    <value>Search in…</value>
+    <comment>Title of the location picker.</comment>
+  </data>
+  <data name="Find_SearchByTag" xml:space="preserve">
+    <value>Search by tag</value>
+    <comment>Title of the tag list.</comment>
+  </data>
+  <data name="Find_OpensTagList" xml:space="preserve">
+    <value>Opens the list of tags</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_NarrowItDown" xml:space="preserve">
+    <value>Narrow it down</value>
+    <comment>Section heading.</comment>
+  </data>
+  <data name="Find_RecentSearches" xml:space="preserve">
+    <value>Recent searches</value>
+    <comment>Section heading.</comment>
+  </data>
+  <data name="Find_Clear" xml:space="preserve">
+    <value>Clear</value>
+    <comment>Button beside Recent searches.</comment>
+  </data>
+  <data name="Find_ClearRecent" xml:space="preserve">
+    <value>Clear recent searches</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_SearchAgain" xml:space="preserve">
+    <value>Search again: {0}</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_BrowseByTag" xml:space="preserve">
+    <value>Browse by tag</value>
+    <comment>Section heading.</comment>
+  </data>
+  <data name="Find_ShowItemsTagged" xml:space="preserve">
+    <value>Show items tagged {0}</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_EverythingStored" xml:space="preserve">
+    <value>Everything stored</value>
+    <comment>Section heading.</comment>
+  </data>
+  <data name="Find_InsidePath" xml:space="preserve">
+    <value>Inside {0}</value>
+    <comment>{0} is a location path.</comment>
+  </data>
+  <data name="Find_ResultIn" xml:space="preserve">
+    <value>{0}, in {1}</value>
+    <comment>{0} is a name, {1} a location path. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Find_Items" xml:space="preserve">
+    <value>Items</value>
+    <comment>Tab of results.</comment>
+  </data>
+  <data name="Find_ItemsCount" xml:space="preserve">
+    <value>Items · {0}</value>
+    <comment>Tab of results with its count. The space after the word is a no-break space.</comment>
+  </data>
+  <data name="Find_LocationsCount" xml:space="preserve">
+    <value>Locations · {0}</value>
+    <comment>Tab of results with its count. The space after the word is a no-break space.</comment>
+  </data>
+  <data name="Find_MoreOutside" xml:space="preserve">
+    <value>{0} more outside {1} — search everywhere</value>
+    <comment>{0} is a number, {1} a location name.</comment>
+  </data>
+  <data name="Find_NothingStoredYet" xml:space="preserve">
+    <value>Nothing stored yet. Add something with the camera button below.</value>
+  </data>
+  <data name="Find_NothingMatchesTerm" xml:space="preserve">
+    <value>Nothing matches “{0}”</value>
+    <comment>{0} is what was typed.</comment>
+  </data>
+  <data name="Find_NothingMatchesFilters" xml:space="preserve">
+    <value>Nothing matches these filters</value>
+  </data>
+  <data name="Find_TagsNotOnLocations" xml:space="preserve">
+    <value>Tags are on items, not locations</value>
+  </data>
+  <data name="Find_NoLocationMatches" xml:space="preserve">
+    <value>No location matches</value>
+  </data>
+  <data name="Find_LocationGone" xml:space="preserve">
+    <value>That location no longer exists, so this searches everywhere.</value>
+  </data>
+  <data name="Find_TagGone" xml:space="preserve">
+    <value>That tag no longer exists, so this shows everything.</value>
+  </data>
+  <data name="Find_NoTagsYet" xml:space="preserve">
+    <value>There are no tags yet. Add one on the Tags tab or on an item.</value>
+  </data>
+  <data name="Find_EveryTagIsAFilter" xml:space="preserve">
+    <value>Every tag is already a filter.</value>
+  </data>
+  <data name="Find_CouldNotSearch" xml:space="preserve">
+    <value>Couldn't search</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Pick_ChooseLocation" xml:space="preserve">
+    <value>Choose a location</value>
+    <comment>Title, and the confirm button before anything is chosen.</comment>
+  </data>
+  <data name="Pick_Use" xml:space="preserve">
+    <value>Use {0}</value>
+    <comment>Confirm button; {0} is a location name.</comment>
+  </data>
+  <data name="Pick_UseNoLocation" xml:space="preserve">
+    <value>Use no location</value>
+    <comment>Confirm button when "No location" is chosen.</comment>
+  </data>
+  <data name="Pick_AlreadyHere" xml:space="preserve">
+    <value>Already here</value>
+    <comment>Confirm button, greyed out: it is there already.</comment>
+  </data>
+  <data name="Pick_AlreadyNoLocation" xml:space="preserve">
+    <value>Already in no location</value>
+    <comment>Confirm button, greyed out: it has no location already.</comment>
+  </data>
+  <data name="Pick_NotStoredAnywhere" xml:space="preserve">
+    <value>Not stored anywhere yet</value>
+    <comment>Under "No location" in the picker.</comment>
+  </data>
+  <data name="Pick_Close" xml:space="preserve">
+    <value>Close without choosing</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Pick_SearchPlaceholder" xml:space="preserve">
+    <value>Find a location</value>
+    <comment>Hint in the empty search box.</comment>
+  </data>
+  <data name="Pick_SearchDescription" xml:space="preserve">
+    <value>Find a location by name</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Pick_WhereYouAre" xml:space="preserve">
+    <value>{0}, where you are</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Pick_DoubleTapToChoose" xml:space="preserve">
+    <value>Double tap to choose</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Pick_ShowInside" xml:space="preserve">
+    <value>Show what is inside {0}</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Pick_Row" xml:space="preserve">
+    <value>{0}. {1}</value>
+    <comment>{0} is a location name, {1} its counts. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Pick_RowSelected" xml:space="preserve">
+    <value>{0}, selected. {1}</value>
+    <comment>{0} is a location name, {1} its counts. Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Pick_NoMatch" xml:space="preserve">
+    <value>No location matches that name</value>
+  </data>
+  <data name="Pick_Itself" xml:space="preserve">
+    <value>{0} itself</value>
+    <comment>A row: in location {0}, not in anything inside it.</comment>
+  </data>
+  <data name="Pick_ItselfMeta" xml:space="preserve">
+    <value>Not in anything inside it</value>
+    <comment>Under Pick_Itself.</comment>
+  </data>
+  <data name="Pick_NowHere" xml:space="preserve">
+    <value>Now here · {0}</value>
+    <comment>Under the current location; {0} is its counts.</comment>
+  </data>
+  <data name="Pick_Empty" xml:space="preserve">
+    <value>Empty</value>
+    <comment>Under a location with nothing in it.</comment>
+  </data>
+  <data name="Pick_AllLocations" xml:space="preserve">
+    <value>All locations</value>
+    <comment>First step of the path.</comment>
+  </data>
+  <data name="Pick_CouldNotOpen" xml:space="preserve">
+    <value>Couldn't open the location list</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Tags_New" xml:space="preserve">
+    <value>New tag</value>
+    <comment>Button and page title.</comment>
+  </data>
+  <data name="Tags_Add" xml:space="preserve">
+    <value>Add a tag</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Tags_Empty" xml:space="preserve">
+    <value>No tags yet</value>
+  </data>
+  <data name="Tags_EmptyBody" xml:space="preserve">
+    <value>A tag groups items across locations: everything for camping, say, wherever it is kept. Add one here, or type one on an item.</value>
+  </data>
+  <data name="Tags_SummaryNone" xml:space="preserve">
+    <value>Group items across locations</value>
+    <comment>Above the title when there are no tags.</comment>
+  </data>
+  <data name="Tags_Summary" xml:space="preserve">
+    <value>one: {0} tag · tap it to see its items | other: {0} tags · tap one to see its items</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. The space after {0} is a no-break space, so the number stays with its word.</comment>
+  </data>
+  <data name="Tags_ShowsItemsHint" xml:space="preserve">
+    <value>Shows the items with this tag</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Tags_EditNamed" xml:space="preserve">
+    <value>Edit tag {0}</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Tags_CouldNotLoad" xml:space="preserve">
+    <value>Couldn't load your tags</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Tag_EditTitle" xml:space="preserve">
+    <value>Edit tag</value>
+    <comment>Page title.</comment>
+  </data>
+  <data name="Tag_Save" xml:space="preserve">
+    <value>Save tag</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Tag_Delete" xml:space="preserve">
+    <value>Delete tag</value>
+    <comment>Button, and the question title.</comment>
+  </data>
+  <data name="Tag_NamePlaceholder" xml:space="preserve">
+    <value>Camping, tools, winter…</value>
+    <comment>Hint in the empty name field.</comment>
+  </data>
+  <data name="Tag_NamePreview" xml:space="preserve">
+    <value>Tag name</value>
+    <comment>Stand-in on the preview chip while the name is empty.</comment>
+  </data>
+  <data name="Tag_NameRequired" xml:space="preserve">
+    <value>Please enter a tag name</value>
+    <comment>Under the name field.</comment>
+  </data>
+  <data name="Tag_NameTaken" xml:space="preserve">
+    <value>A tag called '{0}' already exists (names ignore case)</value>
+    <comment>Under the name field.</comment>
+  </data>
+  <data name="Tag_Colour" xml:space="preserve">
+    <value>Colour</value>
+    <comment>Field label.</comment>
+  </data>
+  <data name="Tag_CustomColour" xml:space="preserve">
+    <value>Custom colour…</value>
+    <comment>Button that opens red, green and blue sliders.</comment>
+  </data>
+  <data name="Tag_RenamingUpdatesAll" xml:space="preserve">
+    <value>Renaming updates all of them</value>
+    <comment>Under how many items use the tag.</comment>
+  </data>
+  <data name="Tag_ShowItems" xml:space="preserve">
+    <value>Show items</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Tag_UsageNone" xml:space="preserve">
+    <value>Not on any items yet</value>
+  </data>
+  <data name="Tag_Usage" xml:space="preserve">
+    <value>one: Used by {0} item | other: Used by {0} items</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. The space after {0} is a no-break space, so the number stays with its word.</comment>
+  </data>
+  <data name="Tag_Gone" xml:space="preserve">
+    <value>This tag no longer exists</value>
+  </data>
+  <data name="TagDelete_Confirm" xml:space="preserve">
+    <value>Delete '{0}'? {1}</value>
+    <comment>{0} is the tag name, {1} TagDelete_NotOnItems or TagDelete_OnItems.</comment>
+  </data>
+  <data name="TagDelete_NotOnItems" xml:space="preserve">
+    <value>It is not on any items.</value>
+  </data>
+  <data name="TagDelete_OnItems" xml:space="preserve">
+    <value>one: It is on {0} item, and will be removed from it. | other: It is on {0} items, and will be removed from them.</value>
+    <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number.</comment>
+  </data>
+  <data name="TagDelete_CouldNotDelete" xml:space="preserve">
+    <value>Couldn't delete the tag</value>
+    <comment>Error title.</comment>
+  </data>
+  <data name="Colour_Red" xml:space="preserve">
+    <value>Red</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Colour_Pink" xml:space="preserve">
+    <value>Pink</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Colour_Purple" xml:space="preserve">
+    <value>Purple</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Colour_Indigo" xml:space="preserve">
+    <value>Indigo</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Colour_Blue" xml:space="preserve">
+    <value>Blue</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Colour_Teal" xml:space="preserve">
+    <value>Teal</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Colour_Green" xml:space="preserve">
+    <value>Green</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Colour_Orange" xml:space="preserve">
+    <value>Orange</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Colour_Brown" xml:space="preserve">
+    <value>Brown</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+  <data name="Colour_BlueGrey" xml:space="preserve">
+    <value>Blue grey</value>
+    <comment>Read by the screen reader, not shown.</comment>
+  </data>
+</root>

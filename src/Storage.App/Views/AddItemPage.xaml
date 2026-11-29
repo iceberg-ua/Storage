@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:controls="clr-namespace:Storage.App.Controls"
              xmlns:views="clr-namespace:Storage.App.Views"
@@ -18,7 +19,7 @@
                                  IconWeight="2.4"
                                  Style="{StaticResource RoundIcon}"
                                  Command="{Binding CancelCommand}"
-                                 SemanticProperties.Description="Cancel" />
+                                 SemanticProperties.Description="{x:Static strings:AppResources.Common_Cancel}" />
             <Label Grid.Column="1"
                    Text="{Binding PageTitle}"
                    Style="{StaticResource Title}"
@@ -32,7 +33,7 @@
 
         <Grid Grid.Row="2" Style="{StaticResource SaveBar}">
             <BoxView Style="{StaticResource SaveBarLine}" />
-            <Button Text="Save changes" Command="{Binding SaveItemCommand}" />
+            <Button Text="{x:Static strings:AppResources.Common_SaveChanges}" Command="{Binding SaveItemCommand}" />
         </Grid>
 
     </Grid>

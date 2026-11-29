@@ -30,4 +30,9 @@
     <None Include="..\..\src\Storage.App\Resources\Styles\Colors.xaml" Link="design\Colors.xaml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- ResourceTests reads the app's text the same way. -->
+  <ItemGroup>
+    <None Include="..\..\src\Storage.App\Resources\Strings\*.resx" Link="strings\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

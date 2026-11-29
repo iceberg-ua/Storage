@@ -1,3 +1,5 @@
+using Storage.App.Resources.Strings;
+
 namespace Storage.App.Services;
 
 /// <summary>What the place picker is asked for.</summary>
@@ -6,9 +8,13 @@ namespace Storage.App.Services;
 /// <param name="CurrentId">Where it is now, marked and preselected; null for nowhere.</param>
 /// <param name="ConfirmFormat">The confirm button, with {0} for the chosen location: "Move to {0}".</param>
 /// <param name="AllowNone">Whether choosing nothing is one of the choices.</param>
-/// <param name="NoneName">The row for choosing nothing: "No location", or "Top level" for a parent.</param>
-/// <param name="NoneMeta">The line under that row.</param>
-/// <param name="NoneInSentence">That choice inside <paramref name="ConfirmFormat"/>: "Use no location".</param>
+/// <param name="NoneName">The row for choosing nothing: "Top level" for a parent. Null for "No location".</param>
+/// <param name="NoneMeta">The line under that row. Null for "Not stored anywhere yet".</param>
+/// <param name="NoneConfirm">The confirm button when that row is chosen: "Put it at the top level".
+/// Its own text rather than <paramref name="ConfirmFormat"/> filled in, which would not read
+/// right in every language. Null for "Use no location".</param>
+/// <param name="NoneAlready">The confirm button when nothing is chosen and nothing was: "Already at
+/// the top level". Null for "Already in no location".</param>
 /// <param name="ExcludedIds">Locations that may not be chosen, left out of the list altogether.</param>
 public sealed record PlacePickRequest(
     string Title,
@@ -16,9 +22,10 @@ public sealed record PlacePickRequest(
     int? CurrentId,
     string ConfirmFormat,
     bool AllowNone,
-    string NoneName = "No location",
-    string NoneMeta = "Not stored anywhere yet",
-    string NoneInSentence = "no location",
+    string? NoneName = null,
+    string? NoneMeta = null,
+    string? NoneConfirm = null,
+    string? NoneAlready = null,
     IReadOnlySet<int>? ExcludedIds = null);
 
 /// <summary>The place chosen; a null id is "no location".</summary>
@@ -79,7 +86,7 @@ public sealed class PlacePicker
             session.Complete(null);
             Opening = null;
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't open the location list", $"Try again in a moment.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.Pick_CouldNotOpen, $"{AppResources.Error_TryAgainInAMoment}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
 
         return await session.Result;

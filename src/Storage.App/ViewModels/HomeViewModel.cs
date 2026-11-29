@@ -5,6 +5,7 @@ using Storage.App.Services;
 using Storage.Core.Data;
 using Storage.Core.Models;
 using Storage.Core.Repositories;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.ViewModels;
 
@@ -67,7 +68,7 @@ public partial class HomeViewModel : ObservableObject
         {
             var itemCount = await _itemRepository.CountAsync();
             var locationCount = await _locationRepository.CountAsync();
-            Summary = $"{Plural(itemCount, "item")} · {Plural(locationCount, "location")}";
+            Summary = $"{Loc.Count(AppResources.Count_Items, itemCount)} · {Loc.Count(AppResources.Count_Locations, locationCount)}";
 
             RecentItems = new ObservableCollection<Item>(await _itemRepository.GetRecentAsync(RecentCount));
             Places = new ObservableCollection<PlaceTile>(
@@ -80,11 +81,10 @@ public partial class HomeViewModel : ObservableObject
             // Called from OnAppearing, an async void handler, where an exception would
             // end the app.
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't load your inventory", $"Try again in a moment.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.Home_CouldNotLoad, $"{AppResources.Error_TryAgainInAMoment}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
     }
 
-    private static string Plural(int count, string noun) => count == 1 ? $"1 {noun}" : $"{count} {noun}s";
 
     // The box here opens the Find tab, started afresh (the tab keeps its last search
     // otherwise), with the caret in its box.

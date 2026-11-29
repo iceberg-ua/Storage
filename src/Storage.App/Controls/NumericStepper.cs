@@ -1,4 +1,5 @@
 using System.Globalization;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.Controls;
 
@@ -50,16 +51,16 @@ public class NumericStepper : ContentView
             MinimumWidthRequest = 56,
             Text = Value.ToString(CultureInfo.InvariantCulture)
         };
-        SemanticProperties.SetDescription(_entry, "Quantity");
+        SemanticProperties.SetDescription(_entry, AppResources.Common_Quantity);
         _entry.TextChanged += OnEntryTextChanged;
         _entry.Unfocused += (_, _) => SyncEntryText();
 
         // Minus is the quiet one; plus, the common direction, carries the accent.
-        var decrement = CreateStepButton(Icons.Minus, "Decrease quantity", () => Value--);
+        var decrement = CreateStepButton(Icons.Minus, AppResources.Common_DecreaseQuantity, () => Value--);
         decrement.SetAppThemeColor(BackgroundColorProperty, Resource("SurfaceSunken"), Resource("SurfaceSunkenDark"));
         decrement.SetAppThemeColor(IconButton.TextColorProperty, Resource("Ink"), Resource("InkDark"));
 
-        var increment = CreateStepButton(Icons.Plus, "Increase quantity", () => Value++);
+        var increment = CreateStepButton(Icons.Plus, AppResources.Common_IncreaseQuantity, () => Value++);
         increment.SetAppThemeColor(BackgroundColorProperty, Resource("Primary"), Resource("PrimaryDark"));
         increment.SetAppThemeColor(IconButton.TextColorProperty, Colors.White, Resource("PrimaryDarkText"));
 

@@ -4,6 +4,7 @@ using Storage.App.Services;
 using Storage.Core.Repositories;
 using Storage.Core.Services;
 using StorageLocation = Storage.Core.Models.Location;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.ViewModels;
 
@@ -54,7 +55,7 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
 
     public bool HasPhoto => PhotoFileName is not null;
 
-    public string PhotoFrameDescription => HasPhoto ? "Location photo. Double tap to take a new one" : "No photo yet. Double tap to take one";
+    public string PhotoFrameDescription => HasPhoto ? AppResources.LocationForm_PhotoFrameHasPhoto : AppResources.LocationForm_PhotoFrameNoPhoto;
 
     [ObservableProperty]
     private string _name = string.Empty;
@@ -79,7 +80,7 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
         get
         {
             if (ParentLocation is null)
-                return "Top level";
+                return AppResources.Common_TopLevel;
 
             return LocationPath.Of(ParentLocation.Id, _availableParents.ToDictionary(l => l.Id));
         }
@@ -89,10 +90,10 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
     [NotifyPropertyChangedFor(nameof(SaveText))]
     private bool _isEditMode;
 
-    public string SaveText => IsEditMode ? "Save changes" : "Save location";
+    public string SaveText => IsEditMode ? AppResources.Common_SaveChanges : AppResources.LocationForm_Save;
 
     [ObservableProperty]
-    private string _pageTitle = "New location";
+    private string _pageTitle = AppResources.Common_NewLocation;
 
     public AddLocationViewModel(
         ILocationRepository locationRepository,
@@ -124,7 +125,7 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
         }
 
         IsEditMode = _locationId != 0;
-        PageTitle = IsEditMode ? "Edit location" : "New location";
+        PageTitle = IsEditMode ? AppResources.LocationForm_EditTitle : AppResources.Common_NewLocation;
     }
 
     /// <summary>The parent a new location starts under. Applied on the first load.</summary>
@@ -159,7 +160,7 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
             var location = await _locationRepository.GetByIdAsync(_locationId);
             if (location is null)
             {
-                await Shell.Current.DisplayAlertAsync(null, "This location no longer exists", "OK");
+                await Shell.Current.DisplayAlertAsync(null, AppResources.Place_Gone, AppResources.Common_OK);
                 await Shell.Current.GoToAsync("..");
                 return;
             }
@@ -212,14 +213,15 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
             await LoadAvailableParentsAsync();
 
             var pick = await _placePicker.PickAsync(new PlacePickRequest(
-                "Put it inside…",
+                AppResources.LocationForm_PickTitle,
                 string.IsNullOrWhiteSpace(Name) ? null : Name.Trim(),
                 ParentLocation?.Id,
-                "Put it in {0}",
+                AppResources.Common_PutItIn,
                 AllowNone: true,
-                NoneName: "Top level",
-                NoneMeta: "Not inside another location",
-                NoneInSentence: "the top level",
+                NoneName: AppResources.Common_TopLevel,
+                NoneMeta: AppResources.LocationForm_TopLevelMeta,
+                NoneConfirm: AppResources.LocationForm_PutAtTopLevel,
+                NoneAlready: AppResources.LocationForm_AlreadyAtTopLevel,
                 ExcludedIds: _excludedParentIds));
 
             if (pick is null)
@@ -243,7 +245,7 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
             if (picked is null)
             {
                 await Shell.Current.DisplayAlertAsync(
-                    null, "That location can't hold this one any more, so it stays where it was.", "OK");
+                    null, AppResources.LocationForm_ParentCantHold, AppResources.Common_OK);
                 return;
             }
 
@@ -252,7 +254,7 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
         catch (Exception ex)
         {
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't set where it goes", $"Try again in a moment.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.LocationForm_CouldNotSetParent, $"{AppResources.Error_TryAgainInAMoment}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
         finally
         {
@@ -285,7 +287,7 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
         catch (Exception ex)
         {
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't import photo", $"Try a different image.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.Error_CouldNotImportPhoto, $"{AppResources.Error_TryDifferentImage}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
         finally
         {
@@ -308,7 +310,7 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
     {
         if (string.IsNullOrWhiteSpace(Name))
         {
-            NameError.Show("Please enter a location name");
+            NameError.Show(AppResources.LocationForm_NameRequired);
             return;
         }
 
@@ -321,9 +323,9 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
         {
             ParentLocation = null;
             await Shell.Current.DisplayAlertAsync(
-                "Choose where it goes again",
-                $"{chosenParent.Name} no longer exists, so it can't hold this location. It is set to Top level for now; change it or save as it is.",
-                "OK");
+                AppResources.LocationForm_ParentGoneTitle,
+                Loc.Format(AppResources.LocationForm_ParentGoneBody, chosenParent.Name),
+                AppResources.Common_OK);
             return;
         }
 
@@ -332,7 +334,7 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
             var location = await _locationRepository.GetByIdAsync(_locationId);
             if (location is null)
             {
-                await Shell.Current.DisplayAlertAsync(null, "This location no longer exists", "OK");
+                await Shell.Current.DisplayAlertAsync(null, AppResources.Place_Gone, AppResources.Common_OK);
                 await Shell.Current.GoToAsync("..");
                 return;
             }
@@ -350,7 +352,7 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
             {
                 // The picker hides descendants, but the tree may have changed since it loaded.
                 await Shell.Current.DisplayAlertAsync(
-                    "Can't use that parent", $"{parent.Name} is inside {Name.Trim()}, so it can't be its parent", "OK");
+                    AppResources.LocationForm_CycleTitle, Loc.Format(AppResources.LocationForm_CycleBody, parent.Name, Name.Trim()), AppResources.Common_OK);
                 return;
             }
             catch (Exception ex)
@@ -400,9 +402,9 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
     // exception would end the app.
     private static Task ShowSaveFailedAsync(Exception ex) =>
         Shell.Current.DisplayAlertAsync(
-            "Couldn't save the location",
-            $"Nothing was saved. Check where it goes and try again.\n\n{ex.Message}".TrimEnd(),
-            "OK");
+            AppResources.LocationForm_CouldNotSave,
+            $"{AppResources.LocationForm_CouldNotSaveBody}\n\n{ex.Message}".TrimEnd(),
+            AppResources.Common_OK);
 
     // Shortcut: open the create screen on an item, with this location already selected.
     [RelayCommand]

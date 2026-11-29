@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Storage.App.Services;
 using Storage.Core.Repositories;
 using StorageLocation = Storage.Core.Models.Location;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.ViewModels;
 
@@ -38,7 +39,7 @@ public sealed partial class PickRow : ObservableObject
     private bool _isSelected;
 
     /// <summary>What a screen reader says: the name, whether it is chosen, and the line under it.</summary>
-    public string Description => IsSelected ? $"{Name}, selected. {Meta}" : $"{Name}. {Meta}";
+    public string Description => Loc.Format(IsSelected ? AppResources.Pick_RowSelected : AppResources.Pick_Row, Name, Meta);
 }
 
 /// <summary>
@@ -59,7 +60,7 @@ public partial class PickPlaceViewModel : ObservableObject
     // The opening this page answers, taken on the first load and kept: the page may
     // appear again, and must not pick up some later request instead.
     private PlacePickSession? _session;
-    private PlacePickRequest _request = new("Choose a location", null, null, "Use {0}", AllowNone: true);
+    private PlacePickRequest _request = new(AppResources.Pick_ChooseLocation, null, null, AppResources.Pick_Use, AllowNone: true);
 
     private Dictionary<int, StorageLocation> _byId = [];
     private ILookup<int?, StorageLocation> _children = Array.Empty<StorageLocation>().ToLookup(l => l.ParentId);
@@ -102,10 +103,10 @@ public partial class PickPlaceViewModel : ObservableObject
     /// <summary>The path only means something while browsing, not while showing search matches.</summary>
     public bool IsBrowsing => string.IsNullOrWhiteSpace(SearchText);
 
-    public string EmptyText => IsBrowsing ? "No locations yet" : "No location matches that name";
+    public string EmptyText => IsBrowsing ? AppResources.Locations_Empty : AppResources.Pick_NoMatch;
 
     [ObservableProperty]
-    private string _confirmText = "Choose a location";
+    private string _confirmText = AppResources.Pick_ChooseLocation;
 
     public PickPlaceViewModel(ILocationRepository locationRepository, PlacePicker picker)
     {
@@ -143,7 +144,7 @@ public partial class PickPlaceViewModel : ObservableObject
             // Called from OnAppearing, an async void handler, where an exception would
             // end the app.
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't load locations", $"Close this and try again.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.Locations_CouldNotLoad, $"{AppResources.Error_CloseAndTryAgain}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
             return;
         }
 
@@ -239,11 +240,13 @@ public partial class PickPlaceViewModel : ObservableObject
     private void UpdateConfirm()
     {
         if (!_hasSelection)
-            ConfirmText = "Choose a location";
+            ConfirmText = AppResources.Pick_ChooseLocation;
         else if (_selectedId == _request.CurrentId)
-            ConfirmText = _selectedId is null ? $"Already in {_request.NoneInSentence}" : "Already here";
+            ConfirmText = _selectedId is null ? _request.NoneAlready ?? AppResources.Pick_AlreadyNoLocation : AppResources.Pick_AlreadyHere;
         else
-            ConfirmText = string.Format(_request.ConfirmFormat, _selectedId is int id ? _byId[id].Name : _request.NoneInSentence);
+            ConfirmText = _selectedId is int id
+                ? Loc.Format(_request.ConfirmFormat, _byId[id].Name)
+                : _request.NoneConfirm ?? AppResources.Pick_UseNoLocation;
 
         ConfirmCommand.NotifyCanExecuteChanged();
     }
@@ -252,9 +255,9 @@ public partial class PickPlaceViewModel : ObservableObject
     {
         // The level itself is a choice too: "on the shelf", not in any box on it.
         if (_levelId is int level)
-            yield return Row(level, $"{_byId[level].Name} itself", "Not in anything inside it", canOpen: false);
+            yield return Row(level, Loc.Format(AppResources.Pick_Itself, _byId[level].Name), AppResources.Pick_ItselfMeta, canOpen: false);
         else if (_request.AllowNone)
-            yield return new PickRow(null, _request.NoneName, _request.NoneMeta, canOpen: false,
+            yield return new PickRow(null, _request.NoneName ?? AppResources.Common_NoLocation, _request.NoneMeta ?? AppResources.Pick_NotStoredAnywhere, canOpen: false,
                 isSelected: _hasSelection && _selectedId is null);
 
         foreach (var child in _children[_levelId])
@@ -267,7 +270,7 @@ public partial class PickPlaceViewModel : ObservableObject
         return _byId.Values
             .Where(l => l.Name.Contains(term, StringComparison.CurrentCultureIgnoreCase))
             .OrderBy(l => l.Name, StringComparer.CurrentCultureIgnoreCase)
-            .Select(l => Row(l.Id, l.Name, PathOf(l.ParentId) ?? "Top level", canOpen: _children[l.Id].Any()));
+            .Select(l => Row(l.Id, l.Name, PathOf(l.ParentId) ?? AppResources.Common_TopLevel, canOpen: _children[l.Id].Any()));
     }
 
     private PickRow Row(int id, string name, string meta, bool canOpen)
@@ -276,7 +279,7 @@ public partial class PickPlaceViewModel : ObservableObject
         return new PickRow(
             id,
             name,
-            isCurrent ? $"Now here · {meta}" : meta,
+            isCurrent ? Loc.Format(AppResources.Pick_NowHere, meta) : meta,
             canOpen,
             isSelected: _hasSelection && _selectedId == id);
     }
@@ -284,12 +287,12 @@ public partial class PickPlaceViewModel : ObservableObject
     // "7 items", "9 items · 2 sub-locations", as in the mockup: what is in it, which is
     // how you recognise the right shelf, then what more there is to open.
     private string ChildMeta(int id) =>
-        LocationCounts.Describe(_itemCounts.GetValueOrDefault(id), _children[id].Count()) ?? "Empty";
+        LocationCounts.Describe(_itemCounts.GetValueOrDefault(id), _children[id].Count()) ?? AppResources.Pick_Empty;
 
     private IEnumerable<PlaceCrumb> LevelCrumbs()
     {
         var path = PathTo(_levelId);
-        yield return new PlaceCrumb("All locations", null, IsFirst: true, IsLast: path.Count == 0);
+        yield return new PlaceCrumb(AppResources.Pick_AllLocations, null, IsFirst: true, IsLast: path.Count == 0);
         for (var i = 0; i < path.Count; i++)
             yield return new PlaceCrumb(path[i].Name, path[i].Id, IsFirst: false, IsLast: i == path.Count - 1);
     }

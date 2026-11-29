@@ -5,6 +5,7 @@ using Storage.App.Services;
 using Storage.Core.Data;
 using Storage.Core.Models;
 using Storage.Core.Repositories;
+using Storage.App.Resources.Strings;
 
 namespace Storage.App.ViewModels;
 
@@ -27,12 +28,10 @@ public partial class TagsViewModel : ObservableObject
     public bool HasNoTags => IsLoaded && !HasTags;
 
     /// <summary>"7 tags · tap one to see its items", above the title. Empty until loaded.</summary>
-    public string Summary => !IsLoaded ? string.Empty : Tags.Count switch
-    {
-        0 => "Group items across locations",
-        1 => "1\u00A0tag · tap it to see its items",
-        var n => $"{n}\u00A0tags · tap one to see its items"
-    };
+    public string Summary =>
+        !IsLoaded ? string.Empty
+        : Tags.Count == 0 ? AppResources.Tags_SummaryNone
+        : Loc.Count(AppResources.Tags_Summary, Tags.Count);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasNoTags))]
@@ -75,7 +74,7 @@ public partial class TagsViewModel : ObservableObject
             // Called from OnAppearing, an async void handler, where an exception would
             // end the app.
             await Shell.Current.DisplayAlertAsync(
-                "Couldn't load your tags", $"Try again in a moment.\n\n{ex.Message}".TrimEnd(), "OK");
+                AppResources.Tags_CouldNotLoad, $"{AppResources.Error_TryAgainInAMoment}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
         }
         finally
         {
@@ -116,7 +115,7 @@ public partial class TagsViewModel : ObservableObject
 /// </summary>
 public sealed record TagRow(Tag Tag, int ItemCount, bool IsFirst)
 {
-    public string CountText => ItemCount == 1 ? "1\u00A0item" : $"{ItemCount}\u00A0items";
+    public string CountText => Loc.Count(AppResources.Count_Items, ItemCount);
 
     public bool HasDivider => !IsFirst;
 

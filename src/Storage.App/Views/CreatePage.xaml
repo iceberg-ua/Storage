@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:controls="clr-namespace:Storage.App.Controls"
              xmlns:views="clr-namespace:Storage.App.Views"
@@ -18,7 +19,7 @@
                                  IconWeight="2.4"
                                  Style="{StaticResource RoundIcon}"
                                  Command="{Binding CancelCommand}"
-                                 SemanticProperties.Description="Cancel" />
+                                 SemanticProperties.Description="{x:Static strings:AppResources.Common_Cancel}" />
             <Label Grid.Column="1"
                    Text="{Binding PageTitle}"
                    Style="{StaticResource Title}"
@@ -29,11 +30,11 @@
         <!-- What is being made. The selected half is the white one. -->
         <Border Grid.Row="1" Style="{StaticResource SegmentTrack}" Margin="20,18,20,6">
             <Grid ColumnDefinitions="*,*">
-                <Button Text="Item"
+                <Button Text="{x:Static strings:AppResources.Create_Item}"
                         Style="{StaticResource Segment}"
                         Command="{Binding SetKindCommand}"
                         CommandParameter="{x:Static vm:CreateKind.Item}"
-                        SemanticProperties.Description="Create an item">
+                        SemanticProperties.Description="{x:Static strings:AppResources.Create_ItemDescription}">
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding IsItem}" Value="True">
                             <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}" />
@@ -44,11 +45,11 @@
                     </Button.Triggers>
                 </Button>
                 <Button Grid.Column="1"
-                        Text="Location"
+                        Text="{x:Static strings:AppResources.Common_Location}"
                         Style="{StaticResource Segment}"
                         Command="{Binding SetKindCommand}"
                         CommandParameter="{x:Static vm:CreateKind.Location}"
-                        SemanticProperties.Description="Create a location">
+                        SemanticProperties.Description="{x:Static strings:AppResources.Create_LocationDescription}">
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding IsLocation}" Value="True">
                             <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}" />

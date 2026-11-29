@@ -1,3 +1,5 @@
+using Storage.App.Resources.Strings;
+
 namespace Storage.App.ViewModels;
 
 /// <summary>
@@ -16,9 +18,9 @@ public static class LocationCounts
     {
         var parts = new List<string>(2);
         if (items > 0)
-            parts.Add(items == 1 ? "1\u00A0item" : $"{items}\u00A0items");
+            parts.Add(Loc.Count(AppResources.Count_Items, items));
         if (subLocations > 0)
-            parts.Add(subLocations == 1 ? "1\u00A0sub-location" : $"{subLocations}\u00A0sub-locations");
+            parts.Add(Loc.Count(AppResources.Count_SubLocations, subLocations));
         return parts.Count == 0 ? null : string.Join(" · ", parts);
     }
 }

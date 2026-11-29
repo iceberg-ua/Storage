@@ -4,30 +4,31 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:Storage.App.Views"
-    Title="Storage">
+    xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
+    Title="{x:Static strings:AppResources.App_Name}">
 
     <!-- The tabs and their routes. Shell's own bar is hidden by the Page style: the tab
          pages draw Views/AppTabBar instead, which has the raised camera button between
          Locations and Tags. Home is first, so it is the tab the app opens on. -->
     <TabBar>
         <ShellContent
-            Title="Home"
+            Title="{x:Static strings:AppResources.Tab_Home}"
             ContentTemplate="{DataTemplate views:HomePage}"
             Route="home" />
 
         <ShellContent
-            Title="Locations"
+            Title="{x:Static strings:AppResources.Tab_Locations}"
             ContentTemplate="{DataTemplate views:LocationsPage}"
             Route="locations" />
 
         <ShellContent
-            Title="Tags"
+            Title="{x:Static strings:AppResources.Tab_Tags}"
             ContentTemplate="{DataTemplate views:TagsPage}"
             Route="tags" />
 
         <!-- Every item, and finding one. -->
         <ShellContent
-            Title="Find"
+            Title="{x:Static strings:AppResources.Tab_Find}"
             ContentTemplate="{DataTemplate views:FindPage}"
             Route="find" />
     </TabBar>

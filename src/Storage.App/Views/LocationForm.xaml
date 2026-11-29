@@ -3,6 +3,7 @@
      create page, which each put their own around it. Bound to an AddLocationViewModel. -->
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Storage.App.Resources.Strings"
              xmlns:vm="clr-namespace:Storage.App.ViewModels"
              xmlns:controls="clr-namespace:Storage.App.Controls"
              x:Class="Storage.App.Views.LocationForm"
@@ -16,8 +17,9 @@
             <Label Style="{StaticResource FieldLabel}">
                 <Label.FormattedText>
                     <FormattedString>
-                        <Span Text="Photo " />
-                        <Span Text="· optional"
+                        <Span Text="{x:Static strings:AppResources.LocationForm_Photo}" />
+                        <Span Text=" " />
+                        <Span Text="{x:Static strings:AppResources.Common_Optional}"
                               FontFamily="JakartaRegular"
                               TextColor="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}" />
                     </FormattedString>
@@ -51,7 +53,7 @@
 
                     <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
                         <!-- 1.11 of the font's own 1.26 em line is the mockup's CSS 1.4. -->
-                        <Label Text="Shown at the top of the location and on its card"
+                        <Label Text="{x:Static strings:AppResources.LocationForm_PhotoHint}"
                                Style="{StaticResource Caption}"
                                FontSize="12"
                                LineHeight="1.11" />
@@ -63,7 +65,7 @@
                                                  StrokeShape="RoundRectangle 18"
                                                  Padding="14,0"
                                                  Command="{Binding TakePhotoCommand}"
-                                                 SemanticProperties.Description="Take a photo" />
+                                                 SemanticProperties.Description="{x:Static strings:AppResources.Common_TakeAPhoto}" />
                             <controls:IconButton Glyph="{x:Static controls:Icons.Photo}"
                                                  Style="{StaticResource SoftPill}"
                                                  HeightRequest="36"
@@ -71,8 +73,8 @@
                                                  StrokeShape="RoundRectangle 18"
                                                  Padding="14,0"
                                                  Command="{Binding ChooseFromGalleryCommand}"
-                                                 SemanticProperties.Description="Choose a photo from the gallery" />
-                            <controls:IconButton Text="Remove"
+                                                 SemanticProperties.Description="{x:Static strings:AppResources.Common_ChooseAPhoto}" />
+                            <controls:IconButton Text="{x:Static strings:AppResources.Common_Remove}"
                                                  Style="{StaticResource DangerTextIcon}"
                                                  HeightRequest="36"
                                                  MinimumHeightRequest="36"
@@ -80,7 +82,7 @@
                                                  FontSize="13"
                                                  Command="{Binding RemovePhotoCommand}"
                                                  IsVisible="{Binding HasPhoto}"
-                                                 SemanticProperties.Description="Remove the photo" />
+                                                 SemanticProperties.Description="{x:Static strings:AppResources.LocationForm_RemovePhoto}" />
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                 </Grid>
@@ -88,13 +90,13 @@
         </VerticalStackLayout>
 
         <VerticalStackLayout Spacing="6">
-            <Label Text="Name" Style="{StaticResource FieldLabel}" />
+            <Label Text="{x:Static strings:AppResources.Common_Name}" Style="{StaticResource FieldLabel}" />
             <Border Style="{StaticResource FieldSurface}">
                 <Entry Text="{Binding Name}"
-                       Placeholder="Garage, kitchen, a box…"
+                       Placeholder="{x:Static strings:AppResources.LocationForm_NamePlaceholder}"
                        MaxLength="100"
                        VerticalOptions="Center"
-                       SemanticProperties.Description="Name"
+                       SemanticProperties.Description="{x:Static strings:AppResources.Common_Name}"
                        controls:FocusRing.IsEnabled="True"
                        controls:FocusOnError.Message="{Binding NameError.Text}" />
             </Border>
@@ -104,10 +106,10 @@
         <!-- Opens the place picker, which leaves out this location and everything inside
              it; shows the whole path of what was chosen. -->
         <VerticalStackLayout Spacing="6">
-            <Label Text="Inside" Style="{StaticResource FieldLabel}" />
+            <Label Text="{x:Static strings:AppResources.LocationForm_Inside}" Style="{StaticResource FieldLabel}" />
             <Border Style="{StaticResource FieldSurface}"
-                    SemanticProperties.Description="{Binding ParentPath, StringFormat='Inside: {0}. Change'}"
-                    SemanticProperties.Hint="Opens the list of locations">
+                    SemanticProperties.Description="{Binding ParentPath, StringFormat={x:Static strings:AppResources.LocationForm_InsideDescription}}"
+                    SemanticProperties.Hint="{x:Static strings:AppResources.Common_OpensLocationList}">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding PickParentCommand}" />
                 </Border.GestureRecognizers>
@@ -122,7 +124,7 @@
                            MaxLines="1"
                            LineBreakMode="HeadTruncation" />
                     <Label Grid.Column="2"
-                           Text="Change"
+                           Text="{x:Static strings:AppResources.Common_Change}"
                            FontFamily="JakartaSemiBold"
                            FontSize="14"
                            VerticalOptions="Center"
@@ -135,8 +137,9 @@
             <Label Style="{StaticResource FieldLabel}">
                 <Label.FormattedText>
                     <FormattedString>
-                        <Span Text="Description " />
-                        <Span Text="· shown on one line in lists, found by search"
+                        <Span Text="{x:Static strings:AppResources.Common_Description}" />
+                        <Span Text=" " />
+                        <Span Text="{x:Static strings:AppResources.LocationForm_DescriptionHint}"
                               FontFamily="JakartaRegular"
                               TextColor="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}" />
                     </FormattedString>
@@ -144,10 +147,10 @@
             </Label>
             <Border Style="{StaticResource FieldSurface}" Padding="12,4">
                 <Editor Text="{Binding Description}"
-                        Placeholder="What's here, or how to find it"
+                        Placeholder="{x:Static strings:AppResources.LocationForm_DescriptionPlaceholder}"
                         HeightRequest="72"
                         MaxLength="1000"
-                        SemanticProperties.Description="Description"
+                        SemanticProperties.Description="{x:Static strings:AppResources.Common_Description}"
                         controls:FocusRing.IsEnabled="True" />
             </Border>
         </VerticalStackLayout>
