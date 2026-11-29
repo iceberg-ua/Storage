@@ -4,7 +4,7 @@ namespace Storage.App.Services;
 /// <param name="Title">"Move to…", "Choose a location".</param>
 /// <param name="Subject">One line under the title saying what is being placed, or null.</param>
 /// <param name="CurrentId">Where it is now, marked and preselected; null for nowhere.</param>
-/// <param name="ConfirmFormat">The confirm button, with {0} for the chosen place: "Move to {0}".</param>
+/// <param name="ConfirmFormat">The confirm button, with {0} for the chosen location: "Move to {0}".</param>
 /// <param name="AllowNone">Whether choosing nothing is one of the choices.</param>
 /// <param name="NoneName">The row for choosing nothing: "No location", or "Top level" for a parent.</param>
 /// <param name="NoneMeta">The line under that row.</param>

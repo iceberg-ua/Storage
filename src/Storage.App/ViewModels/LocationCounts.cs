@@ -3,8 +3,7 @@ namespace Storage.App.ViewModels;
 /// <summary>
 /// "64 items · 4 sub-locations": what a location holds, in the words the cards and the
 /// location picker share. The numbers are each caller's: a card counts every item below
-/// it, the picker only those stored directly in the row's location. The mockups say
-/// "sub-places"; the app says "location" throughout until VOL-75 settles the word.
+/// it, the picker only those stored directly in the row's location.
 /// </summary>
 public static class LocationCounts
 {

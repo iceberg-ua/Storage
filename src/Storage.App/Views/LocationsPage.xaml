@@ -77,7 +77,7 @@
     </ContentPage.Resources>
 
     <Grid RowDefinitions="Auto,*,Auto">
-        <!-- Header: what there is, then search (the Find page, on Places) and add. Items
+        <!-- Header: what there is, then search (the Find page, on Locations) and add. Items
              come from the tab bar's camera. -->
         <Grid Grid.Row="0"
               ColumnDefinitions="*,Auto,Auto"
@@ -117,7 +117,7 @@
                         <Label Text="No locations yet"
                                Style="{StaticResource Title}"
                                HorizontalTextAlignment="Center" />
-                        <Label Text="Tap New to add the first place you keep things."
+                        <Label Text="Tap New to add the first location where you keep things."
                                Style="{StaticResource Caption}"
                                HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>

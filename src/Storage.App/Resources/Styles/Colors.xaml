@@ -54,7 +54,7 @@
 
     <!-- The accent is Primary / PrimaryDark above, with White / PrimaryDarkText on it;
          it is not redefined here so the two cannot drift apart. Ink-filled buttons
-         (Edit, New place) likewise use Ink / InkDark with White / Ink on them. -->
+         (Edit, New) likewise use Ink / InkDark with White / Ink on them. -->
 
     <!-- Soft accent fill for location chips and secondary accent buttons. -->
     <Color x:Key="PrimarySoft">#DCEDEA</Color>
