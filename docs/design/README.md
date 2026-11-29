@@ -96,7 +96,8 @@ code and delete the line. An open question (rather than a decided difference) be
 - The sub-location chips open that sub-location; there is no "All" chip and they do not filter
   the list.
 - The two floating buttons read "New item here" and "Sub-location", not "Snap into Garage"
-  and "Sub-place".
+  and "Sub-place". When both labels don't fit (under about 394 dp wide, or with large
+  text), Sub-location shows only its icon, as a round button.
 - No "Recently added" sort menu and no Grid · List switch.
 - Tiles show tag dots but not the sub-location name, and hide ×1.
 - With a photo, the app shows it as a rounded card under the header, not full-bleed under a
