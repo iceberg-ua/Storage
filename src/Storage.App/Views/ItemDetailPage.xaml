@@ -219,13 +219,17 @@
               ColumnSpacing="10"
               Padding="20,8,20,24"
               IsVisible="{Binding IsMissing, Converter={StaticResource InvertedBoolConverter}}">
+            <!-- Less side padding than the style's 20: the text is centred in half the
+                 screen anyway, and "Перемістити" or "Verschieben" at large text needs it. -->
             <Button Text="{x:Static strings:AppResources.Common_Move}"
                     Style="{StaticResource SecondaryButton}"
+                    Padding="8,0"
                     Command="{Binding MoveCommand}"
                     SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Item_MoveDescription}}" />
             <Button Grid.Column="1"
                     Text="{x:Static strings:AppResources.Common_Edit}"
                     Style="{StaticResource StrongButton}"
+                    Padding="8,0"
                     Command="{Binding EditCommand}"
                     SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Common_EditNamed}}" />
         </Grid>

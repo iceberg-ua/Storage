@@ -177,6 +177,8 @@ code and delete the line. An open question (rather than a decided difference) be
 
 **Tag page** (`edit-tag.html`)
 - "Custom colour…" opens RGB sliders under the palette; the mockup has the palette only.
+- When "Used by 7 items" would not fit beside Show items on one line (large text, or
+  Ukrainian and German), the button moves under it.
 
 ## Changing the design
 

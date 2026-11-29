@@ -1,0 +1,912 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Tab_Home" xml:space="preserve">
+    <value>Головна</value>
+  </data>
+  <data name="Tab_Locations" xml:space="preserve">
+    <value>Місця</value>
+  </data>
+  <data name="Tab_Tags" xml:space="preserve">
+    <value>Теги</value>
+  </data>
+  <data name="Tab_Find" xml:space="preserve">
+    <value>Пошук</value>
+  </data>
+  <data name="Tab_OpensCamera" xml:space="preserve">
+    <value>Відкриває камеру</value>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Редагувати</value>
+  </data>
+  <data name="Common_EditNamed" xml:space="preserve">
+    <value>Редагувати: {0}</value>
+  </data>
+  <data name="Common_Move" xml:space="preserve">
+    <value>Перемістити</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Прибрати</value>
+  </data>
+  <data name="Common_Keep" xml:space="preserve">
+    <value>Залишити</value>
+  </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>Змінити</value>
+  </data>
+  <data name="Common_Name" xml:space="preserve">
+    <value>Назва</value>
+  </data>
+  <data name="Common_Description" xml:space="preserve">
+    <value>Опис</value>
+  </data>
+  <data name="Common_Quantity" xml:space="preserve">
+    <value>Кількість</value>
+  </data>
+  <data name="Common_Location" xml:space="preserve">
+    <value>Місце</value>
+  </data>
+  <data name="Common_Tags" xml:space="preserve">
+    <value>Теги</value>
+  </data>
+  <data name="Common_Optional" xml:space="preserve">
+    <value>· необов’язково</value>
+  </data>
+  <data name="Common_NewItem" xml:space="preserve">
+    <value>Новий предмет</value>
+  </data>
+  <data name="Common_NewLocation" xml:space="preserve">
+    <value>Нове місце</value>
+  </data>
+  <data name="Common_SaveChanges" xml:space="preserve">
+    <value>Зберегти зміни</value>
+  </data>
+  <data name="Common_NoLocation" xml:space="preserve">
+    <value>Без місця</value>
+  </data>
+  <data name="Common_TopLevel" xml:space="preserve">
+    <value>Верхній рівень</value>
+  </data>
+  <data name="Common_PutItIn" xml:space="preserve">
+    <value>Покласти в «{0}»</value>
+  </data>
+  <data name="Common_Selected" xml:space="preserve">
+    <value>{0}, вибрано</value>
+  </data>
+  <data name="Common_PhotoOf" xml:space="preserve">
+    <value>Фото: {0}</value>
+  </data>
+  <data name="Common_Open" xml:space="preserve">
+    <value>Відкрити: {0}</value>
+  </data>
+  <data name="Common_GoTo" xml:space="preserve">
+    <value>Перейти до: {0}</value>
+  </data>
+  <data name="Common_TakeAPhoto" xml:space="preserve">
+    <value>Зробити фото</value>
+  </data>
+  <data name="Common_ChooseAPhoto" xml:space="preserve">
+    <value>Вибрати фото з галереї</value>
+  </data>
+  <data name="Common_OpensLocationList" xml:space="preserve">
+    <value>Відкриває список місць</value>
+  </data>
+  <data name="Common_DecreaseQuantity" xml:space="preserve">
+    <value>Зменшити кількість</value>
+  </data>
+  <data name="Common_IncreaseQuantity" xml:space="preserve">
+    <value>Збільшити кількість</value>
+  </data>
+  <data name="Count_Items" xml:space="preserve">
+    <value>one: {0} предмет | few: {0} предмети | many: {0} предметів</value>
+  </data>
+  <data name="Count_Locations" xml:space="preserve">
+    <value>one: {0} місце | few: {0} місця | many: {0} місць</value>
+  </data>
+  <data name="Count_SubLocations" xml:space="preserve">
+    <value>one: {0} вкладене місце | few: {0} вкладені місця | many: {0} вкладених місць</value>
+  </data>
+  <data name="Count_LocationsInside" xml:space="preserve">
+    <value>one: {0} місце всередині | few: {0} місця всередині | many: {0} місць всередині</value>
+  </data>
+  <data name="Error_TryAgainInAMoment" xml:space="preserve">
+    <value>Спробуйте ще раз за мить.</value>
+  </data>
+  <data name="Error_GoBackAndTryAgain" xml:space="preserve">
+    <value>Поверніться й спробуйте ще раз.</value>
+  </data>
+  <data name="Error_TryAgain" xml:space="preserve">
+    <value>Спробуйте ще раз.</value>
+  </data>
+  <data name="Error_CloseAndTryAgain" xml:space="preserve">
+    <value>Закрийте це й спробуйте ще раз.</value>
+  </data>
+  <data name="Error_TryDifferentImage" xml:space="preserve">
+    <value>Спробуйте інше зображення.</value>
+  </data>
+  <data name="Error_CouldNotImportPhoto" xml:space="preserve">
+    <value>Не вдалося імпортувати фото</value>
+  </data>
+  <data name="Photos_TooMany" xml:space="preserve">
+    <value>Забагато фото</value>
+  </data>
+  <data name="Photos_MostForOneItem" xml:space="preserve">
+    <value>Це найбільше для одного предмета</value>
+  </data>
+  <data name="Photos_Limit" xml:space="preserve">
+    <value>Предмет може мати до {0} фото.</value>
+  </data>
+  <data name="Photos_LimitTapNext" xml:space="preserve">
+    <value>Предмет може мати до {0} фото. Натисніть «Далі», щоб описати його.</value>
+  </data>
+  <data name="Home_OpensFind" xml:space="preserve">
+    <value>Відкриває вкладку «Пошук»</value>
+  </data>
+  <data name="Home_RecentlyAdded" xml:space="preserve">
+    <value>Нещодавно додані</value>
+  </data>
+  <data name="Home_SeeAll" xml:space="preserve">
+    <value>Усі</value>
+  </data>
+  <data name="Home_NewLocation" xml:space="preserve">
+    <value>+ Нове місце</value>
+  </data>
+  <data name="Home_EmptyBody" xml:space="preserve">
+    <value>Місце — це будь-де, де ви щось зберігаєте: гараж, полиця, коробка.</value>
+  </data>
+  <data name="Home_CouldNotLoad" xml:space="preserve">
+    <value>Не вдалося завантажити ваші речі</value>
+  </data>
+  <data name="Locations_Empty" xml:space="preserve">
+    <value>Місць ще немає</value>
+  </data>
+  <data name="Locations_EmptyBody" xml:space="preserve">
+    <value>Натисніть «Нове», щоб додати перше місце, де ви щось зберігаєте.</value>
+  </data>
+  <data name="Locations_New" xml:space="preserve">
+    <value>Нове</value>
+  </data>
+  <data name="Locations_Add" xml:space="preserve">
+    <value>Додати місце</value>
+  </data>
+  <data name="Locations_Search" xml:space="preserve">
+    <value>Шукати місця</value>
+  </data>
+  <data name="Locations_AtTopLevel" xml:space="preserve">
+    <value>{0} · {1} на верхньому рівні</value>
+  </data>
+  <data name="Locations_CouldNotLoad" xml:space="preserve">
+    <value>Не вдалося завантажити місця</value>
+  </data>
+  <data name="Location_Delete" xml:space="preserve">
+    <value>Видалити місце</value>
+  </data>
+  <data name="Place_SearchIn" xml:space="preserve">
+    <value>Шукати в «{0}»</value>
+  </data>
+  <data name="Place_EditOrDelete" xml:space="preserve">
+    <value>Змінити або видалити «{0}»</value>
+  </data>
+  <data name="Place_LocationsInside" xml:space="preserve">
+    <value>Місця всередині</value>
+  </data>
+  <data name="Place_Items" xml:space="preserve">
+    <value>Предмети</value>
+  </data>
+  <data name="Place_Empty" xml:space="preserve">
+    <value>Безпосередньо тут ще нічого немає. Натисніть «Додати сюди», щоб щось покласти.</value>
+  </data>
+  <data name="Place_NewItemHere" xml:space="preserve">
+    <value>Додати сюди</value>
+  </data>
+  <data name="Place_NewItemDescription" xml:space="preserve">
+    <value>Новий предмет у «{0}»: відкриває камеру</value>
+  </data>
+  <data name="Place_SubLocation" xml:space="preserve">
+    <value>Вкладене місце</value>
+  </data>
+  <data name="Place_SubLocationDescription" xml:space="preserve">
+    <value>Нове місце всередині «{0}»</value>
+  </data>
+  <data name="Place_Gone" xml:space="preserve">
+    <value>Цього місця більше немає</value>
+  </data>
+  <data name="Place_CouldNotOpen" xml:space="preserve">
+    <value>Не вдалося відкрити це місце</value>
+  </data>
+  <data name="Item_More" xml:space="preserve">
+    <value>Більше для «{0}», зокрема видалення</value>
+  </data>
+  <data name="Item_StoredIn" xml:space="preserve">
+    <value>Зберігається в: {0}. Відкриває це місце</value>
+  </data>
+  <data name="Item_NoLocationYet" xml:space="preserve">
+    <value>Ще без місця</value>
+  </data>
+  <data name="Item_QuantityValue" xml:space="preserve">
+    <value>Кількість {0}</value>
+  </data>
+  <data name="Item_Added" xml:space="preserve">
+    <value>Додано {0:d MMM yyyy}</value>
+  </data>
+  <data name="Item_MoveDescription" xml:space="preserve">
+    <value>Перемістити «{0}» в інше місце</value>
+  </data>
+  <data name="Item_Gone" xml:space="preserve">
+    <value>Цього предмета більше немає</value>
+  </data>
+  <data name="Item_CouldNotOpen" xml:space="preserve">
+    <value>Не вдалося відкрити цей предмет</value>
+  </data>
+  <data name="Item_CouldNotChangeQuantity" xml:space="preserve">
+    <value>Не вдалося змінити кількість</value>
+  </data>
+  <data name="Item_QuantityReverted" xml:space="preserve">
+    <value>Повернуто збережене значення.</value>
+  </data>
+  <data name="Item_MoveTitle" xml:space="preserve">
+    <value>Перемістити в…</value>
+  </data>
+  <data name="Item_MoveSubject" xml:space="preserve">
+    <value>{0} · зараз у: {1}</value>
+  </data>
+  <data name="Item_MoveTo" xml:space="preserve">
+    <value>Перемістити в «{0}»</value>
+  </data>
+  <data name="Item_MoveToNoLocation" xml:space="preserve">
+    <value>Прибрати з місця</value>
+  </data>
+  <data name="Item_CouldNotMove" xml:space="preserve">
+    <value>Не вдалося перемістити предмет</value>
+  </data>
+  <data name="Item_StillWhereItWas" xml:space="preserve">
+    <value>Він там, де й був.</value>
+  </data>
+  <data name="Item_Delete" xml:space="preserve">
+    <value>Видалити предмет</value>
+  </data>
+  <data name="Item_DeleteTitle" xml:space="preserve">
+    <value>Видалити предмет</value>
+  </data>
+  <data name="Item_DeleteConfirm" xml:space="preserve">
+    <value>Справді видалити «{0}»?</value>
+  </data>
+  <data name="Item_CouldNotDelete" xml:space="preserve">
+    <value>Не вдалося видалити предмет</value>
+  </data>
+  <data name="ItemForm_EditTitle" xml:space="preserve">
+    <value>Редагувати предмет</value>
+  </data>
+  <data name="ItemForm_Save" xml:space="preserve">
+    <value>Зберегти предмет</value>
+  </data>
+  <data name="ItemForm_MakeMainPhoto" xml:space="preserve">
+    <value>Зробити це фото головним</value>
+  </data>
+  <data name="ItemForm_RemovePhoto" xml:space="preserve">
+    <value>Прибрати це фото</value>
+  </data>
+  <data name="ItemForm_NamePlaceholder" xml:space="preserve">
+    <value>Що це?</value>
+  </data>
+  <data name="ItemForm_NameRequired" xml:space="preserve">
+    <value>Введіть назву предмета</value>
+  </data>
+  <data name="ItemForm_LocationDescription" xml:space="preserve">
+    <value>Місце: {0}. Змінити</value>
+  </data>
+  <data name="ItemForm_TagChipDescription" xml:space="preserve">
+    <value>Тег {0}. Двічі торкніться, щоб прибрати</value>
+  </data>
+  <data name="ItemForm_AddTag" xml:space="preserve">
+    <value>Додайте або створіть тег</value>
+  </data>
+  <data name="ItemForm_AddTagNamed" xml:space="preserve">
+    <value>Додати тег {0}</value>
+  </data>
+  <data name="ItemForm_DescriptionPlaceholder" xml:space="preserve">
+    <value>Розмір, стан — усе, що допоможе знайти</value>
+  </data>
+  <data name="ItemForm_TagCount" xml:space="preserve">
+    <value>· {0} з {1}</value>
+  </data>
+  <data name="ItemForm_TagCountFull" xml:space="preserve">
+    <value>· {0} з {1}, найбільше для одного предмета</value>
+  </data>
+  <data name="ItemForm_PhotosNone" xml:space="preserve">
+    <value>До {0} фото</value>
+  </data>
+  <data name="ItemForm_PhotosOne" xml:space="preserve">
+    <value>1 з {0} фото</value>
+  </data>
+  <data name="ItemForm_PhotosSome" xml:space="preserve">
+    <value>{0} з {1} фото · заповнене сердечко позначає головне фото</value>
+  </data>
+  <data name="ItemForm_PhotosFull" xml:space="preserve">
+    <value>{0} з {1} фото, найбільше для одного предмета · заповнене сердечко позначає головне фото</value>
+  </data>
+  <data name="ItemForm_CouldNotSetLocation" xml:space="preserve">
+    <value>Не вдалося встановити місце</value>
+  </data>
+  <data name="LocationForm_EditTitle" xml:space="preserve">
+    <value>Редагувати місце</value>
+  </data>
+  <data name="LocationForm_Save" xml:space="preserve">
+    <value>Зберегти місце</value>
+  </data>
+  <data name="LocationForm_AddItemHere" xml:space="preserve">
+    <value>Додати предмет сюди</value>
+  </data>
+  <data name="LocationForm_AddItemHereDescription" xml:space="preserve">
+    <value>Додати предмет сюди: відкриває камеру</value>
+  </data>
+  <data name="LocationForm_Photo" xml:space="preserve">
+    <value>Фото</value>
+  </data>
+  <data name="LocationForm_PhotoHint" xml:space="preserve">
+    <value>Показується вгорі місця і на його картці</value>
+  </data>
+  <data name="LocationForm_PhotoFrameHasPhoto" xml:space="preserve">
+    <value>Фото місця. Двічі торкніться, щоб зробити нове</value>
+  </data>
+  <data name="LocationForm_PhotoFrameNoPhoto" xml:space="preserve">
+    <value>Фото ще немає. Двічі торкніться, щоб зробити</value>
+  </data>
+  <data name="LocationForm_RemovePhoto" xml:space="preserve">
+    <value>Прибрати фото</value>
+  </data>
+  <data name="LocationForm_NamePlaceholder" xml:space="preserve">
+    <value>Гараж, кухня, коробка…</value>
+  </data>
+  <data name="LocationForm_NameRequired" xml:space="preserve">
+    <value>Введіть назву місця</value>
+  </data>
+  <data name="LocationForm_Inside" xml:space="preserve">
+    <value>Всередині</value>
+  </data>
+  <data name="LocationForm_InsideDescription" xml:space="preserve">
+    <value>Всередині: {0}. Змінити</value>
+  </data>
+  <data name="LocationForm_DescriptionHint" xml:space="preserve">
+    <value>· один рядок у списках, знаходиться пошуком</value>
+  </data>
+  <data name="LocationForm_DescriptionPlaceholder" xml:space="preserve">
+    <value>Що тут є або як це знайти</value>
+  </data>
+  <data name="LocationForm_PickTitle" xml:space="preserve">
+    <value>Покласти всередину…</value>
+  </data>
+  <data name="LocationForm_TopLevelMeta" xml:space="preserve">
+    <value>Не всередині іншого місця</value>
+  </data>
+  <data name="LocationForm_PutAtTopLevel" xml:space="preserve">
+    <value>На верхній рівень</value>
+  </data>
+  <data name="LocationForm_AlreadyAtTopLevel" xml:space="preserve">
+    <value>Уже на верхньому рівні</value>
+  </data>
+  <data name="LocationForm_ParentCantHold" xml:space="preserve">
+    <value>Те місце більше не може містити це, тож воно лишається там, де було.</value>
+  </data>
+  <data name="LocationForm_CouldNotSetParent" xml:space="preserve">
+    <value>Не вдалося вибрати, куди його покласти</value>
+  </data>
+  <data name="LocationForm_ParentGoneTitle" xml:space="preserve">
+    <value>Виберіть, куди покласти, ще раз</value>
+  </data>
+  <data name="LocationForm_ParentGoneBody" xml:space="preserve">
+    <value>«{0}» більше не існує, тож не може містити це місце. Поки що воно на верхньому рівні; змініть це або збережіть як є.</value>
+  </data>
+  <data name="LocationForm_CycleTitle" xml:space="preserve">
+    <value>Не можна вибрати це місце</value>
+  </data>
+  <data name="LocationForm_CycleBody" xml:space="preserve">
+    <value>«{0}» всередині «{1}», тож не може його містити</value>
+  </data>
+  <data name="LocationForm_CouldNotSave" xml:space="preserve">
+    <value>Не вдалося зберегти місце</value>
+  </data>
+  <data name="LocationForm_CouldNotSaveBody" xml:space="preserve">
+    <value>Нічого не збережено. Перевірте, куди його покласти, і спробуйте ще раз.</value>
+  </data>
+  <data name="Create_Item" xml:space="preserve">
+    <value>Предмет</value>
+  </data>
+  <data name="Create_ItemDescription" xml:space="preserve">
+    <value>Створити предмет</value>
+  </data>
+  <data name="Create_LocationDescription" xml:space="preserve">
+    <value>Створити місце</value>
+  </data>
+  <data name="Create_CouldNotOpen" xml:space="preserve">
+    <value>Не вдалося відкрити форму</value>
+  </data>
+  <data name="LocationDelete_Confirm" xml:space="preserve">
+    <value>Видалити «{0}»?</value>
+  </data>
+  <data name="LocationDelete_SubsToTopLevel" xml:space="preserve">
+    <value>one: Його {0} вкладене місце перейде на верхній рівень. | few: Його {0} вкладені місця перейдуть на верхній рівень. | many: Його {0} вкладених місць перейдуть на верхній рівень.</value>
+  </data>
+  <data name="LocationDelete_SubsToParent" xml:space="preserve">
+    <value>one: Його {0} вкладене місце перейде в «{1}». | few: Його {0} вкладені місця перейдуть у «{1}». | many: Його {0} вкладених місць перейдуть у «{1}».</value>
+  </data>
+  <data name="LocationDelete_ItemsLoseLocation" xml:space="preserve">
+    <value>one: {0} предмет безпосередньо в ньому залишиться без місця. | few: {0} предмети безпосередньо в ньому залишаться без місця. | many: {0} предметів безпосередньо в ньому залишаться без місця.</value>
+  </data>
+  <data name="LocationDelete_ItemsToParent" xml:space="preserve">
+    <value>one: {0} предмет безпосередньо в ньому перейде в «{1}». | few: {0} предмети безпосередньо в ньому перейдуть у «{1}». | many: {0} предметів безпосередньо в ньому перейдуть у «{1}».</value>
+  </data>
+  <data name="LocationDelete_EverythingInside" xml:space="preserve">
+    <value>Видалити все, що всередині</value>
+  </data>
+  <data name="LocationDelete_ContentsGoToo" xml:space="preserve">
+    <value>Його вміст ({0}) теж буде видалено, разом із фото.</value>
+  </data>
+  <data name="LocationDelete_LocationsAndItems" xml:space="preserve">
+    <value>{0} і {1}</value>
+  </data>
+  <data name="LocationDelete_SureTitle" xml:space="preserve">
+    <value>Видалити все?</value>
+  </data>
+  <data name="LocationDelete_SureBody" xml:space="preserve">
+    <value>Справді видалити «{0}» і весь його вміст ({1})? Це не можна скасувати.</value>
+  </data>
+  <data name="LocationDelete_DeleteAll" xml:space="preserve">
+    <value>Видалити все</value>
+  </data>
+  <data name="LocationDelete_CouldNotDelete" xml:space="preserve">
+    <value>Не вдалося видалити місце</value>
+  </data>
+  <data name="LocationDelete_NothingChanged" xml:space="preserve">
+    <value>Нічого не змінено. Спробуйте ще раз.</value>
+  </data>
+  <data name="Camera_TakePhoto" xml:space="preserve">
+    <value>Зробити фото</value>
+  </data>
+  <data name="Camera_ChooseFromGallery" xml:space="preserve">
+    <value>Вибрати з галереї</value>
+  </data>
+  <data name="Camera_AddFromGallery" xml:space="preserve">
+    <value>Додати фото з галереї</value>
+  </data>
+  <data name="Camera_Close" xml:space="preserve">
+    <value>Закрити камеру</value>
+  </data>
+  <data name="Camera_Next" xml:space="preserve">
+    <value>Далі</value>
+  </data>
+  <data name="Camera_Retake" xml:space="preserve">
+    <value>Ще раз</value>
+  </data>
+  <data name="Camera_UsePhoto" xml:space="preserve">
+    <value>Використати</value>
+  </data>
+  <data name="Camera_OpenSettings" xml:space="preserve">
+    <value>Відкрити налаштування</value>
+  </data>
+  <data name="Camera_ContinueWithout" xml:space="preserve">
+    <value>Продовжити без камери</value>
+  </data>
+  <data name="Camera_NeedsAccess" xml:space="preserve">
+    <value>Storage потребує доступу до камери, щоб фотографувати.</value>
+  </data>
+  <data name="Camera_AccessOff" xml:space="preserve">
+    <value>Доступ до камери для Storage вимкнено. Увімкніть його в налаштуваннях застосунку, щоб фотографувати.</value>
+  </data>
+  <data name="Camera_NoCamera" xml:space="preserve">
+    <value>На цьому пристрої не знайдено камери.</value>
+  </data>
+  <data name="Camera_DidNotStart" xml:space="preserve">
+    <value>Камера не встигла запуститися. Поверніться й спробуйте ще раз.</value>
+  </data>
+  <data name="Camera_CouldNotOpen" xml:space="preserve">
+    <value>Не вдалося відкрити камеру.</value>
+  </data>
+  <data name="Camera_CouldNotTake" xml:space="preserve">
+    <value>Камера не змогла зробити це фото.</value>
+  </data>
+  <data name="Camera_CouldNotSave" xml:space="preserve">
+    <value>Не вдалося зберегти фото</value>
+  </data>
+  <data name="Camera_TryTakingAgain" xml:space="preserve">
+    <value>Спробуйте сфотографувати ще раз.</value>
+  </data>
+  <data name="Camera_CouldNotOpenForm" xml:space="preserve">
+    <value>Не вдалося відкрити форму предмета</value>
+  </data>
+  <data name="Camera_DiscardTitle" xml:space="preserve">
+    <value>Викинути фото?</value>
+  </data>
+  <data name="Camera_DiscardBody" xml:space="preserve">
+    <value>one: Предмет ще не створено; {0} фото буде видалено. | few: Предмет ще не створено; {0} фото буде видалено. | many: Предмет ще не створено; {0} фото буде видалено.</value>
+  </data>
+  <data name="Camera_Discard" xml:space="preserve">
+    <value>Викинути</value>
+  </data>
+  <data name="Camera_KeepTaking" xml:space="preserve">
+    <value>Знімати далі</value>
+  </data>
+  <data name="Camera_RemovePhotoTitle" xml:space="preserve">
+    <value>Прибрати це фото?</value>
+  </data>
+  <data name="Camera_RemovePhotoBody" xml:space="preserve">
+    <value>Його буде видалено.</value>
+  </data>
+  <data name="Camera_Thumb" xml:space="preserve">
+    <value>Фото {0} з {1}. Двічі торкніться, щоб прибрати</value>
+  </data>
+  <data name="Camera_ThumbMain" xml:space="preserve">
+    <value>Фото {0} з {1}, головне. Двічі торкніться, щоб прибрати</value>
+  </data>
+  <data name="Camera_PhotoCount" xml:space="preserve">
+    <value>{0} з {1} фото</value>
+  </data>
+  <data name="Camera_NextNoPhoto" xml:space="preserve">
+    <value>Далі: описати предмет без фото</value>
+  </data>
+  <data name="Camera_NextWithPhotos" xml:space="preserve">
+    <value>one: Далі: описати предмет, {0} фото | few: Далі: описати предмет, {0} фото | many: Далі: описати предмет, {0} фото</value>
+  </data>
+  <data name="Camera_WhereDoesItGo" xml:space="preserve">
+    <value>Куди це покласти?</value>
+  </data>
+  <data name="Camera_Into" xml:space="preserve">
+    <value>Куди: {0}</value>
+  </data>
+  <data name="Camera_ChooseWhere" xml:space="preserve">
+    <value>Виберіть, куди покласти</value>
+  </data>
+  <data name="Camera_Where" xml:space="preserve">
+    <value>Куди: {0}. Змінити</value>
+  </data>
+  <data name="Camera_WhereNoLocation" xml:space="preserve">
+    <value>Куди: без місця. Змінити</value>
+  </data>
+  <data name="Find_SearchPlaceholder" xml:space="preserve">
+    <value>Шукати предмети, місця, теги</value>
+  </data>
+  <data name="Find_SearchDescription" xml:space="preserve">
+    <value>Шукати предмети, місця й теги</value>
+  </data>
+  <data name="Find_ClearText" xml:space="preserve">
+    <value>Очистити текст</value>
+  </data>
+  <data name="Find_AddFilter" xml:space="preserve">
+    <value>Додати фільтр</value>
+  </data>
+  <data name="Find_InFilter" xml:space="preserve">
+    <value>у: {0}</value>
+  </data>
+  <data name="Find_InFilterWithParent" xml:space="preserve">
+    <value>у: {0} · {1}</value>
+  </data>
+  <data name="Find_TagFilter" xml:space="preserve">
+    <value>тег: {0}</value>
+  </data>
+  <data name="Find_InALocation" xml:space="preserve">
+    <value>у: місці</value>
+  </data>
+  <data name="Find_TagATag" xml:space="preserve">
+    <value>тег: тег</value>
+  </data>
+  <data name="Find_AddFilterNamed" xml:space="preserve">
+    <value>Додати фільтр {0}</value>
+  </data>
+  <data name="Find_RemoveTagFilter" xml:space="preserve">
+    <value>Прибрати фільтр тегу {0}</value>
+  </data>
+  <data name="Find_RemoveLocationFilter" xml:space="preserve">
+    <value>Прибрати фільтр місця й шукати всюди</value>
+  </data>
+  <data name="Find_SearchInOneLocation" xml:space="preserve">
+    <value>Шукати лише в одному місці</value>
+  </data>
+  <data name="Find_SearchInTitle" xml:space="preserve">
+    <value>Шукати в…</value>
+  </data>
+  <data name="Find_SearchByTag" xml:space="preserve">
+    <value>Шукати за тегом</value>
+  </data>
+  <data name="Find_OpensTagList" xml:space="preserve">
+    <value>Відкриває список тегів</value>
+  </data>
+  <data name="Find_NarrowItDown" xml:space="preserve">
+    <value>Звузити пошук</value>
+  </data>
+  <data name="Find_RecentSearches" xml:space="preserve">
+    <value>Недавні пошуки</value>
+  </data>
+  <data name="Find_Clear" xml:space="preserve">
+    <value>Очистити</value>
+  </data>
+  <data name="Find_ClearRecent" xml:space="preserve">
+    <value>Очистити недавні пошуки</value>
+  </data>
+  <data name="Find_SearchAgain" xml:space="preserve">
+    <value>Шукати знову: {0}</value>
+  </data>
+  <data name="Find_BrowseByTag" xml:space="preserve">
+    <value>Переглянути за тегом</value>
+  </data>
+  <data name="Find_ShowItemsTagged" xml:space="preserve">
+    <value>Показати предмети з тегом {0}</value>
+  </data>
+  <data name="Find_EverythingStored" xml:space="preserve">
+    <value>Усе збережене</value>
+  </data>
+  <data name="Find_InsidePath" xml:space="preserve">
+    <value>Всередині: {0}</value>
+  </data>
+  <data name="Find_ResultIn" xml:space="preserve">
+    <value>{0}, у: {1}</value>
+  </data>
+  <data name="Find_Items" xml:space="preserve">
+    <value>Предмети</value>
+  </data>
+  <data name="Find_ItemsCount" xml:space="preserve">
+    <value>Предмети · {0}</value>
+  </data>
+  <data name="Find_LocationsCount" xml:space="preserve">
+    <value>Місця · {0}</value>
+  </data>
+  <data name="Find_MoreOutside" xml:space="preserve">
+    <value>Ще {0} поза «{1}» — шукати всюди</value>
+  </data>
+  <data name="Find_NothingStoredYet" xml:space="preserve">
+    <value>Ще нічого не збережено. Додайте щось кнопкою камери внизу.</value>
+  </data>
+  <data name="Find_NothingMatchesTerm" xml:space="preserve">
+    <value>Нічого не знайдено за «{0}»</value>
+  </data>
+  <data name="Find_NothingMatchesFilters" xml:space="preserve">
+    <value>Нічого не відповідає цим фільтрам</value>
+  </data>
+  <data name="Find_TagsNotOnLocations" xml:space="preserve">
+    <value>Теги є на предметах, не на місцях</value>
+  </data>
+  <data name="Find_NoLocationMatches" xml:space="preserve">
+    <value>Жодне місце не підходить</value>
+  </data>
+  <data name="Find_LocationGone" xml:space="preserve">
+    <value>Того місця більше немає, тож пошук іде всюди.</value>
+  </data>
+  <data name="Find_TagGone" xml:space="preserve">
+    <value>Того тегу більше немає, тож показано все.</value>
+  </data>
+  <data name="Find_NoTagsYet" xml:space="preserve">
+    <value>Тегів ще немає. Додайте тег на вкладці «Теги» або на предметі.</value>
+  </data>
+  <data name="Find_EveryTagIsAFilter" xml:space="preserve">
+    <value>Усі теги вже є фільтрами.</value>
+  </data>
+  <data name="Find_CouldNotSearch" xml:space="preserve">
+    <value>Не вдалося виконати пошук</value>
+  </data>
+  <data name="Pick_ChooseLocation" xml:space="preserve">
+    <value>Виберіть місце</value>
+  </data>
+  <data name="Pick_Use" xml:space="preserve">
+    <value>Вибрати «{0}»</value>
+  </data>
+  <data name="Pick_UseNoLocation" xml:space="preserve">
+    <value>Без місця</value>
+  </data>
+  <data name="Pick_AlreadyHere" xml:space="preserve">
+    <value>Уже тут</value>
+  </data>
+  <data name="Pick_AlreadyNoLocation" xml:space="preserve">
+    <value>Уже без місця</value>
+  </data>
+  <data name="Pick_NotStoredAnywhere" xml:space="preserve">
+    <value>Ще ніде не зберігається</value>
+  </data>
+  <data name="Pick_Close" xml:space="preserve">
+    <value>Закрити без вибору</value>
+  </data>
+  <data name="Pick_SearchPlaceholder" xml:space="preserve">
+    <value>Знайти місце</value>
+  </data>
+  <data name="Pick_SearchDescription" xml:space="preserve">
+    <value>Знайти місце за назвою</value>
+  </data>
+  <data name="Pick_WhereYouAre" xml:space="preserve">
+    <value>{0}, ви тут</value>
+  </data>
+  <data name="Pick_DoubleTapToChoose" xml:space="preserve">
+    <value>Двічі торкніться, щоб вибрати</value>
+  </data>
+  <data name="Pick_ShowInside" xml:space="preserve">
+    <value>Показати, що всередині «{0}»</value>
+  </data>
+  <data name="Pick_Row" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="Pick_RowSelected" xml:space="preserve">
+    <value>{0}, вибрано. {1}</value>
+  </data>
+  <data name="Pick_NoMatch" xml:space="preserve">
+    <value>Жодне місце не має такої назви</value>
+  </data>
+  <data name="Pick_Itself" xml:space="preserve">
+    <value>Прямо в «{0}»</value>
+  </data>
+  <data name="Pick_ItselfMeta" xml:space="preserve">
+    <value>Не в чомусь усередині</value>
+  </data>
+  <data name="Pick_NowHere" xml:space="preserve">
+    <value>Зараз тут · {0}</value>
+  </data>
+  <data name="Pick_Empty" xml:space="preserve">
+    <value>Порожньо</value>
+  </data>
+  <data name="Pick_AllLocations" xml:space="preserve">
+    <value>Усі місця</value>
+  </data>
+  <data name="Pick_CouldNotOpen" xml:space="preserve">
+    <value>Не вдалося відкрити список місць</value>
+  </data>
+  <data name="Tags_New" xml:space="preserve">
+    <value>Новий тег</value>
+  </data>
+  <data name="Tags_Add" xml:space="preserve">
+    <value>Додати тег</value>
+  </data>
+  <data name="Tags_Empty" xml:space="preserve">
+    <value>Тегів ще немає</value>
+  </data>
+  <data name="Tags_EmptyBody" xml:space="preserve">
+    <value>Тег об’єднує предмети з різних місць: скажімо, усе для походів, де б воно не лежало. Додайте тег тут або введіть його на предметі.</value>
+  </data>
+  <data name="Tags_SummaryNone" xml:space="preserve">
+    <value>Об’єднуйте предмети з різних місць</value>
+  </data>
+  <data name="Tags_Summary" xml:space="preserve">
+    <value>one: {0} тег · торкніться, щоб побачити його предмети | few: {0} теги · торкніться одного, щоб побачити його предмети | many: {0} тегів · торкніться одного, щоб побачити його предмети</value>
+  </data>
+  <data name="Tags_ShowsItemsHint" xml:space="preserve">
+    <value>Показує предмети з цим тегом</value>
+  </data>
+  <data name="Tags_EditNamed" xml:space="preserve">
+    <value>Редагувати тег {0}</value>
+  </data>
+  <data name="Tags_CouldNotLoad" xml:space="preserve">
+    <value>Не вдалося завантажити теги</value>
+  </data>
+  <data name="Tag_EditTitle" xml:space="preserve">
+    <value>Редагувати тег</value>
+  </data>
+  <data name="Tag_Save" xml:space="preserve">
+    <value>Зберегти тег</value>
+  </data>
+  <data name="Tag_Delete" xml:space="preserve">
+    <value>Видалити тег</value>
+  </data>
+  <data name="Tag_NamePlaceholder" xml:space="preserve">
+    <value>Похід, інструменти, зима…</value>
+  </data>
+  <data name="Tag_NamePreview" xml:space="preserve">
+    <value>Назва тегу</value>
+  </data>
+  <data name="Tag_NameRequired" xml:space="preserve">
+    <value>Введіть назву тегу</value>
+  </data>
+  <data name="Tag_NameTaken" xml:space="preserve">
+    <value>Тег «{0}» уже існує (великі й малі літери не розрізняються)</value>
+  </data>
+  <data name="Tag_Colour" xml:space="preserve">
+    <value>Колір</value>
+  </data>
+  <data name="Tag_CustomColour" xml:space="preserve">
+    <value>Свій колір…</value>
+  </data>
+  <data name="Tag_RenamingUpdatesAll" xml:space="preserve">
+    <value>Перейменування змінить його всюди</value>
+  </data>
+  <data name="Tag_ShowItems" xml:space="preserve">
+    <value>Показати предмети</value>
+  </data>
+  <data name="Tag_UsageNone" xml:space="preserve">
+    <value>Ще не на жодному предметі</value>
+  </data>
+  <data name="Tag_Usage" xml:space="preserve">
+    <value>one: Є на {0} предметі | few: Є на {0} предметах | many: Є на {0} предметах</value>
+  </data>
+  <data name="Tag_Gone" xml:space="preserve">
+    <value>Цього тегу більше немає</value>
+  </data>
+  <data name="TagDelete_Confirm" xml:space="preserve">
+    <value>Видалити «{0}»? {1}</value>
+  </data>
+  <data name="TagDelete_NotOnItems" xml:space="preserve">
+    <value>Його немає на жодному предметі.</value>
+  </data>
+  <data name="TagDelete_OnItems" xml:space="preserve">
+    <value>one: Він є на {0} предметі, і його буде з нього прибрано. | few: Він є на {0} предметах, і його буде з них прибрано. | many: Він є на {0} предметах, і його буде з них прибрано.</value>
+  </data>
+  <data name="TagDelete_CouldNotDelete" xml:space="preserve">
+    <value>Не вдалося видалити тег</value>
+  </data>
+  <data name="Colour_Red" xml:space="preserve">
+    <value>Червоний</value>
+  </data>
+  <data name="Colour_Pink" xml:space="preserve">
+    <value>Рожевий</value>
+  </data>
+  <data name="Colour_Purple" xml:space="preserve">
+    <value>Фіолетовий</value>
+  </data>
+  <data name="Colour_Indigo" xml:space="preserve">
+    <value>Індиго</value>
+  </data>
+  <data name="Colour_Blue" xml:space="preserve">
+    <value>Синій</value>
+  </data>
+  <data name="Colour_Teal" xml:space="preserve">
+    <value>Бірюзовий</value>
+  </data>
+  <data name="Colour_Green" xml:space="preserve">
+    <value>Зелений</value>
+  </data>
+  <data name="Colour_Orange" xml:space="preserve">
+    <value>Помаранчевий</value>
+  </data>
+  <data name="Colour_Brown" xml:space="preserve">
+    <value>Коричневий</value>
+  </data>
+  <data name="Colour_BlueGrey" xml:space="preserve">
+    <value>Сіро-синій</value>
+  </data>
+</root>
