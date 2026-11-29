@@ -53,24 +53,12 @@ public class LocationRepository : ILocationRepository
             .ToListAsync();
     }
 
-    public async Task<IReadOnlyList<LocationSummary>> GetChildSummariesAsync(int parentId)
-    {
-        await using var context = await _contextFactory.CreateDbContextAsync();
+    public Task<IReadOnlyList<PlaceCard>> GetTopLevelCardsAsync() => GetCardsAsync(parentId: null);
 
-        // Counted in the query, so a shelf of a hundred items costs one number, not a
-        // hundred loaded rows. Ordered on the folded name: SQLite's default collation
-        // would put "bin" after "Shelf".
-        var rows = await context.Locations
-            .AsNoTracking()
-            .Where(l => l.ParentId == parentId)
-            .OrderBy(l => StorageDbContext.UnicodeLower(l.Name))
-            .Select(l => new { Location = l, Items = l.Items.Count })
-            .ToListAsync();
+    public Task<IReadOnlyList<PlaceCard>> GetChildCardsAsync(int parentId) => GetCardsAsync(parentId);
 
-        return rows.Select(r => new LocationSummary(r.Location, r.Items)).ToList();
-    }
-
-    public async Task<IReadOnlyList<PlaceCard>> GetTopLevelCardsAsync()
+    // Cards for the locations directly under parentId, or the top-level ones for null.
+    private async Task<IReadOnlyList<PlaceCard>> GetCardsAsync(int? parentId)
     {
         const int photosPerCard = 4;
 
@@ -79,7 +67,8 @@ public class LocationRepository : ILocationRepository
         // Three flat queries, put together in memory: the whole tree, item counts per
         // location, and the primary photo of every item that has one. A card counts
         // through every level below it, which one SQL query per card would make slow,
-        // and the app holds a few hundred locations at most.
+        // and the app holds a few hundred locations at most. The whole tree even for
+        // one parent's cards: what is below a child is only known by walking it.
         var locations = await context.Locations
             .AsNoTracking()
             .OrderBy(l => StorageDbContext.UnicodeLower(l.Name))
@@ -104,14 +93,14 @@ public class LocationRepository : ILocationRepository
             .ToListAsync();
 
         var children = locations.ToLookup(l => l.ParentId);
-        var roots = children[null].ToList();
+        var roots = children[parentId].ToList();
 
         // Which card each location counts towards, so the counts and the photos are each
         // one pass rather than one pass per card.
         var rootOf = new Dictionary<int, int>();
         foreach (var root in roots)
         {
-            foreach (var id in Subtree(root.Id, children))
+            foreach (var id in Subtree(root.Id, children, stopAt: parentId))
                 rootOf.TryAdd(id, root.Id);
         }
 
@@ -136,14 +125,16 @@ public class LocationRepository : ILocationRepository
     }
 
     // The location and everything under it. Stops at a repeat, like GetPathAsync, in
-    // case a cycle written before saves rejected them is still in the database.
-    private static HashSet<int> Subtree(int rootId, ILookup<int?, Location> children)
+    // case a cycle written before saves rejected them is still in the database. For a
+    // parent's cards it also stops at that parent: through such a cycle a child's walk
+    // would reach back to it and take in its items and its other children.
+    private static HashSet<int> Subtree(int rootId, ILookup<int?, Location> children, int? stopAt)
     {
         var seen = new HashSet<int>();
         var pending = new Stack<int>([rootId]);
         while (pending.TryPop(out var id))
         {
-            if (!seen.Add(id))
+            if (id == stopAt || !seen.Add(id))
                 continue;
 
             foreach (var child in children[id])
