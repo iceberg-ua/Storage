@@ -1,0 +1,912 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Tab_Home" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Tab_Locations" xml:space="preserve">
+    <value>Orte</value>
+  </data>
+  <data name="Tab_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Tab_Find" xml:space="preserve">
+    <value>Suche</value>
+  </data>
+  <data name="Tab_OpensCamera" xml:space="preserve">
+    <value>Öffnet die Kamera</value>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Common_EditNamed" xml:space="preserve">
+    <value>{0} bearbeiten</value>
+  </data>
+  <data name="Common_Move" xml:space="preserve">
+    <value>Verschieben</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="Common_Keep" xml:space="preserve">
+    <value>Behalten</value>
+  </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>Ändern</value>
+  </data>
+  <data name="Common_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Common_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Common_Quantity" xml:space="preserve">
+    <value>Anzahl</value>
+  </data>
+  <data name="Common_Location" xml:space="preserve">
+    <value>Ort</value>
+  </data>
+  <data name="Common_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Common_Optional" xml:space="preserve">
+    <value>· optional</value>
+  </data>
+  <data name="Common_NewItem" xml:space="preserve">
+    <value>Neuer Artikel</value>
+  </data>
+  <data name="Common_NewLocation" xml:space="preserve">
+    <value>Neuer Ort</value>
+  </data>
+  <data name="Common_SaveChanges" xml:space="preserve">
+    <value>Änderungen speichern</value>
+  </data>
+  <data name="Common_NoLocation" xml:space="preserve">
+    <value>Kein Ort</value>
+  </data>
+  <data name="Common_TopLevel" xml:space="preserve">
+    <value>Oberste Ebene</value>
+  </data>
+  <data name="Common_PutItIn" xml:space="preserve">
+    <value>In {0} legen</value>
+  </data>
+  <data name="Common_Selected" xml:space="preserve">
+    <value>{0}, ausgewählt</value>
+  </data>
+  <data name="Common_PhotoOf" xml:space="preserve">
+    <value>Foto von {0}</value>
+  </data>
+  <data name="Common_Open" xml:space="preserve">
+    <value>{0} öffnen</value>
+  </data>
+  <data name="Common_GoTo" xml:space="preserve">
+    <value>Zu {0} wechseln</value>
+  </data>
+  <data name="Common_TakeAPhoto" xml:space="preserve">
+    <value>Foto aufnehmen</value>
+  </data>
+  <data name="Common_ChooseAPhoto" xml:space="preserve">
+    <value>Foto aus der Galerie wählen</value>
+  </data>
+  <data name="Common_OpensLocationList" xml:space="preserve">
+    <value>Öffnet die Liste der Orte</value>
+  </data>
+  <data name="Common_DecreaseQuantity" xml:space="preserve">
+    <value>Anzahl verringern</value>
+  </data>
+  <data name="Common_IncreaseQuantity" xml:space="preserve">
+    <value>Anzahl erhöhen</value>
+  </data>
+  <data name="Count_Items" xml:space="preserve">
+    <value>one: {0} Artikel | other: {0} Artikel</value>
+  </data>
+  <data name="Count_Locations" xml:space="preserve">
+    <value>one: {0} Ort | other: {0} Orte</value>
+  </data>
+  <data name="Count_SubLocations" xml:space="preserve">
+    <value>one: {0} Unterort | other: {0} Unterorte</value>
+  </data>
+  <data name="Count_LocationsInside" xml:space="preserve">
+    <value>one: {0} Ort darin | other: {0} Orte darin</value>
+  </data>
+  <data name="Error_TryAgainInAMoment" xml:space="preserve">
+    <value>Versuch es gleich noch einmal.</value>
+  </data>
+  <data name="Error_GoBackAndTryAgain" xml:space="preserve">
+    <value>Geh zurück und versuch es noch einmal.</value>
+  </data>
+  <data name="Error_TryAgain" xml:space="preserve">
+    <value>Versuch es noch einmal.</value>
+  </data>
+  <data name="Error_CloseAndTryAgain" xml:space="preserve">
+    <value>Schließ das hier und versuch es noch einmal.</value>
+  </data>
+  <data name="Error_TryDifferentImage" xml:space="preserve">
+    <value>Versuch ein anderes Bild.</value>
+  </data>
+  <data name="Error_CouldNotImportPhoto" xml:space="preserve">
+    <value>Foto konnte nicht importiert werden</value>
+  </data>
+  <data name="Photos_TooMany" xml:space="preserve">
+    <value>Zu viele Fotos</value>
+  </data>
+  <data name="Photos_MostForOneItem" xml:space="preserve">
+    <value>Das ist das Maximum für einen Artikel</value>
+  </data>
+  <data name="Photos_Limit" xml:space="preserve">
+    <value>Ein Artikel kann bis zu {0} Fotos haben.</value>
+  </data>
+  <data name="Photos_LimitTapNext" xml:space="preserve">
+    <value>Ein Artikel kann bis zu {0} Fotos haben. Tippe auf „Weiter“, um ihn zu beschreiben.</value>
+  </data>
+  <data name="Home_OpensFind" xml:space="preserve">
+    <value>Öffnet den Tab „Suche“</value>
+  </data>
+  <data name="Home_RecentlyAdded" xml:space="preserve">
+    <value>Zuletzt hinzugefügt</value>
+  </data>
+  <data name="Home_SeeAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Home_NewLocation" xml:space="preserve">
+    <value>+ Neuer Ort</value>
+  </data>
+  <data name="Home_EmptyBody" xml:space="preserve">
+    <value>Ein Ort ist jeder Platz, an dem du Dinge aufbewahrst: eine Garage, ein Regal, eine Kiste.</value>
+  </data>
+  <data name="Home_CouldNotLoad" xml:space="preserve">
+    <value>Dein Bestand konnte nicht geladen werden</value>
+  </data>
+  <data name="Locations_Empty" xml:space="preserve">
+    <value>Noch keine Orte</value>
+  </data>
+  <data name="Locations_EmptyBody" xml:space="preserve">
+    <value>Tippe auf „Neu“, um den ersten Ort anzulegen, an dem du Dinge aufbewahrst.</value>
+  </data>
+  <data name="Locations_New" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="Locations_Add" xml:space="preserve">
+    <value>Ort hinzufügen</value>
+  </data>
+  <data name="Locations_Search" xml:space="preserve">
+    <value>Orte durchsuchen</value>
+  </data>
+  <data name="Locations_AtTopLevel" xml:space="preserve">
+    <value>{0} · {1} auf oberster Ebene</value>
+  </data>
+  <data name="Locations_CouldNotLoad" xml:space="preserve">
+    <value>Orte konnten nicht geladen werden</value>
+  </data>
+  <data name="Location_Delete" xml:space="preserve">
+    <value>Ort löschen</value>
+  </data>
+  <data name="Place_SearchIn" xml:space="preserve">
+    <value>In {0} suchen</value>
+  </data>
+  <data name="Place_EditOrDelete" xml:space="preserve">
+    <value>{0} bearbeiten oder löschen</value>
+  </data>
+  <data name="Place_LocationsInside" xml:space="preserve">
+    <value>Orte darin</value>
+  </data>
+  <data name="Place_Items" xml:space="preserve">
+    <value>Artikel</value>
+  </data>
+  <data name="Place_Empty" xml:space="preserve">
+    <value>Direkt hier liegt noch nichts. Tippe auf „Hier hinzufügen“, um etwas abzulegen.</value>
+  </data>
+  <data name="Place_NewItemHere" xml:space="preserve">
+    <value>Hier hinzufügen</value>
+  </data>
+  <data name="Place_NewItemDescription" xml:space="preserve">
+    <value>Neuer Artikel in {0}: öffnet die Kamera</value>
+  </data>
+  <data name="Place_SubLocation" xml:space="preserve">
+    <value>Unterort</value>
+  </data>
+  <data name="Place_SubLocationDescription" xml:space="preserve">
+    <value>Neuer Ort in {0}</value>
+  </data>
+  <data name="Place_Gone" xml:space="preserve">
+    <value>Diesen Ort gibt es nicht mehr</value>
+  </data>
+  <data name="Place_CouldNotOpen" xml:space="preserve">
+    <value>Dieser Ort konnte nicht geöffnet werden</value>
+  </data>
+  <data name="Item_More" xml:space="preserve">
+    <value>Weitere Optionen für {0}, z. B. Löschen</value>
+  </data>
+  <data name="Item_StoredIn" xml:space="preserve">
+    <value>Liegt in {0}. Öffnet diesen Ort</value>
+  </data>
+  <data name="Item_NoLocationYet" xml:space="preserve">
+    <value>Noch kein Ort</value>
+  </data>
+  <data name="Item_QuantityValue" xml:space="preserve">
+    <value>Anzahl {0}</value>
+  </data>
+  <data name="Item_Added" xml:space="preserve">
+    <value>Hinzugefügt am {0:d. MMMM yyyy}</value>
+  </data>
+  <data name="Item_MoveDescription" xml:space="preserve">
+    <value>{0} an einen anderen Ort verschieben</value>
+  </data>
+  <data name="Item_Gone" xml:space="preserve">
+    <value>Diesen Artikel gibt es nicht mehr</value>
+  </data>
+  <data name="Item_CouldNotOpen" xml:space="preserve">
+    <value>Dieser Artikel konnte nicht geöffnet werden</value>
+  </data>
+  <data name="Item_CouldNotChangeQuantity" xml:space="preserve">
+    <value>Anzahl konnte nicht geändert werden</value>
+  </data>
+  <data name="Item_QuantityReverted" xml:space="preserve">
+    <value>Es gilt wieder der gespeicherte Wert.</value>
+  </data>
+  <data name="Item_MoveTitle" xml:space="preserve">
+    <value>Verschieben nach…</value>
+  </data>
+  <data name="Item_MoveSubject" xml:space="preserve">
+    <value>{0} · jetzt in {1}</value>
+  </data>
+  <data name="Item_MoveTo" xml:space="preserve">
+    <value>Nach {0} verschieben</value>
+  </data>
+  <data name="Item_MoveToNoLocation" xml:space="preserve">
+    <value>Aus dem Ort nehmen</value>
+  </data>
+  <data name="Item_CouldNotMove" xml:space="preserve">
+    <value>Artikel konnte nicht verschoben werden</value>
+  </data>
+  <data name="Item_StillWhereItWas" xml:space="preserve">
+    <value>Er ist noch da, wo er war.</value>
+  </data>
+  <data name="Item_Delete" xml:space="preserve">
+    <value>Artikel löschen</value>
+  </data>
+  <data name="Item_DeleteTitle" xml:space="preserve">
+    <value>Artikel löschen</value>
+  </data>
+  <data name="Item_DeleteConfirm" xml:space="preserve">
+    <value>„{0}“ wirklich löschen?</value>
+  </data>
+  <data name="Item_CouldNotDelete" xml:space="preserve">
+    <value>Artikel konnte nicht gelöscht werden</value>
+  </data>
+  <data name="ItemForm_EditTitle" xml:space="preserve">
+    <value>Artikel bearbeiten</value>
+  </data>
+  <data name="ItemForm_Save" xml:space="preserve">
+    <value>Artikel speichern</value>
+  </data>
+  <data name="ItemForm_MakeMainPhoto" xml:space="preserve">
+    <value>Zum Hauptfoto machen</value>
+  </data>
+  <data name="ItemForm_RemovePhoto" xml:space="preserve">
+    <value>Dieses Foto entfernen</value>
+  </data>
+  <data name="ItemForm_NamePlaceholder" xml:space="preserve">
+    <value>Was ist es?</value>
+  </data>
+  <data name="ItemForm_NameRequired" xml:space="preserve">
+    <value>Bitte gib einen Namen ein</value>
+  </data>
+  <data name="ItemForm_LocationDescription" xml:space="preserve">
+    <value>Ort: {0}. Ändern</value>
+  </data>
+  <data name="ItemForm_TagChipDescription" xml:space="preserve">
+    <value>Tag {0}. Doppeltippen zum Entfernen</value>
+  </data>
+  <data name="ItemForm_AddTag" xml:space="preserve">
+    <value>Tag hinzufügen oder anlegen</value>
+  </data>
+  <data name="ItemForm_AddTagNamed" xml:space="preserve">
+    <value>Tag {0} hinzufügen</value>
+  </data>
+  <data name="ItemForm_DescriptionPlaceholder" xml:space="preserve">
+    <value>Größe, Zustand, alles, was beim Finden hilft</value>
+  </data>
+  <data name="ItemForm_TagCount" xml:space="preserve">
+    <value>· {0} von {1}</value>
+  </data>
+  <data name="ItemForm_TagCountFull" xml:space="preserve">
+    <value>· {0} von {1}, Maximum erreicht</value>
+  </data>
+  <data name="ItemForm_PhotosNone" xml:space="preserve">
+    <value>Bis zu {0} Fotos</value>
+  </data>
+  <data name="ItemForm_PhotosOne" xml:space="preserve">
+    <value>1 von {0} Fotos</value>
+  </data>
+  <data name="ItemForm_PhotosSome" xml:space="preserve">
+    <value>{0} von {1} Fotos · das gefüllte Herz markiert das Hauptfoto</value>
+  </data>
+  <data name="ItemForm_PhotosFull" xml:space="preserve">
+    <value>{0} von {1} Fotos, Maximum erreicht · das gefüllte Herz markiert das Hauptfoto</value>
+  </data>
+  <data name="ItemForm_CouldNotSetLocation" xml:space="preserve">
+    <value>Ort konnte nicht festgelegt werden</value>
+  </data>
+  <data name="LocationForm_EditTitle" xml:space="preserve">
+    <value>Ort bearbeiten</value>
+  </data>
+  <data name="LocationForm_Save" xml:space="preserve">
+    <value>Ort speichern</value>
+  </data>
+  <data name="LocationForm_AddItemHere" xml:space="preserve">
+    <value>Artikel hier hinzufügen</value>
+  </data>
+  <data name="LocationForm_AddItemHereDescription" xml:space="preserve">
+    <value>Artikel hier hinzufügen: öffnet die Kamera</value>
+  </data>
+  <data name="LocationForm_Photo" xml:space="preserve">
+    <value>Foto</value>
+  </data>
+  <data name="LocationForm_PhotoHint" xml:space="preserve">
+    <value>Erscheint oben auf der Seite des Orts und auf seiner Karte</value>
+  </data>
+  <data name="LocationForm_PhotoFrameHasPhoto" xml:space="preserve">
+    <value>Foto des Orts. Doppeltippen für ein neues</value>
+  </data>
+  <data name="LocationForm_PhotoFrameNoPhoto" xml:space="preserve">
+    <value>Noch kein Foto. Doppeltippen zum Aufnehmen</value>
+  </data>
+  <data name="LocationForm_RemovePhoto" xml:space="preserve">
+    <value>Foto entfernen</value>
+  </data>
+  <data name="LocationForm_NamePlaceholder" xml:space="preserve">
+    <value>Garage, Küche, eine Kiste…</value>
+  </data>
+  <data name="LocationForm_NameRequired" xml:space="preserve">
+    <value>Bitte gib einen Namen ein</value>
+  </data>
+  <data name="LocationForm_Inside" xml:space="preserve">
+    <value>Liegt in</value>
+  </data>
+  <data name="LocationForm_InsideDescription" xml:space="preserve">
+    <value>Liegt in: {0}. Ändern</value>
+  </data>
+  <data name="LocationForm_DescriptionHint" xml:space="preserve">
+    <value>· einzeilig in Listen, von der Suche gefunden</value>
+  </data>
+  <data name="LocationForm_DescriptionPlaceholder" xml:space="preserve">
+    <value>Was hier ist oder wie man es findet</value>
+  </data>
+  <data name="LocationForm_PickTitle" xml:space="preserve">
+    <value>Hineinlegen in…</value>
+  </data>
+  <data name="LocationForm_TopLevelMeta" xml:space="preserve">
+    <value>In keinem anderen Ort</value>
+  </data>
+  <data name="LocationForm_PutAtTopLevel" xml:space="preserve">
+    <value>Auf die oberste Ebene</value>
+  </data>
+  <data name="LocationForm_AlreadyAtTopLevel" xml:space="preserve">
+    <value>Schon auf oberster Ebene</value>
+  </data>
+  <data name="LocationForm_ParentCantHold" xml:space="preserve">
+    <value>Der gewählte Ort kann diesen nicht mehr enthalten, daher bleibt alles, wie es war.</value>
+  </data>
+  <data name="LocationForm_CouldNotSetParent" xml:space="preserve">
+    <value>Übergeordneter Ort konnte nicht festgelegt werden</value>
+  </data>
+  <data name="LocationForm_ParentGoneTitle" xml:space="preserve">
+    <value>Übergeordneten Ort neu wählen</value>
+  </data>
+  <data name="LocationForm_ParentGoneBody" xml:space="preserve">
+    <value>„{0}“ existiert nicht mehr und kann diesen Ort daher nicht enthalten. Er liegt vorerst auf oberster Ebene; ändere das oder speichere so.</value>
+  </data>
+  <data name="LocationForm_CycleTitle" xml:space="preserve">
+    <value>Dieser Ort geht nicht</value>
+  </data>
+  <data name="LocationForm_CycleBody" xml:space="preserve">
+    <value>„{0}“ liegt in „{1}“ und kann diesen Ort daher nicht enthalten</value>
+  </data>
+  <data name="LocationForm_CouldNotSave" xml:space="preserve">
+    <value>Ort konnte nicht gespeichert werden</value>
+  </data>
+  <data name="LocationForm_CouldNotSaveBody" xml:space="preserve">
+    <value>Nichts wurde gespeichert. Prüfe den übergeordneten Ort und versuch es noch einmal.</value>
+  </data>
+  <data name="Create_Item" xml:space="preserve">
+    <value>Artikel</value>
+  </data>
+  <data name="Create_ItemDescription" xml:space="preserve">
+    <value>Artikel anlegen</value>
+  </data>
+  <data name="Create_LocationDescription" xml:space="preserve">
+    <value>Ort anlegen</value>
+  </data>
+  <data name="Create_CouldNotOpen" xml:space="preserve">
+    <value>Formular konnte nicht geöffnet werden</value>
+  </data>
+  <data name="LocationDelete_Confirm" xml:space="preserve">
+    <value>„{0}“ löschen?</value>
+  </data>
+  <data name="LocationDelete_SubsToTopLevel" xml:space="preserve">
+    <value>one: Sein Unterort kommt auf die oberste Ebene. | other: Seine {0} Unterorte kommen auf die oberste Ebene.</value>
+  </data>
+  <data name="LocationDelete_SubsToParent" xml:space="preserve">
+    <value>one: Sein Unterort kommt nach „{1}“. | other: Seine {0} Unterorte kommen nach „{1}“.</value>
+  </data>
+  <data name="LocationDelete_ItemsLoseLocation" xml:space="preserve">
+    <value>one: Der Artikel, der direkt in diesem Ort liegt, hat dann keinen Ort mehr. | other: Die {0} Artikel, die direkt in diesem Ort liegen, haben dann keinen Ort mehr.</value>
+  </data>
+  <data name="LocationDelete_ItemsToParent" xml:space="preserve">
+    <value>one: Der Artikel, der direkt in diesem Ort liegt, kommt nach „{1}“. | other: Die {0} Artikel, die direkt in diesem Ort liegen, kommen nach „{1}“.</value>
+  </data>
+  <data name="LocationDelete_EverythingInside" xml:space="preserve">
+    <value>Alles darin mitlöschen</value>
+  </data>
+  <data name="LocationDelete_ContentsGoToo" xml:space="preserve">
+    <value>Der gesamte Inhalt ({0}) wird samt Fotos mitgelöscht.</value>
+  </data>
+  <data name="LocationDelete_LocationsAndItems" xml:space="preserve">
+    <value>{0} und {1}</value>
+  </data>
+  <data name="LocationDelete_SureTitle" xml:space="preserve">
+    <value>Alles löschen?</value>
+  </data>
+  <data name="LocationDelete_SureBody" xml:space="preserve">
+    <value>„{0}“ samt Inhalt ({1}) wirklich löschen? Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="LocationDelete_DeleteAll" xml:space="preserve">
+    <value>Alles löschen</value>
+  </data>
+  <data name="LocationDelete_CouldNotDelete" xml:space="preserve">
+    <value>Ort konnte nicht gelöscht werden</value>
+  </data>
+  <data name="LocationDelete_NothingChanged" xml:space="preserve">
+    <value>Nichts wurde geändert. Versuch es noch einmal.</value>
+  </data>
+  <data name="Camera_TakePhoto" xml:space="preserve">
+    <value>Foto aufnehmen</value>
+  </data>
+  <data name="Camera_ChooseFromGallery" xml:space="preserve">
+    <value>Aus Galerie wählen</value>
+  </data>
+  <data name="Camera_AddFromGallery" xml:space="preserve">
+    <value>Fotos aus der Galerie hinzufügen</value>
+  </data>
+  <data name="Camera_Close" xml:space="preserve">
+    <value>Kamera schließen</value>
+  </data>
+  <data name="Camera_Next" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="Camera_Retake" xml:space="preserve">
+    <value>Neu aufnehmen</value>
+  </data>
+  <data name="Camera_UsePhoto" xml:space="preserve">
+    <value>Foto verwenden</value>
+  </data>
+  <data name="Camera_OpenSettings" xml:space="preserve">
+    <value>App-Einstellungen öffnen</value>
+  </data>
+  <data name="Camera_ContinueWithout" xml:space="preserve">
+    <value>Ohne Kamera weiter</value>
+  </data>
+  <data name="Camera_NeedsAccess" xml:space="preserve">
+    <value>Storage braucht Zugriff auf die Kamera, um Fotos aufzunehmen.</value>
+  </data>
+  <data name="Camera_AccessOff" xml:space="preserve">
+    <value>Der Kamerazugriff ist für Storage ausgeschaltet. Schalte ihn in den App-Einstellungen ein, um Fotos aufzunehmen.</value>
+  </data>
+  <data name="Camera_NoCamera" xml:space="preserve">
+    <value>Auf diesem Gerät wurde keine Kamera gefunden.</value>
+  </data>
+  <data name="Camera_DidNotStart" xml:space="preserve">
+    <value>Die Kamera konnte nicht vollständig starten. Geh zurück und versuch es noch einmal.</value>
+  </data>
+  <data name="Camera_CouldNotOpen" xml:space="preserve">
+    <value>Die Kamera konnte nicht geöffnet werden.</value>
+  </data>
+  <data name="Camera_CouldNotTake" xml:space="preserve">
+    <value>Die Kamera konnte das Foto nicht aufnehmen.</value>
+  </data>
+  <data name="Camera_CouldNotSave" xml:space="preserve">
+    <value>Foto konnte nicht gespeichert werden</value>
+  </data>
+  <data name="Camera_TryTakingAgain" xml:space="preserve">
+    <value>Nimm es noch einmal auf.</value>
+  </data>
+  <data name="Camera_CouldNotOpenForm" xml:space="preserve">
+    <value>Formular für den Artikel konnte nicht geöffnet werden</value>
+  </data>
+  <data name="Camera_DiscardTitle" xml:space="preserve">
+    <value>Fotos verwerfen?</value>
+  </data>
+  <data name="Camera_DiscardBody" xml:space="preserve">
+    <value>one: Es wurde noch kein Artikel angelegt; das Foto wird gelöscht. | other: Es wurde noch kein Artikel angelegt; die {0} Fotos werden gelöscht.</value>
+  </data>
+  <data name="Camera_Discard" xml:space="preserve">
+    <value>Verwerfen</value>
+  </data>
+  <data name="Camera_KeepTaking" xml:space="preserve">
+    <value>Weiter aufnehmen</value>
+  </data>
+  <data name="Camera_RemovePhotoTitle" xml:space="preserve">
+    <value>Dieses Foto entfernen?</value>
+  </data>
+  <data name="Camera_RemovePhotoBody" xml:space="preserve">
+    <value>Es wird gelöscht.</value>
+  </data>
+  <data name="Camera_Thumb" xml:space="preserve">
+    <value>Foto {0} von {1}. Doppeltippen zum Entfernen</value>
+  </data>
+  <data name="Camera_ThumbMain" xml:space="preserve">
+    <value>Foto {0} von {1}, das Hauptfoto. Doppeltippen zum Entfernen</value>
+  </data>
+  <data name="Camera_PhotoCount" xml:space="preserve">
+    <value>{0} von {1} Fotos</value>
+  </data>
+  <data name="Camera_NextNoPhoto" xml:space="preserve">
+    <value>Weiter: Artikel beschreiben, ohne Foto</value>
+  </data>
+  <data name="Camera_NextWithPhotos" xml:space="preserve">
+    <value>one: Weiter: Artikel beschreiben, mit einem Foto | other: Weiter: Artikel beschreiben, mit {0} Fotos</value>
+  </data>
+  <data name="Camera_WhereDoesItGo" xml:space="preserve">
+    <value>Wohin kommt es?</value>
+  </data>
+  <data name="Camera_Into" xml:space="preserve">
+    <value>In {0}</value>
+  </data>
+  <data name="Camera_ChooseWhere" xml:space="preserve">
+    <value>Wähle, wohin es kommt</value>
+  </data>
+  <data name="Camera_Where" xml:space="preserve">
+    <value>Kommt in {0}. Ändern</value>
+  </data>
+  <data name="Camera_WhereNoLocation" xml:space="preserve">
+    <value>Kommt an keinen Ort. Ändern</value>
+  </data>
+  <data name="Find_SearchPlaceholder" xml:space="preserve">
+    <value>Artikel, Orte, Tags suchen</value>
+  </data>
+  <data name="Find_SearchDescription" xml:space="preserve">
+    <value>Artikel, Orte und Tags suchen</value>
+  </data>
+  <data name="Find_ClearText" xml:space="preserve">
+    <value>Text löschen</value>
+  </data>
+  <data name="Find_AddFilter" xml:space="preserve">
+    <value>Filter hinzufügen</value>
+  </data>
+  <data name="Find_InFilter" xml:space="preserve">
+    <value>in: {0}</value>
+  </data>
+  <data name="Find_InFilterWithParent" xml:space="preserve">
+    <value>in: {0} · {1}</value>
+  </data>
+  <data name="Find_TagFilter" xml:space="preserve">
+    <value>Tag: {0}</value>
+  </data>
+  <data name="Find_InALocation" xml:space="preserve">
+    <value>an einem Ort…</value>
+  </data>
+  <data name="Find_TagATag" xml:space="preserve">
+    <value>mit Tag…</value>
+  </data>
+  <data name="Find_AddFilterNamed" xml:space="preserve">
+    <value>Filter {0} hinzufügen</value>
+  </data>
+  <data name="Find_RemoveTagFilter" xml:space="preserve">
+    <value>Tag-Filter {0} entfernen</value>
+  </data>
+  <data name="Find_RemoveLocationFilter" xml:space="preserve">
+    <value>Ortsfilter entfernen und überall suchen</value>
+  </data>
+  <data name="Find_SearchInOneLocation" xml:space="preserve">
+    <value>Nur an einem Ort suchen</value>
+  </data>
+  <data name="Find_SearchInTitle" xml:space="preserve">
+    <value>Suchen in…</value>
+  </data>
+  <data name="Find_SearchByTag" xml:space="preserve">
+    <value>Nach Tag suchen</value>
+  </data>
+  <data name="Find_OpensTagList" xml:space="preserve">
+    <value>Öffnet die Liste der Tags</value>
+  </data>
+  <data name="Find_NarrowItDown" xml:space="preserve">
+    <value>Eingrenzen</value>
+  </data>
+  <data name="Find_RecentSearches" xml:space="preserve">
+    <value>Letzte Suchen</value>
+  </data>
+  <data name="Find_Clear" xml:space="preserve">
+    <value>Leeren</value>
+  </data>
+  <data name="Find_ClearRecent" xml:space="preserve">
+    <value>Letzte Suchen leeren</value>
+  </data>
+  <data name="Find_SearchAgain" xml:space="preserve">
+    <value>Erneut suchen: {0}</value>
+  </data>
+  <data name="Find_BrowseByTag" xml:space="preserve">
+    <value>Nach Tag stöbern</value>
+  </data>
+  <data name="Find_ShowItemsTagged" xml:space="preserve">
+    <value>Artikel mit Tag {0} anzeigen</value>
+  </data>
+  <data name="Find_EverythingStored" xml:space="preserve">
+    <value>Alles Aufbewahrte</value>
+  </data>
+  <data name="Find_InsidePath" xml:space="preserve">
+    <value>In {0}</value>
+  </data>
+  <data name="Find_ResultIn" xml:space="preserve">
+    <value>{0}, in {1}</value>
+  </data>
+  <data name="Find_Items" xml:space="preserve">
+    <value>Artikel</value>
+  </data>
+  <data name="Find_ItemsCount" xml:space="preserve">
+    <value>Artikel · {0}</value>
+  </data>
+  <data name="Find_LocationsCount" xml:space="preserve">
+    <value>Orte · {0}</value>
+  </data>
+  <data name="Find_MoreOutside" xml:space="preserve">
+    <value>{0} weitere außerhalb von {1} – überall suchen</value>
+  </data>
+  <data name="Find_NothingStoredYet" xml:space="preserve">
+    <value>Noch nichts aufbewahrt. Füge etwas mit dem Kamera-Button unten hinzu.</value>
+  </data>
+  <data name="Find_NothingMatchesTerm" xml:space="preserve">
+    <value>Nichts passt zu „{0}“</value>
+  </data>
+  <data name="Find_NothingMatchesFilters" xml:space="preserve">
+    <value>Nichts passt zu diesen Filtern</value>
+  </data>
+  <data name="Find_TagsNotOnLocations" xml:space="preserve">
+    <value>Tags gibt es nur für Artikel, nicht für Orte</value>
+  </data>
+  <data name="Find_NoLocationMatches" xml:space="preserve">
+    <value>Kein Ort passt</value>
+  </data>
+  <data name="Find_LocationGone" xml:space="preserve">
+    <value>Diesen Ort gibt es nicht mehr, daher wird überall gesucht.</value>
+  </data>
+  <data name="Find_TagGone" xml:space="preserve">
+    <value>Dieses Tag gibt es nicht mehr, daher wird alles angezeigt.</value>
+  </data>
+  <data name="Find_NoTagsYet" xml:space="preserve">
+    <value>Es gibt noch keine Tags. Leg eines im Tab „Tags“ oder bei einem Artikel an.</value>
+  </data>
+  <data name="Find_EveryTagIsAFilter" xml:space="preserve">
+    <value>Alle Tags sind schon Filter.</value>
+  </data>
+  <data name="Find_CouldNotSearch" xml:space="preserve">
+    <value>Suche fehlgeschlagen</value>
+  </data>
+  <data name="Pick_ChooseLocation" xml:space="preserve">
+    <value>Ort wählen</value>
+  </data>
+  <data name="Pick_Use" xml:space="preserve">
+    <value>{0} wählen</value>
+  </data>
+  <data name="Pick_UseNoLocation" xml:space="preserve">
+    <value>Keinen Ort wählen</value>
+  </data>
+  <data name="Pick_AlreadyHere" xml:space="preserve">
+    <value>Schon hier</value>
+  </data>
+  <data name="Pick_AlreadyNoLocation" xml:space="preserve">
+    <value>Schon ohne Ort</value>
+  </data>
+  <data name="Pick_NotStoredAnywhere" xml:space="preserve">
+    <value>Noch nirgends aufbewahrt</value>
+  </data>
+  <data name="Pick_Close" xml:space="preserve">
+    <value>Schließen, ohne zu wählen</value>
+  </data>
+  <data name="Pick_SearchPlaceholder" xml:space="preserve">
+    <value>Ort finden</value>
+  </data>
+  <data name="Pick_SearchDescription" xml:space="preserve">
+    <value>Ort nach Namen finden</value>
+  </data>
+  <data name="Pick_WhereYouAre" xml:space="preserve">
+    <value>{0}, hier bist du</value>
+  </data>
+  <data name="Pick_DoubleTapToChoose" xml:space="preserve">
+    <value>Doppeltippen zum Auswählen</value>
+  </data>
+  <data name="Pick_ShowInside" xml:space="preserve">
+    <value>Anzeigen, was in {0} ist</value>
+  </data>
+  <data name="Pick_Row" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="Pick_RowSelected" xml:space="preserve">
+    <value>{0}, ausgewählt. {1}</value>
+  </data>
+  <data name="Pick_NoMatch" xml:space="preserve">
+    <value>Kein Ort hat diesen Namen</value>
+  </data>
+  <data name="Pick_Itself" xml:space="preserve">
+    <value>Direkt in {0}</value>
+  </data>
+  <data name="Pick_ItselfMeta" xml:space="preserve">
+    <value>In keinem seiner Unterorte</value>
+  </data>
+  <data name="Pick_NowHere" xml:space="preserve">
+    <value>Jetzt hier · {0}</value>
+  </data>
+  <data name="Pick_Empty" xml:space="preserve">
+    <value>Leer</value>
+  </data>
+  <data name="Pick_AllLocations" xml:space="preserve">
+    <value>Alle Orte</value>
+  </data>
+  <data name="Pick_CouldNotOpen" xml:space="preserve">
+    <value>Liste der Orte konnte nicht geöffnet werden</value>
+  </data>
+  <data name="Tags_New" xml:space="preserve">
+    <value>Neues Tag</value>
+  </data>
+  <data name="Tags_Add" xml:space="preserve">
+    <value>Tag hinzufügen</value>
+  </data>
+  <data name="Tags_Empty" xml:space="preserve">
+    <value>Noch keine Tags</value>
+  </data>
+  <data name="Tags_EmptyBody" xml:space="preserve">
+    <value>Ein Tag fasst Artikel über Orte hinweg zusammen: alles fürs Camping zum Beispiel, wo immer es liegt. Leg hier eines an oder gib eines bei einem Artikel ein.</value>
+  </data>
+  <data name="Tags_SummaryNone" xml:space="preserve">
+    <value>Artikel über Orte hinweg gruppieren</value>
+  </data>
+  <data name="Tags_Summary" xml:space="preserve">
+    <value>one: {0} Tag · tippe es an, um seine Artikel anzuzeigen | other: {0} Tags · tippe eines an, um seine Artikel anzuzeigen</value>
+  </data>
+  <data name="Tags_ShowsItemsHint" xml:space="preserve">
+    <value>Zeigt die Artikel mit diesem Tag</value>
+  </data>
+  <data name="Tags_EditNamed" xml:space="preserve">
+    <value>Tag {0} bearbeiten</value>
+  </data>
+  <data name="Tags_CouldNotLoad" xml:space="preserve">
+    <value>Deine Tags konnten nicht geladen werden</value>
+  </data>
+  <data name="Tag_EditTitle" xml:space="preserve">
+    <value>Tag bearbeiten</value>
+  </data>
+  <data name="Tag_Save" xml:space="preserve">
+    <value>Tag speichern</value>
+  </data>
+  <data name="Tag_Delete" xml:space="preserve">
+    <value>Tag löschen</value>
+  </data>
+  <data name="Tag_NamePlaceholder" xml:space="preserve">
+    <value>Camping, Werkzeug, Winter…</value>
+  </data>
+  <data name="Tag_NamePreview" xml:space="preserve">
+    <value>Name des Tags</value>
+  </data>
+  <data name="Tag_NameRequired" xml:space="preserve">
+    <value>Bitte gib einen Namen ein</value>
+  </data>
+  <data name="Tag_NameTaken" xml:space="preserve">
+    <value>Ein Tag „{0}“ gibt es schon (Groß- und Kleinschreibung zählt nicht)</value>
+  </data>
+  <data name="Tag_Colour" xml:space="preserve">
+    <value>Farbe</value>
+  </data>
+  <data name="Tag_CustomColour" xml:space="preserve">
+    <value>Eigene Farbe…</value>
+  </data>
+  <data name="Tag_RenamingUpdatesAll" xml:space="preserve">
+    <value>Umbenennen ändert es überall</value>
+  </data>
+  <data name="Tag_ShowItems" xml:space="preserve">
+    <value>Artikel anzeigen</value>
+  </data>
+  <data name="Tag_UsageNone" xml:space="preserve">
+    <value>Noch an keinem Artikel</value>
+  </data>
+  <data name="Tag_Usage" xml:space="preserve">
+    <value>one: An einem Artikel | other: An {0} Artikeln</value>
+  </data>
+  <data name="Tag_Gone" xml:space="preserve">
+    <value>Dieses Tag gibt es nicht mehr</value>
+  </data>
+  <data name="TagDelete_Confirm" xml:space="preserve">
+    <value>„{0}“ löschen? {1}</value>
+  </data>
+  <data name="TagDelete_NotOnItems" xml:space="preserve">
+    <value>Das Tag hängt an keinem Artikel.</value>
+  </data>
+  <data name="TagDelete_OnItems" xml:space="preserve">
+    <value>one: Das Tag wird von einem Artikel entfernt. | other: Das Tag wird von {0} Artikeln entfernt.</value>
+  </data>
+  <data name="TagDelete_CouldNotDelete" xml:space="preserve">
+    <value>Tag konnte nicht gelöscht werden</value>
+  </data>
+  <data name="Colour_Red" xml:space="preserve">
+    <value>Rot</value>
+  </data>
+  <data name="Colour_Pink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="Colour_Purple" xml:space="preserve">
+    <value>Lila</value>
+  </data>
+  <data name="Colour_Indigo" xml:space="preserve">
+    <value>Indigo</value>
+  </data>
+  <data name="Colour_Blue" xml:space="preserve">
+    <value>Blau</value>
+  </data>
+  <data name="Colour_Teal" xml:space="preserve">
+    <value>Petrol</value>
+  </data>
+  <data name="Colour_Green" xml:space="preserve">
+    <value>Grün</value>
+  </data>
+  <data name="Colour_Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Colour_Brown" xml:space="preserve">
+    <value>Braun</value>
+  </data>
+  <data name="Colour_BlueGrey" xml:space="preserve">
+    <value>Blaugrau</value>
+  </data>
+</root>

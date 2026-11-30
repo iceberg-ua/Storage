@@ -154,8 +154,10 @@ code and delete the line. An open question (rather than a decided difference) be
   the mockup shows only the parent.
 - The row of locations inside stops at the list's edge, 14 dp short of the screen's; the
   mockup runs it to the screen's edge. The list has that margin, and the row is its header.
-- A tile's count line wraps to two lines when it names both items and sub-locations ("3 items
-  · 2 sub-locations"); the mockup's fits on one. Cut short, it would lose the second number.
+- A tile names items and sub-locations on two lines ("3 items" over "2 sub-locations"),
+  without the dot; the mockup's fits on one. Cut short, it would lose the second number,
+  and joined by the dot a number could be left at the end of a line, or a long German word
+  broken in the middle at large text.
 - The main floating button reads "New item here", not "Snap into Garage". When both labels
   don't fit (under about 394 dp wide, or with large text), Sub-location shows only its icon,
   as a round button.
