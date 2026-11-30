@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The app's name under its launcher icon and in Android's settings, which AndroidManifest.xml
-     takes from here so it can follow the app's language (values-uk/ has the Ukrainian name).
+     takes from here so it follows the phone's language (values-uk/ has the Ukrainian name).
+     The launcher reads it in the phone's language, so a Ukrainian per-app language on an
+     English phone (Android 13+) changes the app's text but not this label.
      The same name as App_Name in Resources/Strings/AppResources*.resx, which titles Home. -->
 <resources>
     <string name="app_name">Komora</string>

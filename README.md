@@ -2,7 +2,7 @@
 
 A local-first mobile inventory app that helps you photograph, tag, and organize your belongings across any storage space - from cellars to closets.
 
-The name is Ukrainian: *комора* is a pantry or storeroom. The app shows it as **Komora**, and as **Комора** in Ukrainian. The repo, solution and code still use the working name **Storage** (`Storage.App`, `Storage.Core`, the package id `com.companyname.storage.app`); changing the package id would make Android treat it as a new app, without the old one's data.
+The name is Ukrainian: *комора* is a pantry or storeroom. The app shows it as **Komora**, and as **Комора** in Ukrainian. Under the launcher icon, the Ukrainian name shows on Android when the phone itself is in Ukrainian; iOS shows Komora there in every language for now. The repo, solution and code still use the working name **Storage** (`Storage.App`, `Storage.Core`, the package id `com.companyname.storage.app`); changing the package id would make Android treat it as a new app, without the old one's data.
 
 ## Overview
 
