@@ -112,16 +112,22 @@ box. One flat shape in one colour: the line under the lid and the three empty co
 are cut out, so whatever is behind shows through. That keeps every version the same drawing:
 
 - **App icon:** white on teal. `appiconfg.svg` is the mark, `appicon.svg` the teal behind it.
-  It is drawn on the 108-unit Android adaptive canvas, centred on (54,54), with every corner
-  within 33 units of the centre. That 66-unit circle is the safe zone: a device shows only the
-  central 72 units and masks them to a circle, squircle or square, and none of those masks cuts
-  into it. The mockup's previews crop to the same 72 units (`viewBox="18 18 72 72"`).
-- **Splash screen:** the same mark on the same teal (`splash.svg`), so the app opens on its
-  own icon. Android 12+ shows it in a circle too, so it relies on the same safe zone.
-- **Themed icon (Android 13+):** the same shape, tinted by the wallpaper.
+  It is drawn on the 108-unit Android adaptive canvas. A device shows only the central 72
+  units and masks them to a circle, squircle or square; the mockup's previews crop to the same
+  72 units (`viewBox="18 18 72 72"`).
+  - **The box** is at 65% of its drawn size, centred on (54,54), well inside the 66-unit safe
+    circle, so it keeps clear space to every edge.
+  - **The ring** is a white circle just inside the visible edge (radius 34, stroke 2.5, so it
+    reaches 35.25 of 36). A launcher's mask can't be known in advance, so the ring is a
+    circle: on a round launcher it reads as the icon's border, on a squircle or square one as a
+    circle inside the shape. On a white home screen it blends into the background.
+- **Splash screen:** the same mark and ring on the same teal (`splash.svg`), so the app opens
+  on its own icon. Android 12+ shows it in a circle too.
+- **Themed icon (Android 13+):** the same drawing, tinted by the wallpaper. Not built yet: it
+  needs a monochrome layer that MAUI does not generate.
 
-Sharp corners (radius 1.68 on the lid, 2.52 on the box, 1.26 on the compartments) and a thin
-lid are deliberate: they keep it a box, not an app-grid symbol.
+Sharp corners (radius 2 on the lid, 3 on the box, 1.5 on the compartments, before scaling)
+and a thin lid are deliberate: they keep it a box, not an app-grid symbol.
 
 ## Known differences
 
