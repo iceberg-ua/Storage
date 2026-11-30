@@ -1,8 +1,8 @@
-# Claude Instructions for Storage Project
+# Claude Instructions for Komora (repo: Storage)
 
 ## Project Context
 
-Storage is a local-first mobile inventory app built with .NET MAUI. The user is an experienced C# developer but new to mobile development and ML integration.
+Komora (Ukrainian «Комора», a pantry or storeroom) is a local-first mobile inventory app built with .NET MAUI. Its working name, Storage, stays in the repo, solution, namespaces and package id; the name users see is Komora (Комора in Ukrainian), from `App_Name` in the `.resx` files inside the app, and from `app_name` in `Platforms/Android/Resources/values*/strings.xml` under the Android launcher icon, where it follows the phone's language rather than the per-app one. On iOS the launcher name is `ApplicationTitle` (Komora) in every language, as there is no `InfoPlist.strings` yet. The user is an experienced C# developer but new to mobile development and ML integration.
 
 ## Communication Style
 

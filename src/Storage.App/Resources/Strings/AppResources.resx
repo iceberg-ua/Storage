@@ -40,8 +40,8 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App_Name" xml:space="preserve">
-    <value>Storage</value>
-    <comment>The app's name, the title on Home.</comment>
+    <value>Komora</value>
+    <comment>The app's name, the title on Home. From Ukrainian «комора», a pantry or storeroom. Keep it as a name, not a translation: Komora in Latin script, Комора in Cyrillic.</comment>
   </data>
   <data name="Tab_Home" xml:space="preserve">
     <value>Home</value>
@@ -708,12 +708,12 @@
     <comment>Button.</comment>
   </data>
   <data name="Camera_NeedsAccess" xml:space="preserve">
-    <value>Storage needs camera access to take photos.</value>
-    <comment>"Storage" is the app's name.</comment>
+    <value>Komora needs camera access to take photos.</value>
+    <comment>"Komora" is the app's name.</comment>
   </data>
   <data name="Camera_AccessOff" xml:space="preserve">
-    <value>Camera access is turned off for Storage. Enable it in app settings to take photos.</value>
-    <comment>"Storage" is the app's name.</comment>
+    <value>Camera access is turned off for Komora. Enable it in app settings to take photos.</value>
+    <comment>"Komora" is the app's name.</comment>
   </data>
   <data name="Camera_NoCamera" xml:space="preserve">
     <value>No camera was found on this device.</value>

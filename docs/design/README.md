@@ -123,8 +123,9 @@ are cut out, so whatever is behind shows through. That keeps every version the s
     circle inside the shape. On a white home screen it blends into the background.
 - **Splash screen:** the same mark and ring on the same teal (`splash.svg`), so the app opens
   on its own icon. Android 12+ shows it in a circle too.
-- **Themed icon (Android 13+):** the same drawing, tinted by the wallpaper. Not built yet: it
-  needs a monochrome layer that MAUI does not generate.
+- **Themed icon (Android 13+):** the same drawing, tinted by the wallpaper. Nothing to draw
+  for it: MAUI's build adds the mark as the adaptive icon's `<monochrome>` layer, and Android
+  uses only its shape.
 
 Sharp corners (radius 2 on the lid, 3 on the box, 1.5 on the compartments, before scaling)
 and a thin lid are deliberate: they keep it a box, not an app-grid symbol.
@@ -142,11 +143,6 @@ code and delete the line. An open question (rather than a decided difference) be
 - **Confirmations are the system's dialogs.** Delete and discard questions, including the
   location delete with its "Delete everything inside it" checkbox (`Services/CheckboxAlert.cs`),
   are Android's native alert, which the mockups do not draw.
-
-**App icon** (`app-icon.html`)
-- No themed icon: on Android 13+ with themed icons on, the app keeps its teal icon, because
-  MAUI does not generate the monochrome layer
-  ([VOL-82](https://linear.app/melnyk/issue/VOL-82/themed-app-icon-for-android-13)).
 
 **Home** (`home.html`)
 - No settings button (there is no settings page yet).
