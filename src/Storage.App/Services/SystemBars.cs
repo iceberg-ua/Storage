@@ -5,14 +5,15 @@ namespace Storage.App.Services;
 /// <summary>
 /// How much of the screen the system bars take (the status bar at the top, the gesture or
 /// button bar at the bottom, a camera cutout), as padding for a page drawn edge to edge.
+/// Android only: MainActivity keeps it up to date.
 /// </summary>
 /// <remarks>
-/// MAUI pads each page by these itself, but only once Android hands that page its insets,
-/// which for a page Shell has just switched to comes a frame after it is first drawn: the
-/// tab pages appeared under the status bar and then dropped into place (VOL-84). The bars
-/// do not change between pages, so they are kept here as the window reports them, and a
-/// tab page binds its padding to this instead (with <c>SafeAreaEdges="None"</c>). The
-/// padding is then right from the page's first frame.
+/// On Android MAUI does not pad a ContentPage itself. It pads whichever layout or ScrollView
+/// on the page sits under a bar, judged by that view's position on screen, which it knows
+/// only after a layout pass; a view not laid out yet is padded as if it were at the top.
+/// So a tab page Shell had just switched to was drawn under the status bar and dropped
+/// into place a frame later (VOL-84). The bars do not change between pages, so they are
+/// kept here, and the tab pages pad themselves by them (<see cref="PadPage"/>).
 /// </remarks>
 public sealed class SystemBars : INotifyPropertyChanged
 {
@@ -43,32 +44,35 @@ public sealed class SystemBars : INotifyPropertyChanged
     public void Update(Thickness padding) => Padding = padding;
 
     /// <summary>
-    /// Pads <paramref name="page"/> by the system bars from here, and stops MAUI padding
-    /// anything on it. Call from the page's constructor.
+    /// On Android, pads <paramref name="page"/> by the system bars from here and stops MAUI
+    /// padding anything on it, so the padding is right from the page's first frame. Call
+    /// from the page's constructor. Elsewhere MAUI's own safe area is left as it was.
     /// </summary>
     /// <remarks>
-    /// On Android a ContentPage does not pad itself; MAUI pads whichever layout or
-    /// ScrollView inside it sits under a bar, judged by where that view is on screen. That
-    /// is known only after a layout pass, so the padding came a frame late, and a view not
-    /// laid out yet is padded as if it were at the top. So every layout and ScrollView on
-    /// the page is set to <c>SafeAreaEdges.None</c> by implicit styles, and only the page's
-    /// own padding keeps content clear of the bars.
+    /// Implicit styles set every layout and ScrollView on the page to
+    /// <c>SafeAreaEdges.None</c>, so only the page's own padding keeps content clear of the
+    /// bars. They stop applying, and that view is padded by MAUI again (a frame late, or as
+    /// if at the top), if the view is given an explicit <c>Style</c>, or if an implicit style
+    /// for a concrete layout type (say <c>Grid</c>) is added to the app's resources, which
+    /// would win over these. A page-level implicit Layout or ScrollView style in XAML would
+    /// make the <c>Add</c> calls below throw.
     /// </remarks>
     public static void PadPage(ContentPage page)
     {
+        if (!OperatingSystem.IsAndroid())
+            return;
+
         page.SafeAreaEdges = SafeAreaEdges.None;
         page.SetBinding(Page.PaddingProperty, new Binding(nameof(Padding), source: Current));
 
-        page.Resources.Add(EdgeToEdge(typeof(Layout), derived: true));
-        page.Resources.Add(EdgeToEdge(typeof(ScrollView), derived: true));
+        page.Resources.Add(EdgeToEdge(typeof(Layout)));
+        page.Resources.Add(EdgeToEdge(typeof(ScrollView)));
     }
 
-    private static Style EdgeToEdge(Type type, bool derived) => new(type)
+    // Every safe-area-aware type shares one SafeAreaEdges property, so Layout's serves both.
+    private static Style EdgeToEdge(Type type) => new(type)
     {
-        ApplyToDerivedTypes = derived,
-        Setters = { new Setter { Property = GetSafeAreaEdgesProperty(type), Value = SafeAreaEdges.None } }
+        ApplyToDerivedTypes = true,
+        Setters = { new Setter { Property = Layout.SafeAreaEdgesProperty, Value = SafeAreaEdges.None } }
     };
-
-    private static BindableProperty GetSafeAreaEdgesProperty(Type type) =>
-        type == typeof(ScrollView) ? ScrollView.SafeAreaEdgesProperty : Layout.SafeAreaEdgesProperty;
 }

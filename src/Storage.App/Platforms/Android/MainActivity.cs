@@ -18,26 +18,34 @@ public class MainActivity : MauiAppCompatActivity
 	}
 
 	// Keeps SystemBars up to date with the space the status bar, the gesture or button bar
-	// and any camera cutout take, for the pages that pad themselves by it (VOL-84). Read
-	// after each layout pass rather than through a window-insets listener: a view has only
-	// one listener, and MAUI sets its own. Rotation, switching between gesture and button
-	// navigation, and the first layout all run a layout pass. The keyboard is left out, as
-	// MAUI's own page padding leaves it out.
+	// and any camera cutout take, for the pages that pad themselves by it (VOL-84). Taken
+	// from the window's insets as Android hands them to the root view, which it does before
+	// measuring: at start, on rotation, or on a switch between gesture and button navigation,
+	// the padding is in place for that same frame. MAUI sets its listener on its own
+	// navigation layout, not here, and the root view's own handling still runs. The keyboard
+	// is left out, as MAUI's own page padding leaves it out.
 	private void WatchSystemBars()
 	{
-		if (Window?.DecorView is not { ViewTreeObserver: { } observer } decor)
+		if (Window?.DecorView is not { } decor)
 			return;
 
-		observer.GlobalLayout += (_, _) =>
-		{
-			if (ViewCompat.GetRootWindowInsets(decor) is not { } insets)
-				return;
+		ViewCompat.SetOnApplyWindowInsetsListener(decor, new SystemBarsListener());
+	}
 
-			var bars = insets.GetInsets(WindowInsetsCompat.Type.SystemBars() | WindowInsetsCompat.Type.DisplayCutout());
-			var density = decor.Resources?.DisplayMetrics?.Density ?? 1f;
-			SystemBars.Current.Update(new Thickness(
-				bars.Left / density, bars.Top / density, bars.Right / density, bars.Bottom / density));
-		};
+	private sealed class SystemBarsListener : Java.Lang.Object, IOnApplyWindowInsetsListener
+	{
+		public WindowInsetsCompat OnApplyWindowInsets(Android.Views.View view, WindowInsetsCompat insets)
+		{
+			if (insets.GetInsets(WindowInsetsCompat.Type.SystemBars() | WindowInsetsCompat.Type.DisplayCutout()) is { } bars)
+			{
+				var density = view.Resources?.DisplayMetrics?.Density ?? 1f;
+				SystemBars.Current.Update(new Thickness(
+					bars.Left / density, bars.Top / density, bars.Right / density, bars.Bottom / density));
+			}
+
+			// What the root view does with insets when it has no listener.
+			return ViewCompat.OnApplyWindowInsets(view, insets);
+		}
 	}
 
 	// The app's text comes from AppResources in the current UI culture. .NET takes that
