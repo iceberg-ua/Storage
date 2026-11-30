@@ -40,7 +40,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App_Name" xml:space="preserve">
-    <value>Storage</value>
+    <value>Komora</value>
   </data>
   <data name="Tab_Home" xml:space="preserve">
     <value>Start</value>
@@ -541,10 +541,10 @@
     <value>Ohne Kamera weiter</value>
   </data>
   <data name="Camera_NeedsAccess" xml:space="preserve">
-    <value>Storage braucht Zugriff auf die Kamera, um Fotos aufzunehmen.</value>
+    <value>Komora braucht Zugriff auf die Kamera, um Fotos aufzunehmen.</value>
   </data>
   <data name="Camera_AccessOff" xml:space="preserve">
-    <value>Der Kamerazugriff ist für Storage ausgeschaltet. Schalte ihn in den App-Einstellungen ein, um Fotos aufzunehmen.</value>
+    <value>Der Kamerazugriff ist für Komora ausgeschaltet. Schalte ihn in den App-Einstellungen ein, um Fotos aufzunehmen.</value>
   </data>
   <data name="Camera_NoCamera" xml:space="preserve">
     <value>Auf diesem Gerät wurde keine Kamera gefunden.</value>

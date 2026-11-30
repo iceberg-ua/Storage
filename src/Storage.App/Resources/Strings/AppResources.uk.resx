@@ -40,7 +40,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App_Name" xml:space="preserve">
-    <value>Storage</value>
+    <value>Комора</value>
   </data>
   <data name="Tab_Home" xml:space="preserve">
     <value>Головна</value>
@@ -541,10 +541,10 @@
     <value>Продовжити без камери</value>
   </data>
   <data name="Camera_NeedsAccess" xml:space="preserve">
-    <value>Storage потребує доступу до камери, щоб фотографувати.</value>
+    <value>Комора потребує доступу до камери, щоб фотографувати.</value>
   </data>
   <data name="Camera_AccessOff" xml:space="preserve">
-    <value>Доступ до камери для Storage вимкнено. Увімкніть його в налаштуваннях застосунку, щоб фотографувати.</value>
+    <value>Доступ до камери для Комори вимкнено. Увімкніть його в налаштуваннях застосунку, щоб фотографувати.</value>
   </data>
   <data name="Camera_NoCamera" xml:space="preserve">
     <value>На цьому пристрої не знайдено камери.</value>

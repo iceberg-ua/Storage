@@ -425,7 +425,7 @@
         <Setter Property="FontSize" Value="15" />
     </Style>
 
-    <!-- Screen title on a top-level tab: "Storage", "Locations", "Tags". -->
+    <!-- Screen title on a top-level tab: "Komora", "Locations", "Tags". -->
     <Style TargetType="Label" x:Key="Display" BasedOn="{StaticResource BaseLabel}">
         <Setter Property="FontFamily" Value="JakartaExtraBold" />
         <Setter Property="FontSize" Value="30" />

@@ -16,7 +16,7 @@ public class MainActivity : MauiAppCompatActivity
 
 	// The app's text comes from AppResources in the current UI culture. .NET takes that
 	// from the phone's language when the process starts, but Android 13 and later also
-	// lets the app have a language of its own (Settings › Apps › Storage › Language), and
+	// lets the app have a language of its own (Settings › Apps › Komora › Language), and
 	// changing it recreates this activity without restarting the process. So the culture
 	// is set from the activity's own configuration, which carries the app's language,
 	// every time the activity is made, before MAUI builds the window and its pages.
