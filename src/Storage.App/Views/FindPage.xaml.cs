@@ -1,4 +1,5 @@
 using Storage.App.ViewModels;
+using Storage.App.Services;
 
 namespace Storage.App.Views;
 
@@ -13,6 +14,8 @@ public partial class FindPage : ContentPage
     public FindPage(FindViewModel viewModel)
     {
         InitializeComponent();
+        // Padded by the system bars without MAUI, which padded it a frame late (VOL-84).
+        SystemBars.PadPage(this);
         _viewModel = viewModel;
         BindingContext = _viewModel;
 

@@ -2,6 +2,8 @@
 using Android.App;
 using Android.Content.PM;
 using Android.OS;
+using AndroidX.Core.View;
+using Storage.App.Services;
 
 namespace Storage.App;
 
@@ -12,6 +14,30 @@ public class MainActivity : MauiAppCompatActivity
 	{
 		ApplyLanguage();
 		base.OnCreate(savedInstanceState);
+		WatchSystemBars();
+	}
+
+	// Keeps SystemBars up to date with the space the status bar, the gesture or button bar
+	// and any camera cutout take, for the pages that pad themselves by it (VOL-84). Read
+	// after each layout pass rather than through a window-insets listener: a view has only
+	// one listener, and MAUI sets its own. Rotation, switching between gesture and button
+	// navigation, and the first layout all run a layout pass. The keyboard is left out, as
+	// MAUI's own page padding leaves it out.
+	private void WatchSystemBars()
+	{
+		if (Window?.DecorView is not { ViewTreeObserver: { } observer } decor)
+			return;
+
+		observer.GlobalLayout += (_, _) =>
+		{
+			if (ViewCompat.GetRootWindowInsets(decor) is not { } insets)
+				return;
+
+			var bars = insets.GetInsets(WindowInsetsCompat.Type.SystemBars() | WindowInsetsCompat.Type.DisplayCutout());
+			var density = decor.Resources?.DisplayMetrics?.Density ?? 1f;
+			SystemBars.Current.Update(new Thickness(
+				bars.Left / density, bars.Top / density, bars.Right / density, bars.Bottom / density));
+		};
 	}
 
 	// The app's text comes from AppResources in the current UI culture. .NET takes that
