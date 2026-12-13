@@ -51,8 +51,9 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     // shutter at once instead of after the save (measured at 250–450 ms on a Pixel 8).
     private readonly List<PendingShot> _pendingShots = [];
 
-    // A shot's preview, kept for the one strip rebuild that swaps it for its saved file,
-    // so its thumbnail does not go blank while the file's one loads.
+    // A shot's preview, kept under its saved file for as long as the photo is in the strip.
+    // Every rebuild makes new Image controls, so the file's thumbnail loads again each
+    // time; the preview underneath keeps the slot from going blank while it does.
     private readonly Dictionary<string, ImageSource> _handoverPreviews = [];
 
     // Longest edge of a strip preview: the 52-unit slot at about 3 pixels a unit. The raw
@@ -407,10 +408,18 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     // A quick dim of the preview, like a shutter closing, and the button pressing in.
     private void PlayShutterFeedback(VisualElement shutter)
     {
-        // A new fade replaces one still running, so quick taps each get their own.
-        ShutterFlash.Opacity = 0.6;
-        _ = ShutterFlash.FadeToAsync(0, 220, Easing.CubicOut);
+        _ = DimAsync(ShutterFlash);
         _ = PressAsync(shutter);
+
+        // A new fade replaces one still running and reports the old one as cancelled, so
+        // only the fade that finishes hides the overlay; quick taps each get their own.
+        static async Task DimAsync(VisualElement flash)
+        {
+            flash.Opacity = 0.6;
+            flash.IsVisible = true;
+            if (!await flash.FadeToAsync(0, 220, Easing.CubicOut))
+                flash.IsVisible = false;
+        }
 
         static async Task PressAsync(VisualElement shutter)
         {
@@ -561,6 +570,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             _isDiscarding = true;
             await _photoService.DeleteAllAsync(_snapPhotos.ToList());
             _snapPhotos.Clear();
+            _handoverPreviews.Clear();
             RefreshStrip();
         }
 
@@ -633,8 +643,10 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     {
         try
         {
+            // Off the UI thread: only the Android compressor moves its own work there, and
+            // a full-size decode here would freeze the shutter animation just started.
             using var source = new MemoryStream(bytes);
-            using var small = await _compressor.CompressAsync(source, PreviewEdgePixels, PhotoService.ThumbnailQuality);
+            using var small = await Task.Run(() => _compressor.CompressAsync(source, PreviewEdgePixels, PhotoService.ThumbnailQuality));
             var preview = new byte[small.Length];
             small.ReadExactly(preview);
             return ImageSource.FromStream(() => new MemoryStream(preview));
@@ -673,6 +685,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             return;
 
         _snapPhotos.Remove(fileName);
+        _handoverPreviews.Remove(fileName);
         RefreshStrip();
         await _photoService.DeleteAsync(fileName);
     }
@@ -688,9 +701,6 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         foreach (var shot in _pendingShots)
             Add(null, shot.Preview);
 
-        // Only needed for the rebuild that swapped them in; the file's own thumbnail has
-        // loaded by the next one.
-        _handoverPreviews.Clear();
         UpdateSnapCount();
 
         void Add(string? fileName, ImageSource? preview)

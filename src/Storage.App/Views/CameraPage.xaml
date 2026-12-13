@@ -49,8 +49,17 @@
             <camera:CameraView x:Name="Camera" />
 
             <!-- Dims the preview for a moment when the shutter is tapped, so the tap shows
-                 before the photo comes back. -->
-            <BoxView x:Name="ShutterFlash" Color="Black" Opacity="0" InputTransparent="True" />
+                 before the photo comes back. Hidden, not just see-through, between taps:
+                 MAUI 11 on Android does not apply the starting Opacity="0", and the
+                 implicit BoxView style's grey background then covered the preview. The
+                 background is set here for the same reason: Color alone left it grey. -->
+            <BoxView x:Name="ShutterFlash"
+                     IsVisible="False"
+                     Opacity="0"
+                     BackgroundColor="Black"
+                     Color="Black"
+                     InputTransparent="True"
+                     AutomationProperties.IsInAccessibleTree="False" />
 
             <!-- Where to aim: four corners around the middle of the preview. A dark copy,
                  wider, underneath the white one: on a bright wall or a sheet of paper the
