@@ -2,7 +2,7 @@
 
 A local-first mobile inventory app that helps you photograph, tag, and organize your belongings across any storage space - from cellars to closets.
 
-The name is Ukrainian: *комора* is a pantry or storeroom. The app shows it as **Komora**, and as **Комора** in Ukrainian. Under the launcher icon, the Ukrainian name shows on Android when the phone itself is in Ukrainian; iOS shows Komora there in every language for now. The repo, solution and code still use the working name **Storage** (`Storage.App`, `Storage.Core`). The package id is `ua.komora.app`; changing it again would make Android treat it as a new app, without the old one's data.
+The name is Ukrainian: *комора* is a pantry or storeroom. The app shows it as **Komora**, and as **Комора** in Ukrainian. Under the launcher icon, the Ukrainian name shows on Android when the phone itself is in Ukrainian; iOS shows Komora there in every language for now. The repo, solution and code still use the working name **Storage** (`Storage.App`, `Storage.Core`). The package id is `com.vmdev.komora`; changing it again would make Android treat it as a new app, without the old one's data.
 
 ## Overview
 
@@ -87,7 +87,7 @@ the app's data, since Debug and Release are signed with the same debug key:
 
 ```bash
 dotnet publish src/Storage.App/Storage.App.csproj -f net11.0-android -c Release -p:AndroidPackageFormat=apk
-adb install -r src/Storage.App/bin/Release/net11.0-android/publish/ua.komora.app-Signed.apk
+adb install -r src/Storage.App/bin/Release/net11.0-android/publish/com.vmdev.komora-Signed.apk
 ```
 
 Don't switch a phone between Debug and Release with `dotnet build -t:Run`: its install
@@ -99,7 +99,7 @@ data to the phone's Google account about once a day, while the phone is idle, ch
 on Wi-Fi. To back it up right away, before a risky install for example:
 
 ```bash
-adb shell bmgr backupnow ua.komora.app
+adb shell bmgr backupnow com.vmdev.komora
 ```
 
 After changing only a translation (`AppResources.<lang>.resx`), run
