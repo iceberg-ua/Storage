@@ -27,7 +27,7 @@
 		<ApplicationTitle>Komora</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.storage.app</ApplicationId>
+		<ApplicationId>ua.komora.app</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>

@@ -2,7 +2,7 @@
 
 A local-first mobile inventory app that helps you photograph, tag, and organize your belongings across any storage space - from cellars to closets.
 
-The name is Ukrainian: *комора* is a pantry or storeroom. The app shows it as **Komora**, and as **Комора** in Ukrainian. Under the launcher icon, the Ukrainian name shows on Android when the phone itself is in Ukrainian; iOS shows Komora there in every language for now. The repo, solution and code still use the working name **Storage** (`Storage.App`, `Storage.Core`, the package id `com.companyname.storage.app`); changing the package id would make Android treat it as a new app, without the old one's data.
+The name is Ukrainian: *комора* is a pantry or storeroom. The app shows it as **Komora**, and as **Комора** in Ukrainian. Under the launcher icon, the Ukrainian name shows on Android when the phone itself is in Ukrainian; iOS shows Komora there in every language for now. The repo, solution and code still use the working name **Storage** (`Storage.App`, `Storage.Core`). The package id is `ua.komora.app`; changing it again would make Android treat it as a new app, without the old one's data.
 
 ## Overview
 
@@ -87,7 +87,19 @@ the app's data, since Debug and Release are signed with the same debug key:
 
 ```bash
 dotnet publish src/Storage.App/Storage.App.csproj -f net11.0-android -c Release -p:AndroidPackageFormat=apk
-adb install -r src/Storage.App/bin/Release/net11.0-android/publish/com.companyname.storage.app-Signed.apk
+adb install -r src/Storage.App/bin/Release/net11.0-android/publish/ua.komora.app-Signed.apk
+```
+
+Don't switch a phone between Debug and Release with `dotnet build -t:Run`: its install
+step uninstalls the app first, and that deletes the app's data (the database and every
+photo). Use `adb install -r` as above.
+
+Android Auto Backup is on (`android:allowBackup="true"`), so Android backs up the app's
+data to the phone's Google account about once a day, while the phone is idle, charging and
+on Wi-Fi. To back it up right away, before a risky install for example:
+
+```bash
+adb shell bmgr backupnow ua.komora.app
 ```
 
 After changing only a translation (`AppResources.<lang>.resx`), run
