@@ -198,6 +198,8 @@ code and delete the line. An open question (rather than a decided difference) be
 - No flash toggle.
 - Tapping the shutter dims the preview for a moment and presses the button in, which the
   still mockup does not show.
+- The main-photo badge's heart is the app's own heart glyph, drawn at 17 of the badge's 20 dp,
+  so it is larger than the mockup's smaller heart (about 10 dp wide, against 7.5).
 - Taking a single photo for a form (not drawn) uses the same dark panel, with Gallery, the
   shutter and Cancel.
 

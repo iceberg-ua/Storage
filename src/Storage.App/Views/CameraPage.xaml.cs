@@ -51,6 +51,12 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     // shutter at once instead of after the save (measured at 250–450 ms on a Pixel 8).
     private readonly List<PendingShot> _pendingShots = [];
 
+    // Where each saved photo stands in the strip: a shot's number from when it was taken,
+    // a gallery pick's from when it was saved. Saves can finish out of order, so the strip
+    // and the photos handed to the form go by this, and the main photo never moves.
+    private readonly Dictionary<string, int> _shotOrder = [];
+    private int _shotsTaken;
+
     // A shot's preview, kept under its saved file for as long as the photo is in the strip.
     // Every rebuild makes new Image controls, so the file's thumbnail loads again each
     // time; the preview underneath keeps the slot from going blank while it does.
@@ -571,6 +577,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             await _photoService.DeleteAllAsync(_snapPhotos.ToList());
             _snapPhotos.Clear();
             _handoverPreviews.Clear();
+            _shotOrder.Clear();
             RefreshStrip();
         }
 
@@ -617,7 +624,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     // the preview loses most of its head start.
     private async Task KeepSnapAsync(byte[] bytes)
     {
-        var shot = new PendingShot();
+        var shot = new PendingShot(_shotsTaken++);
         _pendingShots.Add(shot);
 
         try
@@ -628,7 +635,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             using var saveSource = new MemoryStream(bytes);
             var fileName = await _photoService.SaveAsync(saveSource);
             _pendingShots.Remove(shot);
-            await KeepAsync(fileName, shot.Preview);
+            await KeepAsync(fileName, shot.Preview, shot.Order);
         }
         catch (Exception ex)
         {
@@ -659,7 +666,9 @@ public partial class CameraPage : ContentPage, IQueryAttributable
 
     // A file written after Discard is nobody's, so it goes; otherwise it joins the strip,
     // including one that finishes while Next is waiting for it.
-    private async Task KeepAsync(string fileName, ImageSource? preview = null)
+    // A shot goes in ahead of any photo taken after it; a gallery pick, which has no number
+    // yet, gets the next one and goes at the end.
+    private async Task KeepAsync(string fileName, ImageSource? preview = null, int? order = null)
     {
         if (_isDiscarding)
         {
@@ -668,7 +677,10 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             return;
         }
 
-        _snapPhotos.Add(fileName);
+        var taken = order ?? _shotsTaken++;
+        var index = _snapPhotos.FindIndex(f => OrderOf(f) > taken);
+        _snapPhotos.Insert(index < 0 ? _snapPhotos.Count : index, fileName);
+        _shotOrder[fileName] = taken;
         if (preview is not null)
             _handoverPreviews[fileName] = preview;
 
@@ -686,6 +698,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
 
         _snapPhotos.Remove(fileName);
         _handoverPreviews.Remove(fileName);
+        _shotOrder.Remove(fileName);
         RefreshStrip();
         await _photoService.DeleteAsync(fileName);
     }
@@ -695,11 +708,12 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         _strip.Clear();
         var total = ShownPhotoCount;
 
-        // Saved first, then the ones still being written, in the order they were taken.
-        foreach (var fileName in _snapPhotos)
-            Add(fileName, _handoverPreviews.GetValueOrDefault(fileName));
-        foreach (var shot in _pendingShots)
-            Add(null, shot.Preview);
+        // Saved and still being written together, in the order they were taken: a shot
+        // keeps its place, and the heart its photo, whichever save finishes first.
+        var saved = _snapPhotos.Select(f => (Order: OrderOf(f), FileName: (string?)f, Preview: _handoverPreviews.GetValueOrDefault(f)));
+        var pending = _pendingShots.Select(s => (s.Order, FileName: (string?)null, s.Preview));
+        foreach (var (_, fileName, preview) in saved.Concat(pending).OrderBy(e => e.Order))
+            Add(fileName, preview);
 
         UpdateSnapCount();
 
@@ -711,6 +725,8 @@ public partial class CameraPage : ContentPage, IQueryAttributable
                 IsPrimary: i == 0));
         }
     }
+
+    private int OrderOf(string fileName) => _shotOrder.GetValueOrDefault(fileName, int.MaxValue);
 
     // What the strip shows: saved photos and those still being written.
     private int ShownPhotoCount => _snapPhotos.Count + _pendingShots.Count;
@@ -836,13 +852,6 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         BusyIndicator.IsVisible = busy;
         BusyIndicator.IsRunning = busy;
     }
-}
-
-/// <summary>A shot between the camera and its saved file.</summary>
-internal sealed class PendingShot
-{
-    /// <summary>A small copy of the capture for the strip; null until it is made.</summary>
-    public ImageSource? Preview { get; set; }
 }
 
 /// <summary>One thumbnail in the Snap strip, with what a screen reader says for it.</summary>
