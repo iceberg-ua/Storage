@@ -41,4 +41,50 @@ public partial class AppShell : Shell
 		// edit page or the create page.
 		Routing.RegisterRoute("camera", typeof(CameraPage));
 	}
+
+	protected override void OnNavigating(ShellNavigatingEventArgs args)
+	{
+		base.OnNavigating(args);
+#if ANDROID
+		if (!args.Cancelled)
+			JumpToTab(args.Target.Location);
+#endif
+	}
+
+#if ANDROID
+	// MAUI 11 on Android keeps the tabs of the TabBar in a ViewPager2 and always animates
+	// a tab change, so Home to Find visibly scrolled past Locations and Tags. It only
+	// animates when the pager is not on the tab already, so this moves the pager there
+	// first, without animation, just before Shell switches. Relies on MAUI internals
+	// (ShellItemHandler.SwitchToSection): check it still works after a MAUI update.
+	private void JumpToTab(Uri target)
+	{
+		var location = target.OriginalString;
+		if (!location.StartsWith("//", StringComparison.Ordinal) || CurrentItem is not { } item)
+			return;
+
+		var route = location[2..].Split('/', '?')[0];
+		var index = item.Items.ToList().FindIndex(section =>
+			section.Route == route || section.Items.Any(content => content.Route == route));
+
+		if (index >= 0 && Platform.CurrentActivity?.Window?.DecorView is { } root
+			&& FindTabPager(root, item.Items.Count) is { } pager && pager.CurrentItem != index)
+			pager.SetCurrentItem(index, false);
+	}
+
+	// The pager with one page per tab. Each tab holds a pager of its own, with one page
+	// per ShellContent, and there is an empty one above them, so the count tells it apart.
+	private static AndroidX.ViewPager2.Widget.ViewPager2? FindTabPager(Android.Views.View view, int tabs)
+	{
+		if (view is AndroidX.ViewPager2.Widget.ViewPager2 pager && pager.Adapter?.ItemCount == tabs)
+			return pager;
+
+		if (view is Android.Views.ViewGroup group)
+			for (var i = 0; i < group.ChildCount; i++)
+				if (group.GetChildAt(i) is { } child && FindTabPager(child, tabs) is { } found)
+					return found;
+
+		return null;
+	}
+#endif
 }
