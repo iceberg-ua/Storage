@@ -69,8 +69,11 @@
                                             StrokeShape="RoundRectangle 14"
                                             BackgroundColor="#D9FFFFFF"
                                             AutomationProperties.IsInAccessibleTree="False">
+                                        <!-- Lifted by the heart's offset: its outline is centred
+                                             1.07 grid units below the grid's middle, 0.7 at 16/24. -->
                                         <controls:Icon Glyph="{x:Static controls:Icons.Heart}"
                                                        Size="16"
+                                                       TranslationY="-0.7"
                                                        IsFilled="{Binding IsPrimary}"
                                                        Color="{StaticResource Ink}">
                                             <controls:Icon.Triggers>
