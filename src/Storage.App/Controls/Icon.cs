@@ -103,7 +103,10 @@ public class Icon : ContentView
     {
         var brush = new SolidColorBrush(Color);
         _path.Stroke = brush;
-        _path.Fill = IsFilled ? brush : null;
+        if (IsFilled)
+            _path.Fill = brush;
+        else
+            _path.ClearValue(Shape.FillProperty);
         _path.StrokeThickness = IsFilled ? 0 : Weight * Size / 24;
     }
 }

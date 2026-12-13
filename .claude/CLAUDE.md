@@ -51,7 +51,7 @@ Komora (Ukrainian «Комора», a pantry or storeroom) is a local-first mobi
 
 These were wrong in an earlier phase prompt and cost a round of rework. Use these names.
 
-**CommunityToolkit.Maui.Camera 6.1.0**
+**CommunityToolkit.Maui.Camera 8.0.0**
 - Register with `.UseMauiCommunityToolkitCamera()` — *not* `.UseMauiCameraView()`
 - `CameraView` has no `Cameras` property. Get hardware with `await GetAvailableCameras(token)`
 - Events are `MediaCaptured` (`MediaCapturedEventArgs.Media`) and `MediaCaptureFailed`
@@ -60,13 +60,13 @@ These were wrong in an earlier phase prompt and cost a round of rework. Use thes
 - The package is self-contained. It does **not** need the main `CommunityToolkit.Maui`
   package — its only dependencies are Microsoft.Maui.Controls and AndroidX
 
-**MAUI 10 Essentials**
+**MAUI Essentials (10 and later)**
 - `MediaPicker.PickPhotoAsync()` is obsolete. Use `PickPhotosAsync` with
   `MediaPickerOptions { SelectionLimit = 1 }` — same picker, one result
 
 **Microsoft.Maui.Graphics**
 - `PlatformImage` exists only in the platform-specific builds. It is unreachable from a
-  plain `net10.0` library, which is why image work sits behind `IImageCompressor`
+  plain `net11.0` library, which is why image work sits behind `IImageCompressor`
 
 Always check an installed package's actual surface before writing against it, and say so
 if it differs from what a prompt assumed rather than working around it silently.
