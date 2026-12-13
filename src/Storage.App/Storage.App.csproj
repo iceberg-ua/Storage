@@ -27,7 +27,7 @@
 		<ApplicationTitle>Komora</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>ua.komora.app</ApplicationId>
+		<ApplicationId>com.vmdev.komora</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
