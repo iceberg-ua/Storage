@@ -54,14 +54,16 @@ work on an iOS build until that is done.
 - .NET 11 SDK
 - The MAUI workload (`dotnet workload install maui`)
 - Visual Studio 2026, JetBrains Rider, or VS Code with the C# Dev Kit and .NET MAUI extensions
-- Android SDK (for Android development)
+- Android SDK with the Android 37 platform, and a JDK (the Android tooling here uses OpenJDK 21)
 - Xcode (for iOS development, macOS only)
+
+The app runs on Android 7.0 (API 24) and later, and on iOS 15 and later.
 
 ### Running the App
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/iceberg-ua/Storage.git
 cd Storage
 
 # Restore dependencies
@@ -79,6 +81,22 @@ dotnet test tests/Storage.Tests/Storage.Tests.csproj
 
 The app also declares `net11.0-maccatalyst`, and `net11.0-windows10.0.19041.0` when building on Windows.
 
+### Connecting an Android phone
+
+1. On the phone, turn on Developer options: Settings → About phone → tap **Build number**
+   seven times.
+2. In Settings → System → Developer options, turn on **USB debugging**.
+3. Connect the phone by USB and accept the "Allow USB debugging?" prompt on it.
+4. Check that `adb` sees it. `adb` is in the Android SDK's `platform-tools` folder
+   (`%LOCALAPPDATA%\Android\Sdk\platform-tools` on Windows):
+
+   ```bash
+   adb devices
+   ```
+
+   The phone should be listed as `device`. `unauthorized` means the prompt in step 3 is
+   still waiting on the phone.
+
 ### Installing on a phone
 
 A Debug build runs on the interpreter (for Hot Reload) without AOT, so on a real phone every
@@ -90,9 +108,24 @@ dotnet publish src/Storage.App/Storage.App.csproj -f net11.0-android -c Release 
 adb install -r src/Storage.App/bin/Release/net11.0-android/publish/com.vmdev.komora-Signed.apk
 ```
 
-Don't switch a phone between Debug and Release with `dotnet build -t:Run`: its install
-step uninstalls the app first, and that deletes the app's data (the database and every
-photo). Use `adb install -r` as above.
+> [!WARNING]
+> Don't install a Release build with `dotnet build -t:Run -c Release`. Release builds are
+> packaged as an Android App Bundle (AAB) by default, and the install step for a bundle
+> uninstalls the app first. On recent Android that deletes the app's data, the database and
+> every photo. A Debug `-t:Run` doesn't do this. For Release, use `adb install -r` as above.
+
+### The app's data
+
+Everything the app stores is in its private data folder (`FileSystem.AppDataDirectory`):
+
+- `storage.db`: the SQLite database. The app applies any pending EF Core migrations when it
+  starts.
+- `photos/`: item and location photos as compressed JPEGs, with a small copy of each under
+  `photos/thumbs/` for the lists.
+
+Uninstalling the app deletes all of it. There is no export yet.
+
+### Backup
 
 Android Auto Backup is on (`android:allowBackup="true"`), so Android backs up the app's
 data to the phone's Google account about once a day, while the phone is idle, charging and
@@ -101,6 +134,24 @@ on Wi-Fi. To back it up right away, before a risky install for example:
 ```bash
 adb shell bmgr backupnow com.vmdev.komora
 ```
+
+It should end with `Backup finished with result: Success`. A newly installed app is backed up
+only after it has been opened once.
+
+### Changing the database
+
+The model and migrations live in `Storage.Core`. To add a migration, install the EF Core
+tools once, then run from the repo root:
+
+```bash
+dotnet tool install --global dotnet-ef
+dotnet ef migrations add <Name> --project src/Storage.Core/Storage.Core.csproj
+```
+
+`StorageDbContextFactory` gives the tools a context at design time. The app applies the new
+migration the next time it starts.
+
+### Translations
 
 After changing only a translation (`AppResources.<lang>.resx`), run
 `dotnet build src/Storage.App/Storage.App.csproj -f net11.0-android -c Release --no-incremental`
