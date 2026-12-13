@@ -9,24 +9,35 @@
 
     <!-- The tabs and their routes. Shell's own bar is hidden by the Page style: the tab
          pages draw Views/AppTabBar instead, which has the raised camera button between
-         Locations and Tags. Home is first, so it is the tab the app opens on. -->
+         Locations and Tags. Home is first, so it is the tab the app opens on.
+
+         Each tab is its own TabBar. Within one TabBar, MAUI 11 on Android puts the tabs in
+         a ViewPager2 and always animates a tab change, so going from Home to Find visibly
+         scrolls through every tab in between. Between TabBars Shell swaps the page
+         instead, and it still keeps each tab's page and its stack. -->
     <TabBar>
         <ShellContent
             Title="{x:Static strings:AppResources.Tab_Home}"
             ContentTemplate="{DataTemplate views:HomePage}"
             Route="home" />
+    </TabBar>
 
+    <TabBar>
         <ShellContent
             Title="{x:Static strings:AppResources.Tab_Locations}"
             ContentTemplate="{DataTemplate views:LocationsPage}"
             Route="locations" />
+    </TabBar>
 
+    <TabBar>
         <ShellContent
             Title="{x:Static strings:AppResources.Tab_Tags}"
             ContentTemplate="{DataTemplate views:TagsPage}"
             Route="tags" />
+    </TabBar>
 
-        <!-- Every item, and finding one. -->
+    <!-- Every item, and finding one. -->
+    <TabBar>
         <ShellContent
             Title="{x:Static strings:AppResources.Tab_Find}"
             ContentTemplate="{DataTemplate views:FindPage}"
