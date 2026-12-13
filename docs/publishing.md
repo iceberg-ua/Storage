@@ -122,10 +122,10 @@ app signing key).
 
 These must be answered before any release, testing included:
 
-- **Privacy policy**: a public URL. Komora collects nothing, so it can be short. Say that the
-  items, photos and locations stay on the phone, the app has no account and no network access,
-  the camera is used only to take photos of items, and Android may include the app's data in the
-  user's own device backup.
+- **Privacy policy**: a public URL. The text is in [store/privacy-policy.md](store/privacy-policy.md),
+  in English, Ukrainian and German. Once it is on `main`, its GitHub page
+  (`https://github.com/iceberg-ua/storage/blob/main/docs/store/privacy-policy.md`) is a public URL
+  Play accepts. Keep the file at that path, or update the URL in Play Console when it moves.
 - **Ads**: no ads.
 - **App access**: all functionality is available without special access (no login).
 - **Content rating**: the questionnaire. The category is *Utility, Productivity, Communication, or
@@ -148,7 +148,7 @@ These must be answered before any release, testing included:
 | Feature graphic | 1024 × 500 PNG or JPEG, no transparency |
 | Phone screenshots | 2–8, 16:9 or 9:16, each side 320–3840 px |
 
-The listing can be translated per language (English, Ukrainian, German), like the app.
+The text, in English, Ukrainian and German, is in [store/listing.md](store/listing.md).
 The 512 px icon can be made from `Resources/AppIcon/appicon.svg` with `appiconfg.svg` on top, on
 the `#0F6E6E` background the csproj gives it.
 
