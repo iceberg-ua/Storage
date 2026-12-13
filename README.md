@@ -77,6 +77,8 @@ dotnet build src/Storage.App/Storage.App.csproj -t:Run -f net11.0-ios
 dotnet test tests/Storage.Tests/Storage.Tests.csproj
 ```
 
+To build a signed release for Google Play, see [docs/publishing.md](docs/publishing.md).
+
 The app also declares `net11.0-maccatalyst`, and `net11.0-windows10.0.19041.0` when building on Windows.
 
 ### Installing on a phone
