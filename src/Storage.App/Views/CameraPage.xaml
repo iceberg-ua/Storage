@@ -217,7 +217,10 @@
                                                 StrokeShape="Ellipse"
                                                 BackgroundColor="{StaticResource Primary}"
                                                 IsVisible="{Binding IsPrimary}">
-                                            <controls:Icon Glyph="{x:Static controls:Icons.Heart}" Size="13" IsFilled="True" Color="White" Margin="0,1,0,0" />
+                                            <!-- The heart's outline is centred 1.07 grid units below the grid's
+                                                 middle, so it is lifted by that much at 17/24 to sit in the
+                                                 middle of the circle. -->
+                                            <controls:Icon Glyph="{x:Static controls:Icons.Heart}" Size="17" IsFilled="True" Color="White" TranslationY="-0.75" />
                                         </Border>
                                     </Grid>
                                 </DataTemplate>
