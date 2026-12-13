@@ -12,12 +12,12 @@ What is in scope and what is not is in [PROJECT.md](PROJECT.md). The roadmap and
 
 ## Tech Stack
 
-- **.NET MAUI 10** - Cross-platform mobile framework (Android-first, iOS second)
+- **.NET MAUI 11** - Cross-platform mobile framework (Android-first, iOS second)
 - **SQLite + EF Core** - Local database for offline-first storage
 - **CommunityToolkit.Mvvm** - Source-generated observable properties and commands for the view models
 - **CommunityToolkit.Maui.Camera** - In-app camera. This is the only MAUI toolkit package referenced; the main `CommunityToolkit.Maui` package is not used
 - **ML.NET / ONNX Runtime** - On-device AI for image recognition (post-MVP, not referenced yet)
-- **C# 14** - The .NET 10 default (records, pattern matching, file-scoped namespaces)
+- **C# 15** - The .NET 11 default (records, pattern matching, file-scoped namespaces)
 
 ## Architecture
 
@@ -51,7 +51,7 @@ work on an iOS build until that is done.
 
 ### Prerequisites
 
-- .NET 10 SDK
+- .NET 11 SDK
 - The MAUI workload (`dotnet workload install maui`)
 - Visual Studio 2026, JetBrains Rider, or VS Code with the C# Dev Kit and .NET MAUI extensions
 - Android SDK (for Android development)
@@ -68,16 +68,16 @@ cd Storage
 dotnet restore
 
 # Run on Android (Debug)
-dotnet build src/Storage.App/Storage.App.csproj -t:Run -f net10.0-android
+dotnet build src/Storage.App/Storage.App.csproj -t:Run -f net11.0-android
 
 # Run on iOS (macOS only)
-dotnet build src/Storage.App/Storage.App.csproj -t:Run -f net10.0-ios
+dotnet build src/Storage.App/Storage.App.csproj -t:Run -f net11.0-ios
 
 # Run the tests
 dotnet test tests/Storage.Tests/Storage.Tests.csproj
 ```
 
-The app also declares `net10.0-maccatalyst`, and `net10.0-windows10.0.19041.0` when building on Windows.
+The app also declares `net11.0-maccatalyst`, and `net11.0-windows10.0.19041.0` when building on Windows.
 
 ### Installing on a phone
 
@@ -86,21 +86,13 @@ tap lags. To try the app on a phone, install a Release build instead. `install -
 the app's data, since Debug and Release are signed with the same debug key:
 
 ```bash
-dotnet publish src/Storage.App/Storage.App.csproj -f net10.0-android -c Release -p:AndroidPackageFormat=apk
-adb install -r src/Storage.App/bin/Release/net10.0-android/publish/com.companyname.storage.app-Signed.apk
+dotnet publish src/Storage.App/Storage.App.csproj -f net11.0-android -c Release -p:AndroidPackageFormat=apk
+adb install -r src/Storage.App/bin/Release/net11.0-android/publish/com.companyname.storage.app-Signed.apk
 ```
 
 After changing only a translation (`AppResources.<lang>.resx`), run
-`dotnet build src/Storage.App/Storage.App.csproj -f net10.0-android -c Release --no-incremental`
+`dotnet build src/Storage.App/Storage.App.csproj -f net11.0-android -c Release --no-incremental`
 before publishing: an incremental Release build can keep the old text in the APK.
-
-### A note on the pinned MAUI version
-
-`Storage.App.csproj` pins `<MauiVersion>10.0.60</MauiVersion>`. The camera package needs
-Microsoft.Maui.Controls 10.0.60 or newer, while the newest MAUI workload manifest still
-pins 10.0.20 — without the pin, the restore fails with `NU1605`. MAUI 10.0.x services
-through NuGet ahead of the workload manifest, so this is the supported way to consume it
-rather than a workaround. The csproj comment on the property has the full explanation.
 
 ## Project Structure
 

@@ -34,8 +34,11 @@ public class MainActivity : MauiAppCompatActivity
 
 	private sealed class SystemBarsListener : Java.Lang.Object, IOnApplyWindowInsetsListener
 	{
-		public WindowInsetsCompat OnApplyWindowInsets(Android.Views.View view, WindowInsetsCompat insets)
+		public WindowInsetsCompat? OnApplyWindowInsets(Android.Views.View? view, WindowInsetsCompat? insets)
 		{
+			if (view is null || insets is null)
+				return insets;
+
 			if (insets.GetInsets(WindowInsetsCompat.Type.SystemBars() | WindowInsetsCompat.Type.DisplayCutout()) is { } bars)
 			{
 				var density = view.Resources?.DisplayMetrics?.Density ?? 1f;
@@ -63,11 +66,7 @@ public class MainActivity : MauiAppCompatActivity
 	private void ApplyLanguage()
 	{
 		var configuration = Resources?.Configuration;
-		var locale = OperatingSystem.IsAndroidVersionAtLeast(24)
-			? configuration?.Locales.GetFirstMatch(Supported) ?? configuration?.Locales.Get(0)
-#pragma warning disable CA1422 // Configuration.Locale is the only way below Android 7.
-			: configuration?.Locale;
-#pragma warning restore CA1422
+		var locale = configuration?.Locales.GetFirstMatch(Supported) ?? configuration?.Locales.Get(0);
 		if (locale?.ToLanguageTag() is not { Length: > 0 } tag)
 			return;
 
