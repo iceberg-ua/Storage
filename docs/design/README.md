@@ -196,6 +196,8 @@ code and delete the line. An open question (rather than a decided difference) be
 
 **Snap** (`snap.html`)
 - No flash toggle.
+- Tapping the shutter dims the preview for a moment and presses the button in, which the
+  still mockup does not show.
 - Taking a single photo for a form (not drawn) uses the same dark panel, with Gallery, the
   shutter and Cancel.
 
