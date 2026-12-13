@@ -48,6 +48,10 @@
         <Grid x:Name="LiveLayer" IsVisible="False" RowDefinitions="*,Auto">
             <camera:CameraView x:Name="Camera" />
 
+            <!-- Dims the preview for a moment when the shutter is tapped, so the tap shows
+                 before the photo comes back. -->
+            <BoxView x:Name="ShutterFlash" Color="Black" Opacity="0" InputTransparent="True" />
+
             <!-- Where to aim: four corners around the middle of the preview. A dark copy,
                  wider, underneath the white one: on a bright wall or a sheet of paper the
                  white alone disappeared; the dark edge keeps it readable on any scene.
@@ -189,7 +193,12 @@
                                                     <Setter Property="StrokeThickness" Value="2" />
                                                 </DataTrigger>
                                             </Border.Triggers>
-                                            <Image Source="{Binding FileName, Converter={StaticResource ThumbnailSourceConverter}}" Aspect="AspectFill" />
+                                            <!-- The capture until the photo is written, then
+                                                 the saved thumbnail drawn over it. -->
+                                            <Grid>
+                                                <Image Source="{Binding Preview}" Aspect="AspectFill" />
+                                                <Image Source="{Binding FileName, Converter={StaticResource ThumbnailSourceConverter}}" Aspect="AspectFill" />
+                                            </Grid>
                                         </Border>
                                         <Border WidthRequest="20"
                                                 HeightRequest="20"

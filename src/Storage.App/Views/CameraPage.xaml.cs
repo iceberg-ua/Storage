@@ -29,6 +29,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     private static readonly TimeSpan HandlerWaitTimeout = TimeSpan.FromSeconds(5);
 
     private readonly IPhotoService _photoService;
+    private readonly IImageCompressor _compressor;
     private readonly ILocationRepository _locationRepository;
     private readonly PlacePicker _placePicker;
 
@@ -41,8 +42,22 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     private int? _snapLocationId;
     private bool _isPicking;
 
-    // The strip, rebuilt from _snapPhotos so each thumbnail can say which one it is.
+    // The strip, rebuilt from _snapPhotos and _pendingShots so each thumbnail can say
+    // which one it is.
     private readonly ObservableCollection<SnapThumb> _strip = [];
+
+    // Shots the camera has returned but that are still being compressed and written:
+    // shown in the strip from a small preview of the capture, so the strip answers the
+    // shutter at once instead of after the save (measured at 250–450 ms on a Pixel 8).
+    private readonly List<PendingShot> _pendingShots = [];
+
+    // A shot's preview, kept for the one strip rebuild that swaps it for its saved file,
+    // so its thumbnail does not go blank while the file's one loads.
+    private readonly Dictionary<string, ImageSource> _handoverPreviews = [];
+
+    // Longest edge of a strip preview: the 52-unit slot at about 3 pixels a unit. The raw
+    // capture would decode whole, 48 MB a shot on a Pixel 8, every time the strip rebuilds.
+    private const int PreviewEdgePixels = 160;
 
     // Photos still being written (a shot or a gallery pick being compressed). Next and
     // Cancel wait for them, so none lands after the page has handed its photos over or
@@ -69,11 +84,12 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     private bool _previewRunning;
     private bool _isClosing;
 
-    public CameraPage(IPhotoService photoService, ILocationRepository locationRepository, PlacePicker placePicker)
+    public CameraPage(IPhotoService photoService, IImageCompressor compressor, ILocationRepository locationRepository, PlacePicker placePicker)
     {
         InitializeComponent();
 
         _photoService = photoService;
+        _compressor = compressor;
         _locationRepository = locationRepository;
         _placePicker = placePicker;
         BindableLayout.SetItemsSource(SnapStrip, _strip);
@@ -346,6 +362,10 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             return;
         }
 
+        // The capture itself takes 300–400 ms, so answer the tap now rather than leave the
+        // screen still until the photo comes back.
+        PlayShutterFeedback((VisualElement)sender!);
+
         try
         {
             await Camera.CaptureImage(CancellationToken.None);
@@ -382,6 +402,21 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         }
 
         Dispatcher.Dispatch(ShowReview);
+    }
+
+    // A quick dim of the preview, like a shutter closing, and the button pressing in.
+    private void PlayShutterFeedback(VisualElement shutter)
+    {
+        // A new fade replaces one still running, so quick taps each get their own.
+        ShutterFlash.Opacity = 0.6;
+        _ = ShutterFlash.FadeToAsync(0, 220, Easing.CubicOut);
+        _ = PressAsync(shutter);
+
+        static async Task PressAsync(VisualElement shutter)
+        {
+            await shutter.ScaleToAsync(0.9, 60, Easing.CubicOut);
+            await shutter.ScaleToAsync(1, 140, Easing.CubicOut);
+        }
     }
 
     private void OnMediaCaptureFailed(object? sender, MediaCaptureFailedEventArgs e)
@@ -568,33 +603,63 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         }
     }
 
-    private async Task KeepSnapAsync(byte[]? bytes)
+    // The strip preview first, then the save: run side by side they share the CPU and
+    // the preview loses most of its head start.
+    private async Task KeepSnapAsync(byte[] bytes)
     {
-        if (bytes is null)
-            return;
+        var shot = new PendingShot();
+        _pendingShots.Add(shot);
 
         try
         {
-            using var stream = new MemoryStream(bytes);
-            await KeepAsync(await _photoService.SaveAsync(stream));
+            shot.Preview = await MakePreviewAsync(bytes);
+            RefreshStrip();
+
+            using var saveSource = new MemoryStream(bytes);
+            var fileName = await _photoService.SaveAsync(saveSource);
+            _pendingShots.Remove(shot);
+            await KeepAsync(fileName, shot.Preview);
         }
         catch (Exception ex)
         {
+            _pendingShots.Remove(shot);
+            RefreshStrip();
             await DisplayAlertAsync(AppResources.Camera_CouldNotSave, $"{AppResources.Camera_TryTakingAgain}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
+        }
+    }
+
+    // Null when it fails: the slot then stays empty until the saved thumbnail arrives.
+    private async Task<ImageSource?> MakePreviewAsync(byte[] bytes)
+    {
+        try
+        {
+            using var source = new MemoryStream(bytes);
+            using var small = await _compressor.CompressAsync(source, PreviewEdgePixels, PhotoService.ThumbnailQuality);
+            var preview = new byte[small.Length];
+            small.ReadExactly(preview);
+            return ImageSource.FromStream(() => new MemoryStream(preview));
+        }
+        catch (Exception)
+        {
+            return null;
         }
     }
 
     // A file written after Discard is nobody's, so it goes; otherwise it joins the strip,
     // including one that finishes while Next is waiting for it.
-    private async Task KeepAsync(string fileName)
+    private async Task KeepAsync(string fileName, ImageSource? preview = null)
     {
         if (_isDiscarding)
         {
+            RefreshStrip();
             await _photoService.DeleteAsync(fileName);
             return;
         }
 
         _snapPhotos.Add(fileName);
+        if (preview is not null)
+            _handoverPreviews[fileName] = preview;
+
         RefreshStrip();
     }
 
@@ -615,15 +680,34 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     private void RefreshStrip()
     {
         _strip.Clear();
-        for (var i = 0; i < _snapPhotos.Count; i++)
-            _strip.Add(new SnapThumb(_snapPhotos[i], Loc.Format(i == 0 ? AppResources.Camera_ThumbMain : AppResources.Camera_Thumb, i + 1, _snapPhotos.Count), IsPrimary: i == 0));
+        var total = ShownPhotoCount;
 
+        // Saved first, then the ones still being written, in the order they were taken.
+        foreach (var fileName in _snapPhotos)
+            Add(fileName, _handoverPreviews.GetValueOrDefault(fileName));
+        foreach (var shot in _pendingShots)
+            Add(null, shot.Preview);
+
+        // Only needed for the rebuild that swapped them in; the file's own thumbnail has
+        // loaded by the next one.
+        _handoverPreviews.Clear();
         UpdateSnapCount();
+
+        void Add(string? fileName, ImageSource? preview)
+        {
+            var i = _strip.Count;
+            _strip.Add(new SnapThumb(fileName, preview,
+                Loc.Format(i == 0 ? AppResources.Camera_ThumbMain : AppResources.Camera_Thumb, i + 1, total),
+                IsPrimary: i == 0));
+        }
     }
+
+    // What the strip shows: saved photos and those still being written.
+    private int ShownPhotoCount => _snapPhotos.Count + _pendingShots.Count;
 
     private void UpdateSnapCount()
     {
-        var count = _snapPhotos.Count;
+        var count = ShownPhotoCount;
         SnapCountLabel.Text = count == 0 ? string.Empty : Loc.Format(AppResources.Camera_PhotoCount, count, AddItemViewModel.MaxPhotosPerItem);
         SemanticProperties.SetDescription(NextButton, count == 0
             ? AppResources.Camera_NextNoPhoto
@@ -744,5 +828,14 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     }
 }
 
+/// <summary>A shot between the camera and its saved file.</summary>
+internal sealed class PendingShot
+{
+    /// <summary>A small copy of the capture for the strip; null until it is made.</summary>
+    public ImageSource? Preview { get; set; }
+}
+
 /// <summary>One thumbnail in the Snap strip, with what a screen reader says for it.</summary>
-public sealed record SnapThumb(string FileName, string Description, bool IsPrimary);
+/// <remarks>FileName is null while the shot is still being written; Preview, a small copy
+/// of the capture, shows until (and while) the saved file's thumbnail loads.</remarks>
+public sealed record SnapThumb(string? FileName, ImageSource? Preview, string Description, bool IsPrimary);

@@ -25,6 +25,13 @@ public class Icon : ContentView
         VerticalOptions = LayoutOptions.Start
     };
 
+    // Where the glyph's own outline starts on the 24-unit grid. MAUI 11 draws a filled
+    // path with no stroke from the corner of its outline rather than from the grid's 0,0,
+    // which pushed the main-photo heart up and left in its small circle, so a filled
+    // glyph is moved back by this much, scaled. Outlined glyphs were measured on a
+    // Pixel 8 and still draw from 0,0, so they are left alone.
+    private PointF _glyphOrigin;
+
     private static readonly PathGeometryConverter Converter = new();
 
     public static readonly BindableProperty GlyphProperty = BindableProperty.Create(
@@ -42,7 +49,12 @@ public class Icon : ContentView
 
     /// <summary>Filled instead of outlined: the ⋯ dots, the main photo's heart.</summary>
     public static readonly BindableProperty IsFilledProperty = BindableProperty.Create(
-        nameof(IsFilled), typeof(bool), typeof(Icon), false, propertyChanged: (b, _, _) => ((Icon)b).UpdatePaint());
+        nameof(IsFilled), typeof(bool), typeof(Icon), false, propertyChanged: (b, _, _) =>
+        {
+            var icon = (Icon)b;
+            icon.UpdatePaint();
+            icon.UpdateScale();
+        });
 
     public Icon()
     {
@@ -85,8 +97,12 @@ public class Icon : ContentView
         set => SetValue(IsFilledProperty, value);
     }
 
-    private void UpdateGeometry() =>
+    private void UpdateGeometry()
+    {
         _path.Data = string.IsNullOrEmpty(Glyph) ? null : (Geometry?)Converter.ConvertFromInvariantString(Glyph);
+        _glyphOrigin = string.IsNullOrEmpty(Glyph) ? PointF.Zero : PathBuilder.Build(Glyph).GetBoundsByFlattening().Location;
+        UpdateScale();
+    }
 
     private void UpdateScale()
     {
@@ -96,6 +112,8 @@ public class Icon : ContentView
         _path.WidthRequest = Size;
         _path.HeightRequest = Size;
         _path.RenderTransform = new ScaleTransform(scale, scale);
+        _path.TranslationX = IsFilled ? _glyphOrigin.X * scale : 0;
+        _path.TranslationY = IsFilled ? _glyphOrigin.Y * scale : 0;
         _path.StrokeThickness = IsFilled ? 0 : Weight * scale;
     }
 
