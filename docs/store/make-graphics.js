@@ -19,7 +19,7 @@ const langs = ['en', 'uk', 'de'];
 const names = { en: 'Komora', uk: 'Комора', de: 'Komora' };
 const taglines = {
   en: ['Snap.', 'Store.', 'Find.'],
-  uk: ['Знімайте.', 'Розкладайте.', 'Знаходьте.'],
+  uk: ['Фотографуй.', 'Розкладай.', 'Знаходь.'],
   de: ['Fotografieren.', 'Einräumen.', 'Wiederfinden.'],
 };
 
