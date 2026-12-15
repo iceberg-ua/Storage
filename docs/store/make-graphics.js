@@ -18,9 +18,9 @@ const teal = '#0F6E6E', canvas = '#F6F4EF', ink = '#1C1B19', soft = '#DCEDEA';
 const langs = ['en', 'uk', 'de'];
 const names = { en: 'Komora', uk: 'Комора', de: 'Komora' };
 const taglines = {
-  en: ['Snap.', 'Store.', 'Find.'],
+  en: ['Snap.', 'Organise.', 'Find.'],
   uk: ['Фотографуй.', 'Організовуй.', 'Знаходь.'],
-  de: ['Fotografieren.', 'Einräumen.', 'Wiederfinden.'],
+  de: ['Fotografieren.', 'Organisieren.', 'Wiederfinden.'],
 };
 
 // Inlined: a page set from a string may not read file:// URLs.
