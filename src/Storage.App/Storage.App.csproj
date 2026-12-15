@@ -29,7 +29,9 @@
 		<!-- App Identifier -->
 		<ApplicationId>com.vmdev.komora</ApplicationId>
 
-		<!-- Versions -->
+		<!-- Versions. ApplicationVersion is Android's versionCode: Play refuses an upload whose
+		     number it has had before, so raise it by one for every build sent to Play, and
+		     ApplicationDisplayVersion (versionName, what the store shows) when it is a release. -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 
@@ -41,6 +43,20 @@
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+	</PropertyGroup>
+
+	<!-- Release signing for Google Play (docs/publishing.md). The upload keystore and its
+	     password never enter the repo: the build takes the keystore's path from KOMORA_KEYSTORE
+	     and the password from KOMORA_KEYSTORE_PASSWORD, both set on the machine that builds.
+	     Without KOMORA_KEYSTORE a Release build is signed with the debug key, which is fine
+	     for trying it on a phone but which Play refuses. A Release build makes both an .aab,
+	     the file Play takes, and an .apk to install on a phone for testing. -->
+	<PropertyGroup Condition="'$(Configuration)' == 'Release' and $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' and '$(KOMORA_KEYSTORE)' != ''">
+		<AndroidKeyStore>true</AndroidKeyStore>
+		<AndroidSigningKeyStore>$(KOMORA_KEYSTORE)</AndroidSigningKeyStore>
+		<AndroidSigningKeyAlias>komora-upload</AndroidSigningKeyAlias>
+		<AndroidSigningStorePass>env:KOMORA_KEYSTORE_PASSWORD</AndroidSigningStorePass>
+		<AndroidSigningKeyPass>env:KOMORA_KEYSTORE_PASSWORD</AndroidSigningKeyPass>
 	</PropertyGroup>
 
 	<ItemGroup>

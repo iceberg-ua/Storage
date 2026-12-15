@@ -416,3 +416,7 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Android signing keys: the upload keystore stays off the repo (docs/publishing.md)
+*.keystore
+*.jks
