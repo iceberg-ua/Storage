@@ -18,9 +18,9 @@ const teal = '#0F6E6E', canvas = '#F6F4EF', ink = '#1C1B19', soft = '#DCEDEA';
 const langs = ['en', 'uk', 'de'];
 const names = { en: 'Komora', uk: 'Комора', de: 'Komora' };
 const taglines = {
-  en: 'Photograph your things. Put them in places. Find them again.',
-  uk: 'Фотографуйте речі. Розкладайте по місцях. Знаходьте знову.',
-  de: 'Sachen fotografieren. An ihren Ort legen. Wiederfinden.',
+  en: ['Snap.', 'Store.', 'Find.'],
+  uk: ['Знімайте.', 'Розкладайте.', 'Знаходьте.'],
+  de: ['Fotografieren.', 'Einräumen.', 'Wiederfinden.'],
 };
 
 // Inlined: a page set from a string may not read file:// URLs.
@@ -57,7 +57,7 @@ function feature(lang) {
     <div style="width:240px;height:240px;flex:none">${mark}</div>
     <div style="color:#fff">
       <div style="font-size:96px;font-weight:800;letter-spacing:-2px;line-height:1">${names[lang]}</div>
-      <div style="font-size:30px;font-weight:700;line-height:1.3;margin-top:24px;color:${soft};max-width:520px">${taglines[lang]}</div>
+      <div style="font-size:34px;font-weight:700;line-height:1.25;margin-top:20px;color:${soft}">${taglines[lang].join('<br>')}</div>
     </div></div>`;
 }
 
