@@ -149,8 +149,33 @@ These must be answered before any release, testing included:
 | Phone screenshots | 2–8, 16:9 or 9:16, each side 320–3840 px |
 
 The text, in English, Ukrainian and German, is in [store/listing.md](store/listing.md).
-The 512 px icon can be made from `Resources/AppIcon/appicon.svg` with `appiconfg.svg` on top, on
-the `#0F6E6E` background the csproj gives it.
+
+### Graphics
+
+`docs/store/make-graphics.js` makes them all into `docs/store/graphics/`, from the app's own
+icon and fonts, so they change with the app:
+
+- `icon-512.png`: the store icon, the launcher icon's mark and ring on its teal, full square
+  (Play rounds the corners itself)
+- `feature-en.png`, `feature-uk.png`, `feature-de.png`: the 1024 × 500 feature graphic per language
+- `screenshots/<lang>/…`: each phone screenshot framed at 1080 × 1920 under a caption
+
+Screenshots come from the app itself, not the mockups: Play wants the app as it is, and the
+mockups have grey stand-ins for photos. To make them:
+
+1. Fill the app with real things and real photos, a few locations deep (the mockups' Garage,
+   Shelf 2, Winter tyres are a good model). For the Ukrainian and German sets, switch the app's
+   language (Settings › Apps › Komora › Language) and name things in that language.
+2. Take each screen on the phone (power + volume down), or from the laptop:
+   `adb exec-out screencap -p > 1-home.png`. Any phone size works.
+3. Save them as `docs/store/screenshots/<lang>/<n>-<name>.png`: `<n>` orders them in the
+   store, and `<name>` picks the caption from `docs/store/captions.json` (`home`, `snap`,
+   `location`, `item`, `find`, `tags`, `dark`). Add a name there for a new screen.
+4. Run `node docs/store/make-graphics.js` from the repo root. It needs Playwright
+   (`npm install playwright`, then `npx playwright install chromium`).
+
+Play takes 2–8 phone screenshots per language; with at least 4 at 1080 px or more, the app can
+also be featured. A language with no screenshots of its own shows the default language's.
 
 ## What the build already does for Play
 

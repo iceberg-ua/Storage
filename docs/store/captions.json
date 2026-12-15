@@ -1,0 +1,9 @@
+{
+  "home":     { "en": "Everything you own, and where it is", "uk": "Усе, що у вас є, і де воно лежить", "de": "Alles, was du hast, und wo es liegt" },
+  "snap":     { "en": "Take a photo, and it becomes an item", "uk": "Сфотографуйте, і річ уже в Коморі",  "de": "Ein Foto, und schon ist es erfasst" },
+  "location": { "en": "Places inside places",                "uk": "Місця в місцях",                     "de": "Orte in Orten" },
+  "item":     { "en": "Photos, tags and how many",           "uk": "Фото, теги й кількість",             "de": "Fotos, Tags und Anzahl" },
+  "find":     { "en": "Find it again in seconds",            "uk": "Знайдіть за кілька секунд",          "de": "In Sekunden wiedergefunden" },
+  "tags":     { "en": "Tags in colours of their own",        "uk": "Теги з власними кольорами",          "de": "Tags in eigenen Farben" },
+  "dark":     { "en": "Offline. No account. No ads.",        "uk": "Без інтернету, акаунтів і реклами",  "de": "Offline. Kein Konto. Keine Werbung." }
+}
