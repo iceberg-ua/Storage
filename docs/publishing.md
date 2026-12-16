@@ -125,10 +125,11 @@ app signing key).
 
 These must be answered before any release, testing included:
 
-- **Privacy policy**: a public URL. The text is in [store/privacy-policy.md](store/privacy-policy.md),
-  in English, Ukrainian and German. Once it is on `main`, its GitHub page
-  (`https://github.com/iceberg-ua/storage/blob/main/docs/store/privacy-policy.md`) is a public URL
-  Play accepts. Keep the file at that path, or update the URL in Play Console when it moves.
+- **Privacy policy**: a public URL. The page is a Google Site, like TeamBalancer's: a blank
+  page with [store/privacy-policy.html](store/privacy-policy.html) pasted in through Insert ›
+  Embed › Embed code, published for anyone on the web. It is in English, Ukrainian and German.
+  [store/privacy-policy.md](store/privacy-policy.md) has the same text for reading on GitHub:
+  change both together, and paste the HTML into the site again.
 - **Ads**: no ads.
 - **App access**: all functionality is available without special access (no login).
 - **Content rating**: the questionnaire. The category is *Utility, Productivity, Communication, or

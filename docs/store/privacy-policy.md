@@ -1,6 +1,8 @@
 # Komora privacy policy
 
-*Effective 13 December 2026*
+<!-- The same text as privacy-policy.html, the page on Google Sites: change both together. -->
+
+*Effective 16 December 2026*
 
 Komora is an app for keeping track of your belongings: you photograph items, give them names,
 descriptions and tags, and put them in locations. This policy says what happens to that
@@ -56,15 +58,14 @@ first.
 
 ## Contact
 
-Questions about this policy: open an issue at
-<https://github.com/iceberg-ua/storage/issues>, or write to the contact email on Komora's
-Google Play page.
+Komora is published by V.M.Dev. Questions about this policy: write to
+<vmdev.apps@gmail.com>.
 
 ---
 
 ## Політика конфіденційності Комори
 
-*Чинна з 13 грудня 2026 року*
+*Чинна з 16 грудня 2026 року*
 
 Комора — застосунок для обліку ваших речей: ви фотографуєте речі, даєте їм назви, описи й теги та
 розкладаєте по місцях. Ця політика пояснює, що відбувається з цією інформацією. Коротко: через
@@ -94,15 +95,14 @@ Google, Android може додати туди дані Комори, як і і
 
 **Зміни.** Якщо політика зміниться, нова версія з новою датою з'явиться за цією адресою.
 
-**Контакти.** Питання щодо цієї політики: створіть issue на
-<https://github.com/iceberg-ua/storage/issues> або напишіть на контактну пошту зі сторінки
-Комори в Google Play.
+**Контакти.** Розробник Комори — V.M.Dev. Питання щодо цієї політики надсилайте на
+<vmdev.apps@gmail.com>.
 
 ---
 
 ## Datenschutzerklärung von Komora
 
-*Gültig ab 13. Dezember 2026*
+*Gültig ab 16. Dezember 2026*
 
 Komora ist eine App, mit der du den Überblick über deine Sachen behältst: Du fotografierst
 Gegenstände, gibst ihnen Namen, Beschreibungen und Tags und legst sie an Orte. Diese Erklärung sagt,
@@ -136,6 +136,5 @@ deines Handys ausschalten.
 **Änderungen.** Ändert sich diese Erklärung, erscheint die neue Fassung mit neuem Datum unter
 dieser Adresse.
 
-**Kontakt.** Fragen zu dieser Erklärung: Eröffne ein Issue auf
-<https://github.com/iceberg-ua/storage/issues> oder schreib an die Kontakt-E-Mail auf der
-Google-Play-Seite von Komora.
+**Kontakt.** Komora wird von V.M.Dev veröffentlicht. Fragen zu dieser Erklärung bitte an
+<vmdev.apps@gmail.com>.
