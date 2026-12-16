@@ -30,7 +30,11 @@ const url = f => dataUrl(path.join(fonts, f), 'font/ttf');
 const fontCss = [['Regular', 400], ['Bold', 700], ['ExtraBold', 800]].map(([w, n]) => `
   @font-face { font-family: Jakarta; font-weight: ${n}; src: url(${url(`PlusJakartaSans-${w}.ttf`)}); }
   @font-face { font-family: Manrope; font-weight: ${n}; src: url(${url(`Manrope-${w}.ttf`)}); }`).join('');
-const base = `<style>${fontCss}
+// The feature graphic's own font, for Latin and Cyrillic alike: Comfortaa, a variable font
+// (300–700), kept beside this script with its licence.
+const featureFontCss = `
+  @font-face { font-family: Comfortaa; font-weight: 300 700; src: url(${dataUrl(path.join(store, 'fonts', 'Comfortaa.ttf'), 'font/ttf')}); }`;
+const base = `<style>${fontCss}${featureFontCss}
   * { margin: 0; box-sizing: border-box; }
   body { font-family: Jakarta, Manrope, sans-serif; overflow: hidden; }</style>`;
 
@@ -53,11 +57,11 @@ function icon() {
 }
 
 function feature(lang) {
-  return `<div style="width:1024px;height:500px;background:${teal};display:flex;align-items:center;padding:0 96px;gap:64px">
+  return `<div style="width:1024px;height:500px;background:${teal};display:flex;align-items:center;padding:0 96px;gap:64px;font-family:Comfortaa">
     <div style="width:240px;height:240px;flex:none">${mark}</div>
     <div style="color:#fff">
-      <div style="font-size:96px;font-weight:800;letter-spacing:-2px;line-height:1">${names[lang]}</div>
-      <div style="font-size:34px;font-weight:700;line-height:1.25;margin-top:20px;color:${soft}">${taglines[lang].join('<br>')}</div>
+      <div style="font-size:96px;font-weight:700;letter-spacing:-1px;line-height:1">${names[lang]}</div>
+      <div style="font-size:34px;font-weight:600;line-height:1.3;margin-top:22px;color:${soft}">${taglines[lang].join('<br>')}</div>
     </div></div>`;
 }
 

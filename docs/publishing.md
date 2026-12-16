@@ -156,7 +156,8 @@ The text, in English, Ukrainian and German, is in [store/listing.md](store/listi
 ### Graphics
 
 `docs/store/make-graphics.js` makes them all into `docs/store/graphics/`, from the app's own
-icon and fonts, so they change with the app:
+icon, so they change with the app. The feature graphic is set in Comfortaa
+(`docs/store/fonts/`), the screenshot captions in the app's own fonts:
 
 - `icon-512.png`: the store icon, the launcher icon's mark and ring on its teal, full square
   (Play rounds the corners itself)
