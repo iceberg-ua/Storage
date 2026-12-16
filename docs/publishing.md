@@ -115,6 +115,9 @@ organisation account does not have this rule. Start the closed test early: it is
    14 days.
 3. Dashboard › Apply for production. Then Production › Create new release.
 
+Each release asks for release notes: they are in [store/release-notes.md](store/release-notes.md),
+with a section per version. Add the next one there before you upload it.
+
 On the first upload Play asks to turn on **Play App Signing**. Accept the default (Google makes the
 app signing key).
 
