@@ -40,17 +40,17 @@ EVERYTHING STAYS ON YOUR PHONE
 • No internet: the app has no permission to use the network
 • No ads, no tracking, no analytics
 
-PHOTOS FIRST
+SNAP
 • Tap the camera button, take a few shots, and they become a new item
 • Up to ten photos per item, one of them the cover
 • Or pick photos from your gallery
 
-PLACES INSIDE PLACES
+ORGANISE
 • Nest locations as deep as you like: House › Garage › Shelf 2 › Red box
 • Give a location a photo and a description
 • Move items and whole locations when you reorganise
 
-FIND IT AGAIN
+FIND
 • One search box over names, descriptions and tags
 • Narrow it to a location, with everything inside it, or to one or more tags
 • Your recent searches are kept
