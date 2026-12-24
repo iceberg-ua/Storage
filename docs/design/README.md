@@ -29,7 +29,7 @@ a few lead nowhere (`href="#"`), such as "See all" on Home. The font
 | `find-results.html` | `Views/FindPage.xaml`, with a search |
 | `tags.html` | `Views/TagsPage.xaml` |
 | `edit-tag.html` | `Views/EditTagPage.xaml` |
-| `app-icon.html` | `Resources/AppIcon/appicon.svg` (teal), `Resources/AppIcon/appiconfg.svg` (the mark), `Resources/Splash/splash.svg` (the same mark) |
+| `app-icon.html` | `Resources/AppIcon/appicon.svg` (teal), `Resources/AppIcon/appiconfg.svg` (the box), `Resources/AppIcon/appiconmono.svg` (themed icon), `Resources/Splash/splash.svg` (the same box) |
 
 Three screens also have a dark-mode version, to review the dark theme against:
 `home-dark.html`, `location-dark.html` and `item-form-dark.html`. The other screens follow the
@@ -106,29 +106,27 @@ its light screen changes.
 
 ## App icon
 
-The **Tile box**: an organiser box with a lid, its front split into four compartments, one
-of them full (the thing you found). It is the tile grid from the location cards, made into a
-box. One flat shape in one colour: the line under the lid and the three empty compartments
-are cut out, so whatever is behind shows through. That keeps every version the same drawing:
+The **Tile box**: a white organiser box with a lid, its front split into four compartments,
+three of them full and one empty. It is the tile grid from the location cards, made into a box,
+drawn in soft 3D: light from above, amber items set into dark compartments, a shadow under the
+lid and the box.
 
-- **App icon:** white on teal. `appiconfg.svg` is the mark, `appicon.svg` the teal behind it.
-  It is drawn on the 108-unit Android adaptive canvas. A device shows only the central 72
-  units and masks them to a circle, squircle or square; the mockup's previews crop to the same
-  72 units (`viewBox="18 18 72 72"`).
-  - **The box** is at 65% of its drawn size, centred on (54,54), well inside the 66-unit safe
-    circle, so it keeps clear space to every edge.
-  - **The ring** is a white circle just inside the visible edge (radius 34, stroke 2.5, so it
-    reaches 35.25 of 36). A launcher's mask can't be known in advance, so the ring is a
-    circle: on a round launcher it reads as the icon's border, on a squircle or square one as a
-    circle inside the shape. On a white home screen it blends into the background.
-- **Splash screen:** the same mark and ring on the same teal (`splash.svg`), so the app opens
-  on its own icon. Android 12+ shows it in a circle too.
-- **Themed icon (Android 13+):** the same drawing, tinted by the wallpaper. Nothing to draw
-  for it: MAUI's build adds the mark as the adaptive icon's `<monochrome>` layer, and Android
-  uses only its shape.
+- **App icon:** `appiconfg.svg` is the box, `appicon.svg` the lit teal behind it. Both are drawn
+  on the 108-unit Android adaptive canvas. A device shows only the central 72 units and masks
+  them to a circle, squircle or square; the mockup's previews crop to the same 72 units. The box
+  stays inside the 66-unit safe circle, so no mask cuts it.
+- **Depth is gradients only.** No SVG filters (blur, drop shadow): MAUI's build turns the SVGs
+  into PNGs with its own renderer, which may not draw them as a browser does.
+- **Splash screen:** the same box (`splash.svg`, a copy of `appiconfg.svg`; change both together)
+  on flat Primary, as a splash background can only be one colour. Android 12+ shows it in a
+  circle.
+- **Themed icon (Android 13+):** `appiconmono.svg`, the box as one flat shape. Android uses only
+  a drawing's shape and tints it from the wallpaper, so the shaded box would come out as a solid
+  block. Here the dash on the lid, the line under it and the compartments are cut out, and a full
+  compartment has its item inside. The csproj passes it as the icon's `MonochromeFile`.
 
-Sharp corners (radius 2 on the lid, 3 on the box, 1.5 on the compartments, before scaling)
-and a thin lid are deliberate: they keep it a box, not an app-grid symbol.
+The mockup loads the app's own SVG files, so it can't drift from them; only the themed previews
+are drawn in it, as they need a tint.
 
 ## Known differences
 

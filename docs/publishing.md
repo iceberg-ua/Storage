@@ -149,8 +149,8 @@ These must be answered before any release, testing included:
 | Phone screenshots | 2–8, 16:9 or 9:16, each side 320–3840 px |
 
 The text, in English, Ukrainian and German, is in [store/listing.md](store/listing.md).
-The 512 px icon can be made from `Resources/AppIcon/appicon.svg` with `appiconfg.svg` on top, on
-the `#0F6E6E` background the csproj gives it.
+The 512 px icon can be made from `Resources/AppIcon/appicon.svg` with `appiconfg.svg` on top,
+cropped to the central 72 of their 108 units, which is what a launcher shows.
 
 ## What the build already does for Play
 
