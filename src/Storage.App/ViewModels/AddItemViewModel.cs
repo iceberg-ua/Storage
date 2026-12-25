@@ -185,6 +185,10 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
 
         IsEditMode = _itemId != 0;
         PageTitle = IsEditMode ? AppResources.ItemForm_EditTitle : AppResources.Common_NewItem;
+
+        // Shell keeps the query and sends it again whenever a page on top pops, so without
+        // this the camera's photo would come back each time the place picker closes.
+        query.Clear();
     }
 
     /// <summary>The location a new item starts in. Applied on the first load.</summary>
@@ -569,6 +573,11 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
 
     private async Task AddPhotoAsync(string fileName)
     {
+        // Already in the strip. Checked before the limit, which deletes the file it turns
+        // away: here that would be the file of a photo the form still shows.
+        if (Photos.Any(p => string.Equals(p.FileName, fileName, StringComparison.OrdinalIgnoreCase)))
+            return;
+
         if (IsAtPhotoLimit)
         {
             // Every control that leads here is disabled at the limit, so this is the
