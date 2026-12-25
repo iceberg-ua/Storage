@@ -19,8 +19,6 @@ public enum CreateKind
 // location or the new location's parent.
 public partial class CreateViewModel : ObservableObject, IQueryAttributable
 {
-    private bool _isOpened;
-
     public AddItemViewModel Item { get; }
 
     public AddLocationViewModel Location { get; }
@@ -51,27 +49,18 @@ public partial class CreateViewModel : ObservableObject, IQueryAttributable
     // methods, so neither can be pushed into edit mode by a key meant for the page.
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        // Only on the way in. When the camera pops back, Shell sends the route's original
-        // query again along with the photo, so a visit that opened on "kind=location"
-        // would be flipped back to the location form, away from the item form the photo
-        // was taken on.
-        if (!_isOpened &&
-            query.TryGetValue("kind", out var kind) &&
+        if (query.TryGetValue("kind", out var kind) &&
             ParseKind(Convert.ToString(kind)) is CreateKind parsedKind)
         {
             Kind = parsedKind;
         }
 
-        // The Snap flow's photos, also only on the way in: a later pop back from the
-        // camera sends this query again, and would add them a second time.
-        if (!_isOpened &&
-            query.TryGetValue("photos", out var photos) &&
+        // The photos the Snap flow took.
+        if (query.TryGetValue("photos", out var photos) &&
             Convert.ToString(photos) is { Length: > 0 } joined)
         {
             Item.AcceptCapturedPhotos(Uri.UnescapeDataString(joined).Split('|', StringSplitOptions.RemoveEmptyEntries));
         }
-
-        _isOpened = true;
 
         if (query.TryGetValue("locationId", out var locationId) &&
             int.TryParse(Convert.ToString(locationId), out var parsedLocationId))
@@ -90,6 +79,12 @@ public partial class CreateViewModel : ObservableObject, IQueryAttributable
             else
                 Item.AcceptCapturedPhoto(capturedFileName);
         }
+
+        // Each value is meant once, but Shell keeps the query and sends it again whenever a
+        // page on top pops. Left in place, closing the place picker would add the last photo
+        // again, to whichever form is showing by then, and a return from the camera would
+        // switch back to the form the page opened on.
+        query.Clear();
     }
 
     // The two names only. Enum.TryParse would also take a number, and one outside the

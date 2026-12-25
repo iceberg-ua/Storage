@@ -126,6 +126,9 @@ public partial class AddLocationViewModel : ObservableObject, IQueryAttributable
 
         IsEditMode = _locationId != 0;
         PageTitle = IsEditMode ? AppResources.LocationForm_EditTitle : AppResources.Common_NewLocation;
+
+        // Or Shell sends the photo again each time a page on top pops: see AddItemViewModel.
+        query.Clear();
     }
 
     /// <summary>The parent a new location starts under. Applied on the first load.</summary>
