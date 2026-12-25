@@ -49,10 +49,16 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
     /// is then smaller than the total under the location's name, and the words say why.
     /// </summary>
     public string ItemsTitle =>
-        SubPlaces.Any(p => p.Card.ItemCount > 0) ? AppResources.Place_ItemsDirectlyHere : AppResources.Place_Items;
+        SubPlacesHoldItems ? AppResources.Place_ItemsDirectlyHere : AppResources.Place_Items;
 
-    /// <summary>"12 items": what a screen reader says for the "Items" heading and its bare count.</summary>
-    public string ItemsHeading => Loc.Count(AppResources.Count_Items, Items.Count);
+    /// <summary>
+    /// "12 items", or "12 items directly here": what a screen reader says for
+    /// <see cref="ItemsTitle"/> and the bare count beside it.
+    /// </summary>
+    public string ItemsHeading => Loc.Count(
+        SubPlacesHoldItems ? AppResources.Count_ItemsDirectlyHere : AppResources.Count_Items, Items.Count);
+
+    private bool SubPlacesHoldItems => SubPlaces.Any(p => p.Card.ItemCount > 0);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasNoItems))]
@@ -83,6 +89,7 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
     [NotifyPropertyChangedFor(nameof(HasSubPlaces))]
     [NotifyPropertyChangedFor(nameof(SubPlacesHeading))]
     [NotifyPropertyChangedFor(nameof(ItemsTitle))]
+    [NotifyPropertyChangedFor(nameof(ItemsHeading))]
     private ObservableCollection<PlaceTile> _subPlaces = [];
 
     public bool HasSubPlaces => SubPlaces.Count > 0;

@@ -199,6 +199,10 @@
     <value>one: {0} sub-location | other: {0} sub-locations</value>
     <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. The space after {0} is a no-break space, so the number stays with its word.</comment>
   </data>
+  <data name="Count_ItemsDirectlyHere" xml:space="preserve">
+    <value>one: {0} item directly here | other: {0} items directly here</value>
+    <comment>Counted, as Count_LocationsInside. Read by the screen reader for the Place_ItemsDirectlyHere heading, not shown.</comment>
+  </data>
   <data name="Count_LocationsInside" xml:space="preserve">
     <value>one: {0} location inside | other: {0} locations inside</value>
     <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. The space after {0} is a no-break space, so the number stays with its word. Read by the screen reader for the Place_LocationsInside heading, not shown.</comment>
@@ -860,7 +864,7 @@
     <comment>Read by the screen reader, not shown.</comment>
   </data>
   <data name="Find_RemoveLocationFilter" xml:space="preserve">
-    <value>Remove the location filter and search everywhere</value>
+    <value>Remove the location filter {0} and search everywhere</value>
     <comment>Read by the screen reader, not shown.</comment>
   </data>
   <data name="Find_SearchInOneLocation" xml:space="preserve">

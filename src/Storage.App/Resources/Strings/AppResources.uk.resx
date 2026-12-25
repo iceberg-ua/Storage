@@ -159,6 +159,9 @@
   <data name="Count_SubLocations" xml:space="preserve">
     <value>one: {0} вкладене місце | few: {0} вкладені місця | many: {0} вкладених місць</value>
   </data>
+  <data name="Count_ItemsDirectlyHere" xml:space="preserve">
+    <value>one: {0} предмет безпосередньо тут | few: {0} предмети безпосередньо тут | many: {0} предметів безпосередньо тут</value>
+  </data>
   <data name="Count_LocationsInside" xml:space="preserve">
     <value>one: {0} місце всередині | few: {0} місця всередині | many: {0} місць усередині</value>
   </data>
@@ -655,7 +658,7 @@
     <value>Прибрати фільтр тегу {0}</value>
   </data>
   <data name="Find_RemoveLocationFilter" xml:space="preserve">
-    <value>Прибрати фільтр місця й шукати всюди</value>
+    <value>Прибрати фільтр місця «{0}» й шукати всюди</value>
   </data>
   <data name="Find_SearchInOneLocation" xml:space="preserve">
     <value>Шукати лише в одному місці</value>
