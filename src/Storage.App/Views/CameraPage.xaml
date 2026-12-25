@@ -8,16 +8,23 @@
              x:Class="Storage.App.Views.CameraPage"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
-             BackgroundColor="#0E0F0F"
+             BackgroundColor="{StaticResource CameraPanel}"
              Title="{x:Static strings:AppResources.Camera_TakePhoto}">
 
     <ContentPage.Resources>
         <!-- Controls on the camera's dark panel, so they carry their own contrast rather
              than the app's theme-aware colours. -->
         <Style x:Key="OverlayButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
-            <Setter Property="BackgroundColor" Value="#262A29" />
+            <Setter Property="BackgroundColor" Value="{StaticResource CameraControl}" />
             <Setter Property="TextColor" Value="White" />
             <Setter Property="FontSize" Value="16" />
+        </Style>
+
+        <!-- The accent on the dark panel. The page is dark in both themes, so the accent does
+             not follow the theme either: teal with white, as on Next. -->
+        <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+            <Setter Property="TextColor" Value="White" />
         </Style>
 
         <!-- The shutter: a white ring with a white disc inside it. -->
@@ -34,7 +41,7 @@
 
         <!-- Round controls over the preview: black at half strength. -->
         <Style x:Key="PreviewIcon" TargetType="controls:IconButton" BasedOn="{StaticResource BaseIconButton}">
-            <Setter Property="BackgroundColor" Value="#80000000" />
+            <Setter Property="BackgroundColor" Value="{StaticResource CameraScrim}" />
             <Setter Property="TextColor" Value="White" />
             <Setter Property="StrokeShape" Value="RoundRectangle 22" />
             <Setter Property="WidthRequest" Value="44" />
@@ -51,8 +58,7 @@
             <!-- Dims the preview for a moment when the shutter is tapped, so the tap shows
                  before the photo comes back. Hidden, not just see-through, between taps:
                  MAUI 11 on Android does not apply the starting Opacity="0", and the
-                 implicit BoxView style's grey background then covered the preview. The
-                 background is set here for the same reason: Color alone left it grey. -->
+                 box then covered the preview. -->
             <BoxView x:Name="ShutterFlash"
                      IsVisible="False"
                      Opacity="0"
@@ -72,7 +78,7 @@
                   HorizontalOptions="Center"
                   VerticalOptions="Center"
                   Aspect="None"
-                  Stroke="#59000000"
+                  Stroke="{StaticResource CameraGuideEdge}"
                   StrokeThickness="6"
                   StrokeLineCap="Round"
                   InputTransparent="True"
@@ -83,7 +89,7 @@
                   HorizontalOptions="Center"
                   VerticalOptions="Center"
                   Aspect="None"
-                  Stroke="#CCFFFFFF"
+                  Stroke="{StaticResource CameraGuide}"
                   StrokeThickness="3"
                   StrokeLineCap="Round"
                   InputTransparent="True"
@@ -97,12 +103,12 @@
                   ColumnDefinitions="*,Auto,*"
                   HeightRequest="160"
                   Padding="20,0,20,28"
-                  BackgroundColor="#0E0F0F">
+                  BackgroundColor="{StaticResource CameraPanel}">
                 <controls:IconButton Glyph="{x:Static controls:Icons.Photo}"
                                      IconSize="24"
                                      IconWeight="1.8"
                                      Style="{StaticResource BaseIconButton}"
-                                     BackgroundColor="#262A29"
+                                     BackgroundColor="{StaticResource CameraControl}"
                                      TextColor="White"
                                      StrokeShape="RoundRectangle 16"
                                      WidthRequest="56"
@@ -149,7 +155,7 @@
                         Padding="12,0,14,0"
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 20"
-                        BackgroundColor="#80000000"
+                        BackgroundColor="{StaticResource CameraScrim}"
                         SemanticProperties.Hint="{x:Static strings:AppResources.Common_OpensLocationList}">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnPlaceTapped" />
@@ -177,7 +183,7 @@
                   RowDefinitions="Auto,*,Auto"
                   HeightRequest="224"
                   Padding="20,18,20,28"
-                  BackgroundColor="#0E0F0F">
+                  BackgroundColor="{StaticResource CameraPanel}">
                 <!-- What has been taken so far: tap one to drop it. The first is the main
                      photo, marked with the heart as on the form. -->
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
@@ -229,7 +235,7 @@
                     </ScrollView>
                     <Label x:Name="SnapCountLabel"
                            Grid.Column="1"
-                           TextColor="#CCFFFFFF"
+                           TextColor="{StaticResource CameraGuide}"
                            FontFamily="JakartaSemiBold"
                            FontSize="13"
                            VerticalOptions="Center" />
@@ -240,7 +246,7 @@
                                          IconSize="24"
                                          IconWeight="1.8"
                                          Style="{StaticResource BaseIconButton}"
-                                         BackgroundColor="#262A29"
+                                         BackgroundColor="{StaticResource CameraControl}"
                                          TextColor="White"
                                          StrokeShape="RoundRectangle 16"
                                          WidthRequest="56"
@@ -289,6 +295,7 @@
                         Clicked="OnRetakeClicked" />
                 <Button Grid.Column="1"
                         Text="{x:Static strings:AppResources.Camera_UsePhoto}"
+                        Style="{StaticResource AccentButton}"
                         Clicked="OnUsePhotoClicked" />
             </Grid>
         </Grid>
@@ -305,15 +312,18 @@
                    HorizontalTextAlignment="Center" />
             <Button x:Name="GalleryFallbackButton"
                     Text="{x:Static strings:AppResources.Camera_ChooseFromGallery}"
+                    Style="{StaticResource AccentButton}"
                     IsVisible="False"
                     Clicked="OnGalleryClicked" />
             <Button x:Name="SettingsButton"
                     Text="{x:Static strings:AppResources.Camera_OpenSettings}"
+                    Style="{StaticResource AccentButton}"
                     IsVisible="False"
                     Clicked="OnSettingsClicked" />
             <!-- Snap only: a camera that cannot open must not stop a new item. -->
             <Button x:Name="ContinueButton"
                     Text="{x:Static strings:AppResources.Camera_ContinueWithout}"
+                    Style="{StaticResource AccentButton}"
                     IsVisible="False"
                     Clicked="OnNextClicked" />
             <Button Text="{x:Static strings:AppResources.Common_Back}"

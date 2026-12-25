@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapshot — Home, first run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F6E6E}a:hover{color:#084A4A}
+button{font-family:inherit}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F6F4EF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1C1B19">
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-top: 1px solid #ECE8DF; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding-bottom: 10px; box-sizing: border-box">
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #0F6E6E; font-size: 11px; font-weight: 700">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
+    <a href="locations.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5F5B53; font-size: 11px; font-weight: 600">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>Locations</a>
+    <div style="display: flex; justify-content: center">
+      <a href="snap.html" aria-label="Snap a new item" style="width: 64px; height: 64px; margin-top: -30px; border-radius: 32px; border: 4px solid #F6F4EF; box-sizing: border-box; background: #0F6E6E; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(15,110,110,0.35)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+      </a>
+    </div>
+    <a href="tags.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5F5B53; font-size: 11px; font-weight: 600">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg>Tags</a>
+    <a href="find.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5F5B53; font-size: 11px; font-weight: 600">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Find</a>
+  </nav>
+<div style="padding: 28px 20px 0 20px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 600; color: #5F5B53">0 items · 0 locations</span>
+        <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em">Komora</h1>
+      </div>
+    </div>
+    <a href="find.html" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 18px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 2px 10px rgba(28,27,25,0.06); text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6E6E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span style="flex: 1; font-size: 16px; color: #6F6A61">Search items, locations, tags</span>
+    </a>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 700">Locations</h2>
+        <a href="location-form.html" style="font-size: 14px; font-weight: 600; text-decoration: none">+ New location</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FFFFFF; border-radius: 20px">
+        <span style="font-size: 15px; font-weight: 700">No locations yet</span>
+        <span style="font-size: 13px; color: #5F5B53">A location is anywhere you keep things: a garage, a shelf, a box.</span>
+        <a href="location-form.html" style="align-self: flex-start; box-sizing: border-box; height: 54px; padding: 0 20px; border-radius: 27px; border: 1px solid #E4DFD4; background: #FFFFFF; color: #1C1B19; font-size: 16px; font-weight: 700; text-decoration: none; display: flex; align-items: center">Add a location</a>
+      </div>
+    </div>
+  </div></div>
+</body>
+</html>

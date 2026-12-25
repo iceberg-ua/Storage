@@ -28,6 +28,7 @@
     <None Include="..\..\docs\design\tokens.json" Link="design\tokens.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\docs\design\screens\*.html" Link="design\screens\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\src\Storage.App\Resources\Styles\Colors.xaml" Link="design\Colors.xaml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\Storage.App\Views\*.xaml" Link="design\views\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- ResourceTests reads the app's text the same way. -->

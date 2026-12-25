@@ -48,7 +48,7 @@ public class NumericStepper : ContentView
             FontFamily = "JakartaExtraBold",
             FontSize = 18,
             // A floor, not a width: four digits and more still fit.
-            MinimumWidthRequest = 56,
+            MinimumWidthRequest = 44,
             Text = Value.ToString(CultureInfo.InvariantCulture)
         };
         SemanticProperties.SetDescription(_entry, AppResources.Common_Quantity);

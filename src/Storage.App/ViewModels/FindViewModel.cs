@@ -310,7 +310,10 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
                     .OrderBy(t => t.Tag.Name, StringComparer.CurrentCultureIgnoreCase)
                     .ToList();
                 _allTags = tagCounts.Select(t => t.Tag).ToList();
-                BrowseTags = new ObservableCollection<TagRow>(tagCounts.Select(t => new TagRow(t.Tag, t.ItemCount, IsFirst: false)));
+                // Most used first, as on the Tags tab; the sort is stable, so name breaks ties.
+                BrowseTags = new ObservableCollection<TagRow>(tagCounts
+                    .OrderByDescending(t => t.ItemCount)
+                    .Select(t => new TagRow(t.Tag, t.ItemCount, IsFirst: false)));
             }
 
             Recent = RecentRows(PrunedRecent());

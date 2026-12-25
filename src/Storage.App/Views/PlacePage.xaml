@@ -16,7 +16,9 @@
              recognise a thing by sight faster than by its name. Padding gives the gutter,
              since GridItemsLayout spacing would also indent the full-width header. -->
         <DataTemplate x:Key="ItemTile" x:DataType="models:Item">
-            <VerticalStackLayout Padding="6,0,6,14" Spacing="8">
+            <VerticalStackLayout Padding="6,0,6,14"
+                                 Spacing="8"
+                                 SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Common_Open}}">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlaceViewModel}}, Path=OpenItemCommand}"
                                           CommandParameter="{Binding .}" />
@@ -68,9 +70,12 @@
                                            IsVisible="{Binding Tags.Count, Converter={StaticResource CountToBoolConverter}}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="models:Tag">
+                                <!-- Indigo, brown and blue grey nearly vanish on the dark
+                                     page, so there each dot gets a light edge. -->
                                 <Border WidthRequest="8"
                                         HeightRequest="8"
-                                        StrokeThickness="0"
+                                        StrokeThickness="{AppThemeBinding Light=0, Dark=1}"
+                                        Stroke="{AppThemeBinding Light=Transparent, Dark={StaticResource InkMutedDark}}"
                                         StrokeShape="RoundRectangle 4"
                                         BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}"
                                         SemanticProperties.Description="{Binding Name}" />

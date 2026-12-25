@@ -25,6 +25,11 @@ public partial class DesignTokenTests
 
     public static TheoryData<string> DarkTokenNames() => new(Design.Value.ColorsDark.Keys);
 
+    public static TheoryData<string> FixedTokenNames() => new(Design.Value.Fixed.Keys);
+
+    public static TheoryData<string> Views() =>
+        new(Directory.GetFiles(Path.Combine(DesignDir, "views"), "*.xaml").Select(Path.GetFileName)!);
+
     public static TheoryData<string> Screens() =>
         new(Directory.GetFiles(Path.Combine(DesignDir, "screens"), "*.html").Select(Path.GetFileName)!);
 
@@ -42,6 +47,29 @@ public partial class DesignTokenTests
     {
         Assert.True(AppColors.Value.TryGetValue(token, out var actual), $"Colors.xaml has no '{token}'");
         Assert.Equal(Rgb(Design.Value.ColorsDark[token]), Rgb(actual!));
+    }
+
+    // The colours that do not follow the theme: over photos, on tags, on the camera page.
+    [Theory]
+    [MemberData(nameof(FixedTokenNames))]
+    public void AppFixedColourMatchesTheDesign(string token)
+    {
+        Assert.True(AppColors.Value.TryGetValue(token, out var actual), $"Colors.xaml has no '{token}'");
+        Assert.Equal(Rgb(Design.Value.Fixed[token]), Rgb(actual!));
+    }
+
+    // A colour written into a page is one the tests above cannot see. It belongs in
+    // Colors.xaml under a name, and in tokens.json.
+    [Theory]
+    [MemberData(nameof(Views))]
+    public void ViewNamesItsColours(string view)
+    {
+        var literals = HexLiteral().Matches(File.ReadAllText(Path.Combine(DesignDir, "views", view)))
+            .Select(m => m.Value)
+            .Distinct()
+            .ToList();
+
+        Assert.True(literals.Count == 0, $"{view} writes colours directly: {string.Join(", ", literals)}");
     }
 
     // Every light colour says what it becomes in the dark theme, in the design as in the app.
@@ -63,6 +91,7 @@ public partial class DesignTokenTests
         var html = File.ReadAllText(Path.Combine(DesignDir, "screens", screen));
         var listed = Design.Value.Colors.Values
             .Concat(Design.Value.ColorsDark.Values)
+            .Concat(Design.Value.Fixed.Values)
             .Concat(Design.Value.TagPalette)
             .Concat(Design.Value.MockupOnly)
             .Select(Rgb)
@@ -77,15 +106,17 @@ public partial class DesignTokenTests
         Assert.True(unlisted.Count == 0, $"{screen} uses colours not in tokens.json: {string.Join(", ", unlisted)}");
     }
 
-    // Compared as numbers, so #0f6e6e and #0F6E6E are the same colour. Only #RRGGBB is
-    // accepted: a named colour or a short form in Colors.xaml fails with a clear message.
+    // Compared as numbers, so #0f6e6e and #0F6E6E are the same colour. Only #RRGGBB, or
+    // #AARRGGBB for a see-through one, is accepted: a named colour or a short form in
+    // Colors.xaml fails with a clear message.
     private static uint Rgb(string value)
     {
         var hex = value.Trim();
         Assert.True(
-            hex.Length == 7 && hex[0] == '#' && uint.TryParse(hex.AsSpan(1), NumberStyles.HexNumber, null, out _),
-            $"'{value}' is not a #RRGGBB colour; write design colours that way in Colors.xaml and tokens.json");
-        return uint.Parse(hex.AsSpan(1), NumberStyles.HexNumber);
+            hex.Length is 7 or 9 && hex[0] == '#' && uint.TryParse(hex.AsSpan(1), NumberStyles.HexNumber, null, out _),
+            $"'{value}' is not a #RRGGBB or #AARRGGBB colour; write design colours that way in Colors.xaml and tokens.json");
+        var argb = uint.Parse(hex.AsSpan(1), NumberStyles.HexNumber);
+        return hex.Length == 7 ? argb | 0xFF000000 : argb;
     }
 
     private static Tokens LoadTokens()
@@ -96,6 +127,7 @@ public partial class DesignTokenTests
         return new Tokens(
             root.GetProperty("colors").EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString()!),
             root.GetProperty("colorsDark").EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString()!),
+            root.GetProperty("fixed").EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString()!),
             root.GetProperty("tagPalette").EnumerateArray().Select(c => c.GetString()!).ToList(),
             root.GetProperty("mockupOnly").EnumerateObject().Select(p => p.Name).ToList());
     }
@@ -117,9 +149,14 @@ public partial class DesignTokenTests
     [GeneratedRegex(@"#[0-9A-Fa-f]{6}\b")]
     private static partial Regex HexColour();
 
+    // A colour as an attribute's value or inside a markup extension.
+    [GeneratedRegex(@"(?<=[""=])#(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3,4})\b")]
+    private static partial Regex HexLiteral();
+
     private sealed record Tokens(
         Dictionary<string, string> Colors,
         Dictionary<string, string> ColorsDark,
+        Dictionary<string, string> Fixed,
         List<string> TagPalette,
         List<string> MockupOnly);
 }

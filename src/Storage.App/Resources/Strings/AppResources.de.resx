@@ -243,6 +243,9 @@
   <data name="Place_LocationsInside" xml:space="preserve">
     <value>Orte darin</value>
   </data>
+  <data name="Place_ItemsDirectlyHere" xml:space="preserve">
+    <value>Artikel direkt hier</value>
+  </data>
   <data name="Place_Items" xml:space="preserve">
     <value>Artikel</value>
   </data>
@@ -322,7 +325,7 @@
     <value>Artikel löschen</value>
   </data>
   <data name="Item_DeleteConfirm" xml:space="preserve">
-    <value>„{0}“ wirklich löschen?</value>
+    <value>„{0}“ löschen?</value>
   </data>
   <data name="Item_CouldNotDelete" xml:space="preserve">
     <value>Artikel konnte nicht gelöscht werden</value>
@@ -332,6 +335,9 @@
   </data>
   <data name="ItemForm_Save" xml:space="preserve">
     <value>Artikel speichern</value>
+  </data>
+  <data name="ItemForm_MainPhoto" xml:space="preserve">
+    <value>Hauptfoto</value>
   </data>
   <data name="ItemForm_MakeMainPhoto" xml:space="preserve">
     <value>Zum Hauptfoto machen</value>
@@ -502,7 +508,7 @@
     <value>Alles löschen?</value>
   </data>
   <data name="LocationDelete_SureBody" xml:space="preserve">
-    <value>„{0}“ samt Inhalt ({1}) wirklich löschen? Das lässt sich nicht rückgängig machen.</value>
+    <value>„{0}“ samt Inhalt ({1}) löschen? Das lässt sich nicht rückgängig machen.</value>
   </data>
   <data name="LocationDelete_DeleteAll" xml:space="preserve">
     <value>Alles löschen</value>

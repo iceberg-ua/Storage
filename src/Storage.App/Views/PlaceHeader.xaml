@@ -43,7 +43,7 @@
                                      SemanticProperties.Description="{x:Static strings:AppResources.Common_Back}">
                     <controls:IconButton.Triggers>
                         <DataTrigger TargetType="controls:IconButton" Binding="{Binding HasPhoto}" Value="True">
-                            <Setter Property="BackgroundColor" Value="#EBFFFFFF" />
+                            <Setter Property="BackgroundColor" Value="{StaticResource OnPhoto}" />
                             <Setter Property="TextColor" Value="{StaticResource Ink}" />
                         </DataTrigger>
                     </controls:IconButton.Triggers>
@@ -55,7 +55,7 @@
                                      SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Place_SearchIn}}">
                     <controls:IconButton.Triggers>
                         <DataTrigger TargetType="controls:IconButton" Binding="{Binding HasPhoto}" Value="True">
-                            <Setter Property="BackgroundColor" Value="#EBFFFFFF" />
+                            <Setter Property="BackgroundColor" Value="{StaticResource OnPhoto}" />
                             <Setter Property="TextColor" Value="{StaticResource Ink}" />
                         </DataTrigger>
                     </controls:IconButton.Triggers>
@@ -68,7 +68,7 @@
                                      SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Place_EditOrDelete}}">
                     <controls:IconButton.Triggers>
                         <DataTrigger TargetType="controls:IconButton" Binding="{Binding HasPhoto}" Value="True">
-                            <Setter Property="BackgroundColor" Value="#EBFFFFFF" />
+                            <Setter Property="BackgroundColor" Value="{StaticResource OnPhoto}" />
                             <Setter Property="TextColor" Value="{StaticResource Ink}" />
                         </DataTrigger>
                     </controls:IconButton.Triggers>
@@ -184,7 +184,7 @@
         <!-- Heads the grid below, which is the list this header belongs to. Hidden with
              no items, where the line under it says so instead. -->
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding HasItems}">
-            <Label Text="{x:Static strings:AppResources.Place_Items}"
+            <Label Text="{Binding ItemsTitle}"
                    Style="{StaticResource SectionTitle}"
                    VerticalOptions="Center"
                    SemanticProperties.HeadingLevel="Level2"

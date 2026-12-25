@@ -73,8 +73,8 @@
 
                     <!-- Five across at any width: each swatch takes a fifth of the row and
                          sits in the middle of it, so ten make two even rows. Fixed palette
-                         first: every swatch is dark enough for white chip text, so tags stay
-                         legible by construction. The chosen one has a tick and a ring with
+                         first: every swatch is dark enough for white chip text (orange only
+                         just: see TagPalette). The chosen one has a tick and a ring with
                          a canvas gap inside it. -->
                     <controls:ColumnsLayout BindableLayout.ItemsSource="{Binding Swatches}"
                                             Columns="5">
@@ -183,7 +183,7 @@
 
         <Grid Grid.Row="2" Style="{StaticResource SaveBar}">
             <BoxView Style="{StaticResource SaveBarLine}" />
-            <Button Text="{x:Static strings:AppResources.Tag_Save}" Command="{Binding SaveTagCommand}" />
+            <Button Text="{Binding SaveText}" Command="{Binding SaveTagCommand}" />
         </Grid>
 
     </Grid>

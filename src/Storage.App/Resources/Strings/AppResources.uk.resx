@@ -243,6 +243,9 @@
   <data name="Place_LocationsInside" xml:space="preserve">
     <value>Місця всередині</value>
   </data>
+  <data name="Place_ItemsDirectlyHere" xml:space="preserve">
+    <value>Предмети безпосередньо тут</value>
+  </data>
   <data name="Place_Items" xml:space="preserve">
     <value>Предмети</value>
   </data>
@@ -322,7 +325,7 @@
     <value>Видалити предмет</value>
   </data>
   <data name="Item_DeleteConfirm" xml:space="preserve">
-    <value>Справді видалити «{0}»?</value>
+    <value>Видалити «{0}»?</value>
   </data>
   <data name="Item_CouldNotDelete" xml:space="preserve">
     <value>Не вдалося видалити предмет</value>
@@ -332,6 +335,9 @@
   </data>
   <data name="ItemForm_Save" xml:space="preserve">
     <value>Зберегти предмет</value>
+  </data>
+  <data name="ItemForm_MainPhoto" xml:space="preserve">
+    <value>Головне фото</value>
   </data>
   <data name="ItemForm_MakeMainPhoto" xml:space="preserve">
     <value>Зробити це фото головним</value>
@@ -502,7 +508,7 @@
     <value>Видалити все?</value>
   </data>
   <data name="LocationDelete_SureBody" xml:space="preserve">
-    <value>Справді видалити «{0}» і весь його вміст ({1})? Цю дію не можна скасувати.</value>
+    <value>Видалити «{0}» і весь його вміст ({1})? Цю дію не можна скасувати.</value>
   </data>
   <data name="LocationDelete_DeleteAll" xml:space="preserve">
     <value>Видалити все</value>

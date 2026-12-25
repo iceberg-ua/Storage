@@ -44,6 +44,13 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
     /// <summary>Shows the "Items" heading, which an empty location does without.</summary>
     public bool HasItems => Items.Count > 0;
 
+    /// <summary>
+    /// "Items", or "Items directly here" when sub-locations hold more: the count beside it
+    /// is then smaller than the total under the location's name, and the words say why.
+    /// </summary>
+    public string ItemsTitle =>
+        SubPlaces.Any(p => p.Card.ItemCount > 0) ? AppResources.Place_ItemsDirectlyHere : AppResources.Place_Items;
+
     /// <summary>"12 items": what a screen reader says for the "Items" heading and its bare count.</summary>
     public string ItemsHeading => Loc.Count(AppResources.Count_Items, Items.Count);
 
@@ -64,7 +71,10 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
     [ObservableProperty]
     private ObservableCollection<PlaceCrumb> _crumbs = [];
 
-    /// <summary>"3 items", plus the description when there is one.</summary>
+    /// <summary>
+    /// "64 items", plus the description when there is one. Counts every level below, as the
+    /// location's card on Home and Locations does, so opening it does not change the number.
+    /// </summary>
     [ObservableProperty]
     private string _summary = string.Empty;
 
@@ -72,6 +82,7 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSubPlaces))]
     [NotifyPropertyChangedFor(nameof(SubPlacesHeading))]
+    [NotifyPropertyChangedFor(nameof(ItemsTitle))]
     private ObservableCollection<PlaceTile> _subPlaces = [];
 
     public bool HasSubPlaces => SubPlaces.Count > 0;
@@ -136,7 +147,7 @@ public partial class PlaceViewModel : ObservableObject, IQueryAttributable
                 (await _locationRepository.GetChildCardsAsync(LocationId)).Select(c => new PlaceTile(c)));
             IsLoaded = true;
             Items = new ObservableCollection<Item>(items);
-            Summary = FormatSummary(Items.Count, location.Description);
+            Summary = FormatSummary(Items.Count + SubPlaces.Sum(p => p.Card.ItemCount), location.Description);
         }
         catch (Exception ex)
         {

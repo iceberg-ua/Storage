@@ -12,33 +12,36 @@
              Shell.NavBarIsVisible="False">
 
     <ContentPage.Resources>
-        <!-- A tag filter in force: the tag's own fill, and a cross to take it off. -->
+        <!-- A tag filter in force: the tag's own fill, and a cross. A tap anywhere on the chip
+             takes it off, as on the item form's tags: the cross alone is a small target. -->
         <DataTemplate x:Key="TagFilterChip" x:DataType="models:Tag">
             <Border Style="{StaticResource Chip}"
                     HeightRequest="34"
                     Padding="12,0,5,0"
                     StrokeShape="RoundRectangle 17"
-                    BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}">
-                <HorizontalStackLayout Spacing="4" VerticalOptions="Center">
+                    BackgroundColor="{Binding Color, Converter={StaticResource HexToColorConverter}}"
+                    SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Find_RemoveTagFilter}}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FindViewModel}}, Path=RemoveTagFilterCommand}"
+                                          CommandParameter="{Binding .}" />
+                </Border.GestureRecognizers>
+                <HorizontalStackLayout Spacing="4" VerticalOptions="Center" AutomationProperties.IsInAccessibleTree="False">
                     <Label Text="{Binding Name, StringFormat={x:Static strings:AppResources.Find_TagFilter}}"
                            FontFamily="JakartaBold"
                            FontSize="14"
                            VerticalOptions="Center"
                            TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
-                    <controls:IconButton Glyph="{x:Static controls:Icons.Close}"
-                                         IconSize="12"
-                                         IconWeight="3"
-                                         Style="{StaticResource BaseIconButton}"
-                                         WidthRequest="24"
-                                         HeightRequest="24"
-                                         MinimumWidthRequest="24"
-                                         MinimumHeightRequest="24"
-                                         StrokeShape="RoundRectangle 12"
-                                         BackgroundColor="#33FFFFFF"
-                                         TextColor="{Binding Color, Converter={StaticResource HexToTextColorConverter}}"
-                                         Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FindViewModel}}, Path=RemoveTagFilterCommand}"
-                                         CommandParameter="{Binding .}"
-                                         SemanticProperties.Description="{Binding Name, StringFormat={x:Static strings:AppResources.Find_RemoveTagFilter}}" />
+                    <Border WidthRequest="24"
+                            HeightRequest="24"
+                            VerticalOptions="Center"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            BackgroundColor="{StaticResource ChipCross}">
+                        <controls:Icon Glyph="{x:Static controls:Icons.Close}"
+                                       Size="12"
+                                       Weight="3"
+                                       Color="{Binding Color, Converter={StaticResource HexToTextColorConverter}}" />
+                    </Border>
                 </HorizontalStackLayout>
             </Border>
         </DataTemplate>
@@ -71,11 +74,10 @@
                     StrokeShape="RoundRectangle 28"
                     StrokeThickness="2"
                     HeightRequest="56"
-                    Padding="16,0,8,0"
-                    Stroke="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}">
+                    Padding="16,0,2,0">
                 <Border.Triggers>
                     <DataTrigger TargetType="Border" Binding="{Binding HasPlaceFilter}" Value="True">
-                        <Setter Property="Padding" Value="10,0,8,0" />
+                        <Setter Property="Padding" Value="10,0,2,0" />
                     </DataTrigger>
                 </Border.Triggers>
                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
@@ -84,11 +86,16 @@
                                    Color="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
                                    IsVisible="{Binding HasPlaceFilter, Converter={StaticResource InvertedBoolConverter}}" />
 
+                    <!-- A tap anywhere on it takes it off, as on a tag filter. -->
                     <Border Style="{StaticResource PlaceChip}"
                             HeightRequest="34"
                             Padding="12,0,5,0"
                             StrokeShape="RoundRectangle 17"
-                            IsVisible="{Binding HasPlaceFilter}">
+                            IsVisible="{Binding HasPlaceFilter}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.Find_RemoveLocationFilter}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding RemovePlaceFilterCommand}" />
+                        </Border.GestureRecognizers>
                         <HorizontalStackLayout Spacing="4" VerticalOptions="Center">
                             <Label Text="{Binding PlaceFilterLabel}"
                                    Style="{StaticResource StrongLabel}"
@@ -97,19 +104,17 @@
                                    VerticalOptions="Center"
                                    LineBreakMode="TailTruncation"
                                    TextColor="{AppThemeBinding Light={StaticResource OnPrimarySoft}, Dark={StaticResource OnPrimarySoftDark}}" />
-                            <controls:IconButton Glyph="{x:Static controls:Icons.Close}"
-                                                 IconSize="12"
-                                                 IconWeight="3"
-                                                 Style="{StaticResource BaseIconButton}"
-                                                 WidthRequest="24"
-                                                 HeightRequest="24"
-                                                 MinimumWidthRequest="24"
-                                                 MinimumHeightRequest="24"
-                                                 StrokeShape="RoundRectangle 12"
-                                                 BackgroundColor="#1F0B5555"
-                                                 TextColor="{AppThemeBinding Light={StaticResource OnPrimarySoft}, Dark={StaticResource OnPrimarySoftDark}}"
-                                                 Command="{Binding RemovePlaceFilterCommand}"
-                                                 SemanticProperties.Description="{x:Static strings:AppResources.Find_RemoveLocationFilter}" />
+                            <Border WidthRequest="24"
+                                    HeightRequest="24"
+                                    VerticalOptions="Center"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource PlaceChipCross}, Dark={StaticResource PlaceChipCrossDark}}">
+                                <controls:Icon Glyph="{x:Static controls:Icons.Close}"
+                                               Size="12"
+                                               Weight="3"
+                                               Color="{AppThemeBinding Light={StaticResource OnPrimarySoft}, Dark={StaticResource OnPrimarySoftDark}}" />
+                            </Border>
                         </HorizontalStackLayout>
                     </Border>
 
@@ -119,23 +124,33 @@
                            Placeholder="{x:Static strings:AppResources.Find_SearchPlaceholder}"
                            ReturnType="Search"
                            VerticalOptions="Center"
-                           SemanticProperties.Description="{x:Static strings:AppResources.Find_SearchDescription}" />
+                           SemanticProperties.Description="{x:Static strings:AppResources.Find_SearchDescription}"
+                           controls:FocusRing.IsEnabled="True" />
 
-                    <controls:IconButton Grid.Column="2"
-                                         Glyph="{x:Static controls:Icons.Close}"
-                                         IconSize="14"
-                                         IconWeight="2.6"
-                                         Style="{StaticResource BaseIconButton}"
-                                         WidthRequest="32"
-                                         HeightRequest="32"
-                                         MinimumWidthRequest="32"
-                                         MinimumHeightRequest="32"
-                                         StrokeShape="RoundRectangle 16"
-                                         BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceSunken}, Dark={StaticResource SurfaceSunkenDark}}"
-                                         TextColor="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}"
-                                         Command="{Binding ClearTextCommand}"
-                                         IsVisible="{Binding HasText}"
-                                         SemanticProperties.Description="{x:Static strings:AppResources.Find_ClearText}" />
+                    <!-- A 48 square to tap, around the 32 disc that shows. -->
+                    <Grid Grid.Column="2"
+                          WidthRequest="48"
+                          HeightRequest="48"
+                          BackgroundColor="Transparent"
+                          IsVisible="{Binding HasText}"
+                          SemanticProperties.Description="{x:Static strings:AppResources.Find_ClearText}">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ClearTextCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Border WidthRequest="32"
+                                HeightRequest="32"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceSunken}, Dark={StaticResource SurfaceSunkenDark}}"
+                                AutomationProperties.IsInAccessibleTree="False">
+                            <controls:Icon Glyph="{x:Static controls:Icons.Close}"
+                                           Size="14"
+                                           Weight="2.6"
+                                           Color="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}" />
+                        </Border>
+                    </Grid>
                 </Grid>
             </Border>
         </Grid>
@@ -386,7 +401,6 @@
                                                            TextColor="{Binding Tag.Color, Converter={StaticResource HexToTextColorConverter}}" />
                                                     <Label Text="{Binding ItemCount}"
                                                            FontSize="14"
-                                                           Opacity="0.85"
                                                            VerticalOptions="Center"
                                                            TextColor="{Binding Tag.Color, Converter={StaticResource HexToTextColorConverter}}" />
                                                 </HorizontalStackLayout>
@@ -427,21 +441,21 @@
                                                 <FormattedString>
                                                     <Span Text="{Binding Before}" />
                                                     <Span Text="{Binding Match}"
-                                                          BackgroundColor="{AppThemeBinding Light=#FCE7A6, Dark=#6B5510}" />
+                                                          BackgroundColor="{AppThemeBinding Light={StaticResource Highlight}, Dark={StaticResource HighlightDark}}" />
                                                     <Span Text="{Binding After}" />
                                                 </FormattedString>
                                             </Label.FormattedText>
                                         </Label>
-                                        <HorizontalStackLayout Spacing="4" IsVisible="{Binding HasPath}">
+                                        <controls:IconLabelRow Spacing="4" IsVisible="{Binding HasPath}">
                                             <controls:Icon Glyph="{x:Static controls:Icons.Pin}"
                                                            Size="13"
                                                            Weight="2.2"
                                                            Color="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}" />
                                             <Label Text="{Binding Path}"
                                                    Style="{StaticResource Caption}"
-                                                   LineBreakMode="TailTruncation"
-                                                   VerticalOptions="Center" />
-                                        </HorizontalStackLayout>
+                                                   MaxLines="1"
+                                                   LineBreakMode="TailTruncation" />
+                                        </controls:IconLabelRow>
                                     </VerticalStackLayout>
                                     <Border Grid.Column="2"
                                             Style="{StaticResource Chip}"
@@ -488,17 +502,23 @@
                                     <SwipeItems>
                                         <SwipeItemView Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FindViewModel}}, Path=DeletePlaceCommand}"
                                                        CommandParameter="{Binding .}">
-                                            <Grid BackgroundColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}"
-                                                  WidthRequest="96">
-                                                <VerticalStackLayout Spacing="4" HorizontalOptions="Center" VerticalOptions="Center">
-                                                    <controls:Icon Glyph="{x:Static controls:Icons.Trash}"
-                                                                   Color="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}" />
-                                                    <Label Text="{x:Static strings:AppResources.Common_Delete}"
-                                                           FontFamily="JakartaBold"
-                                                           FontSize="14"
-                                                           TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}"
-                                                           HorizontalOptions="Center" />
-                                                </VerticalStackLayout>
+                                            <!-- A card of its own, 8 from the row it belongs to: a square block
+                                                 would leave notches beside the row's rounded corners. -->
+                                            <Grid WidthRequest="96" Padding="8,0,0,0">
+                                                <Border Style="{StaticResource Card}"
+                                                        Padding="0"
+                                                        StrokeShape="RoundRectangle 20"
+                                                        BackgroundColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}">
+                                                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center" VerticalOptions="Center">
+                                                        <controls:Icon Glyph="{x:Static controls:Icons.Trash}"
+                                                                       Color="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}" />
+                                                        <Label Text="{x:Static strings:AppResources.Common_Delete}"
+                                                               FontFamily="JakartaBold"
+                                                               FontSize="14"
+                                                               TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}"
+                                                               HorizontalOptions="Center" />
+                                                    </VerticalStackLayout>
+                                                </Border>
                                             </Grid>
                                         </SwipeItemView>
                                     </SwipeItems>
@@ -517,7 +537,7 @@
                                                 <FormattedString>
                                                     <Span Text="{Binding Before}" />
                                                     <Span Text="{Binding Match}"
-                                                          BackgroundColor="{AppThemeBinding Light=#FCE7A6, Dark=#6B5510}" />
+                                                          BackgroundColor="{AppThemeBinding Light={StaticResource Highlight}, Dark={StaticResource HighlightDark}}" />
                                                     <Span Text="{Binding After}" />
                                                 </FormattedString>
                                             </Label.FormattedText>

@@ -44,7 +44,11 @@ public partial class EditTagViewModel : ObservableObject, IQueryAttributable
     private ObservableCollection<PaletteSwatch> _swatches = [];
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SaveText))]
     private bool _isEditMode;
+
+    /// <summary>As on the other forms: an edit says "Save changes", something new its own name.</summary>
+    public string SaveText => IsEditMode ? AppResources.Common_SaveChanges : AppResources.Tag_Save;
 
     [ObservableProperty]
     private string _pageTitle = AppResources.Tags_New;
