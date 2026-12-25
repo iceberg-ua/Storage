@@ -108,7 +108,7 @@ its light screen changes.
 
 The **Tile box**: a white organiser box with a lid, its front split into four compartments,
 three of them full and one empty. It is the tile grid from the location cards, made into a box,
-drawn in soft 3D: light from above, amber items set into dark compartments, a shadow under the
+drawn in soft 3D: light from above, coral items set into dark compartments, a shadow under the
 lid and the box.
 
 - **App icon:** `appiconfg.svg` is the box, `appicon.svg` the lit teal behind it. Both are drawn
