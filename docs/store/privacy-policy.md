@@ -1,6 +1,6 @@
 # Komora privacy policy
 
-*Effective 13 December 2026*
+*Effective 26 December 2026*
 
 Komora is an app for keeping track of your belongings: you photograph items, give them names,
 descriptions and tags, and put them in locations. This policy says what happens to that
@@ -17,6 +17,10 @@ descriptions, quantities, your recent searches, and the photos you take or choos
 - **Photos from the gallery** are copied into Komora. The original in your gallery is not
   changed.
 - When you delete an item or a location, its photos are deleted with it.
+- **A small error log** is kept in Komora's own folder on the device's shared storage. It holds
+  technical messages, not the names of your items. On Android 10 and older, other apps with
+  permission to read storage could open it. It is never sent anywhere and is not part of
+  Android's backup.
 - When you uninstall Komora, Android deletes all of its data.
 
 ## What Komora does not do
@@ -64,7 +68,7 @@ Google Play page.
 
 ## Політика конфіденційності Комори
 
-*Чинна з 13 грудня 2026 року*
+*Чинна з 26 грудня 2026 року*
 
 Комора — застосунок для обліку ваших речей: ви фотографуєте речі, даєте їм назви, описи й теги та
 розкладаєте по місцях. Ця політика пояснює, що відбувається з цією інформацією. Коротко: через
@@ -74,7 +78,11 @@ Google Play page.
 вашому пристрої: речі, місця, теги, описи, кількість, останні пошуки та фото, які ви зробили чи
 вибрали. Фото з камери зберігаються лише в Коморі, не в галереї телефону. Фото з галереї
 копіюються в Комору, оригінал у галереї не змінюється. Коли ви видаляєте річ чи місце, їхні фото
-видаляються разом з ними. Коли ви видаляєте Комору, Android видаляє всі її дані.
+видаляються разом з ними. У власній теці Комори у спільному сховищі пристрою є невеликий журнал
+помилок: технічні повідомлення без назв ваших речей. На Android 10 і старіших його могли б
+прочитати інші застосунки з дозволом на доступ до сховища. Він нікуди не надсилається і не входить
+до резервної копії Android.
+Коли ви видаляєте Комору, Android видаляє всі її дані.
 
 **Чого Комора не робить.** Вона не має доступу до інтернету: не просить дозволу на мережу, тож не
 може нічого нікуди надіслати. Немає облікових записів, входу і власної хмари. Немає реклами,
@@ -102,7 +110,7 @@ Google, Android може додати туди дані Комори, як і і
 
 ## Datenschutzerklärung von Komora
 
-*Gültig ab 13. Dezember 2026*
+*Gültig ab 26. Dezember 2026*
 
 Komora ist eine App, mit der du den Überblick über deine Sachen behältst: Du fotografierst
 Gegenstände, gibst ihnen Namen, Beschreibungen und Tags und legst sie an Orte. Diese Erklärung sagt,
@@ -112,8 +120,11 @@ was mit diesen Angaben geschieht. Kurz gesagt: Über Komora verlässt nichts dei
 auf deinem Gerät: Gegenstände, Orte, Tags, Beschreibungen, Mengen, deine letzten Suchen und die
 Fotos, die du aufnimmst oder auswählst. Fotos von der Kamera werden nur in Komora gespeichert, nicht
 in der Galerie. Fotos aus der Galerie werden in Komora kopiert, das Original bleibt unverändert.
-Löschst du einen Gegenstand oder Ort, werden seine Fotos mit gelöscht. Deinstallierst du Komora,
-löscht Android alle ihre Daten.
+Löschst du einen Gegenstand oder Ort, werden seine Fotos mit gelöscht. Im eigenen Ordner von
+Komora im gemeinsamen Speicher des Geräts liegt ein kleines Fehlerprotokoll: technische Meldungen,
+ohne die Namen deiner Gegenstände. Unter Android 10 und älter könnten andere Apps mit Zugriff auf
+den Speicher es lesen. Es wird nirgendwohin gesendet und ist nicht Teil der Android-Sicherung.
+Deinstallierst du Komora, löscht Android alle ihre Daten.
 
 **Was Komora nicht tut.** Sie hat keinen Internetzugang: Sie fragt nicht nach der Berechtigung für
 das Netzwerk und kann daher nichts versenden. Es gibt keine Konten, keine Anmeldung und keine eigene
