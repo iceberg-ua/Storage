@@ -1,4 +1,5 @@
 using System.Runtime.Versioning;
+using Android.Animation;
 using Android.Window;
 
 namespace Storage.App;
@@ -16,18 +17,25 @@ internal sealed class SplashExit : Java.Lang.Object, ISplashScreenOnExitAnimatio
 
 	public void OnSplashScreenExit(SplashScreenView view)
 	{
-		var fade = view.Animate();
-		if (fade is null)
+		// Not view.Animate(): that changes the alpha without calling setAlpha, and the moving
+		// icon is a surface of its own that the splash view fades only from there.
+		if (ObjectAnimator.OfFloat(view, "alpha", 1f, 0f) is not { } fade)
 		{
 			view.Remove();
 			return;
 		}
 
-		fade.Alpha(0f)
-			.SetStartDelay(MillisecondsLeft(view))
-			.SetDuration(FadeMilliseconds)
-			.WithEndAction(new Java.Lang.Runnable(view.Remove))
-			.Start();
+		fade.StartDelay = MillisecondsLeft(view);
+		fade.SetDuration(FadeMilliseconds);
+		fade.AddListener(new RemoveAtEnd(view));
+		fade.Start();
+	}
+
+	// Android calls this when the fade ends and when it is cancelled. It holds a running
+	// animator, and so this listener, until then.
+	private sealed class RemoveAtEnd(SplashScreenView view) : AnimatorListenerAdapter
+	{
+		public override void OnAnimationEnd(Animator? animation) => view.Remove();
 	}
 
 	private static long MillisecondsLeft(SplashScreenView view)
