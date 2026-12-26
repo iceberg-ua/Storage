@@ -244,7 +244,13 @@ public partial class AddItemViewModel : ObservableObject, IQueryAttributable
             ItemTags = new ObservableCollection<Tag>(item.Tags.OrderBy(t => t.Name));
 
             _savedPhotoFileNames = item.Photos.OrderBy(p => p.SortOrder).Select(p => p.FileName).ToList();
+
+            // The gallery button works before this load finishes. A photo picked in that
+            // window goes after the saved ones, as it would have a moment later.
+            var pickedEarly = Photos.Select(p => p.FileName).ToList();
             ResetPhotosTo(_savedPhotoFileNames);
+            foreach (var fileName in pickedEarly)
+                await AddPhotoAsync(fileName);
         }
         else if (_preselectedLocationId is int preselected)
         {

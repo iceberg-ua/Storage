@@ -87,6 +87,9 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     // Raw capture bytes, held only between the shutter and Retake/Use photo.
     private byte[]? _pendingCapture;
 
+    // Set while "Use photo" writes that capture to a file.
+    private bool _isUsingPhoto;
+
     private Window? _window;
     private bool _previewRunning;
 
@@ -527,6 +530,9 @@ public partial class CameraPage : ContentPage, IQueryAttributable
 
     private async void OnRetakeClicked(object? sender, EventArgs e)
     {
+        if (_isUsingPhoto)
+            return;
+
         _pendingCapture = null;
         ReviewImage.Source = null;
         await ShowLiveAsync();
@@ -534,9 +540,12 @@ public partial class CameraPage : ContentPage, IQueryAttributable
 
     private async void OnUsePhotoClicked(object? sender, EventArgs e)
     {
-        if (_pendingCapture is not byte[] bytes)
+        // The button still answers while the first tap's photo is being written; a second
+        // one would write it again, to a file nothing refers to.
+        if (_isUsingPhoto || _pendingCapture is not byte[] bytes)
             return;
 
+        _isUsingPhoto = true;
         SetBusy(true);
         try
         {
@@ -548,6 +557,10 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         {
             SetBusy(false);
             await DisplayAlertAsync(AppResources.Camera_CouldNotSave, $"{AppResources.Camera_TryTakingAgain}\n\n{ex.Message}".TrimEnd(), AppResources.Common_OK);
+        }
+        finally
+        {
+            _isUsingPhoto = false;
         }
     }
 

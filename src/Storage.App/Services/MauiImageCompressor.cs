@@ -37,9 +37,17 @@ public sealed class MauiImageCompressor : IImageCompressor
             {
                 bitmap = Replace(bitmap, ScaleToBound(bitmap, maxEdgePixels));
                 bitmap = Replace(bitmap, ApplyOrientation(bitmap, orientation));
+                bitmap = Replace(bitmap, OntoWhite(bitmap));
 
                 var output = new MemoryStream();
-                bitmap.Compress(Bitmap.CompressFormat.Jpeg!, (int)Math.Round(quality * 100), output);
+                // False when the encoder failed, with nothing or half a file written: stored,
+                // that would be a photo that never shows.
+                if (!bitmap.Compress(Bitmap.CompressFormat.Jpeg!, (int)Math.Round(quality * 100), output) || output.Length == 0)
+                {
+                    output.Dispose();
+                    throw new InvalidOperationException("The image could not be compressed.");
+                }
+
                 output.Position = 0;
 
                 return output;
@@ -131,6 +139,20 @@ public sealed class MauiImageCompressor : IImageCompressor
 
         using (matrix)
             return Bitmap.CreateBitmap(bitmap, 0, 0, bitmap.Width, bitmap.Height, matrix, filter: true)!;
+    }
+
+    // JPEG has no transparency, and the encoder turns see-through pixels black. A picture
+    // from the gallery that has some (a PNG or WebP) is drawn on white first.
+    private static Bitmap OntoWhite(Bitmap bitmap)
+    {
+        if (!bitmap.HasAlpha)
+            return bitmap;
+
+        var opaque = Bitmap.CreateBitmap(bitmap.Width, bitmap.Height, Bitmap.Config.Argb8888!)!;
+        using var canvas = new Canvas(opaque);
+        canvas.DrawColor(Android.Graphics.Color.White);
+        canvas.DrawBitmap(bitmap, 0, 0, null);
+        return opaque;
     }
 
     // The helpers return the original when there is nothing to do, so only free it when

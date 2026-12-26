@@ -44,10 +44,14 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanDecrease))]
+    [NotifyPropertyChangedFor(nameof(CanIncrease))]
     [NotifyCanExecuteChangedFor(nameof(DecreaseQuantityCommand))]
+    [NotifyCanExecuteChangedFor(nameof(IncreaseQuantityCommand))]
     private int _quantity = 1;
 
     public bool CanDecrease => Quantity > 1;
+
+    public bool CanIncrease => Quantity < Item.MaxQuantity;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasLocation))]
@@ -151,7 +155,7 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
 
     // Concurrent, so every tap counts: by default a command ignores taps while its last
     // run is still going, and a quick +++ would add one. The gate queues the writes.
-    [RelayCommand(AllowConcurrentExecutions = true)]
+    [RelayCommand(CanExecute = nameof(CanIncrease), AllowConcurrentExecutions = true)]
     private Task IncreaseQuantityAsync() => SaveQuantityAsync(Quantity + 1);
 
     [RelayCommand(CanExecute = nameof(CanDecrease), AllowConcurrentExecutions = true)]
