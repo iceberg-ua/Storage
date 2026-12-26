@@ -355,14 +355,15 @@
         <Setter Property="FontSize" Value="15" />
     </Style>
 
-    <!-- Screen title on a top-level tab: "Komora", "Locations", "Tags". -->
+    <!-- Screen title on a top-level tab: "Locations", "Tags". Home uses Title. -->
     <Style TargetType="Label" x:Key="Display" BasedOn="{StaticResource BaseLabel}">
         <Setter Property="FontFamily" Value="JakartaExtraBold" />
         <Setter Property="FontSize" Value="30" />
         <Setter Property="CharacterSpacing" Value="-0.6" />
     </Style>
 
-    <!-- Title on a pushed screen or form: an item's name, "Edit location". -->
+    <!-- Title on a pushed screen or form: an item's name, "Edit location". Also the app's
+         name on Home, which is kept small to leave the room to the content. -->
     <Style TargetType="Label" x:Key="Title" BasedOn="{StaticResource BaseLabel}">
         <Setter Property="FontFamily" Value="JakartaExtraBold" />
         <Setter Property="FontSize" Value="22" />
