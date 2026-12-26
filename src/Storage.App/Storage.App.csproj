@@ -1,7 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net11.0-android;net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks>net11.0-android</TargetFrameworks>
+		<!-- There is no iOS workload for Linux, which is what CI runs on. -->
+		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
 		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
 
 		<!-- Note for MacCatalyst:
@@ -17,6 +19,11 @@
 		<SingleProject>true</SingleProject>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
+
+		<!-- MAUI itself, pinned: left out, the version is whatever the installed workload brings,
+		     so updating the SDK could change it unnoticed. AppShell.JumpToTab leans on MAUI
+		     internals, so check the tab bar after raising this. -->
+		<MauiVersion>11.0.0</MauiVersion>
 
 		<!-- English is the text in AppResources.resx. Only the app's own languages get
 		     satellite assemblies, not the dozens the packages ship. -->

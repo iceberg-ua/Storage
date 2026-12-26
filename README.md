@@ -51,7 +51,7 @@ work on an iOS build until that is done.
 
 ### Prerequisites
 
-- .NET 11 SDK
+- .NET 11 SDK (`global.json` takes any 11.0 one; MAUI's own version is `MauiVersion` in `Storage.App.csproj`)
 - The MAUI workload (`dotnet workload install maui`)
 - Visual Studio 2026, JetBrains Rider, or VS Code with the C# Dev Kit and .NET MAUI extensions
 - Android SDK with the Android 37 platform, and a JDK (the Android tooling here uses OpenJDK 21)
@@ -78,6 +78,9 @@ dotnet build src/Storage.App/Storage.App.csproj -t:Run -f net11.0-ios
 # Run the tests
 dotnet test tests/Storage.Tests/Storage.Tests.csproj
 ```
+
+GitHub Actions runs the tests and builds the Android app on every pull request
+(`.github/workflows/ci.yml`).
 
 To build a signed release for Google Play, see [docs/publishing.md](docs/publishing.md).
 
@@ -126,6 +129,19 @@ Everything the app stores is in its private data folder (`FileSystem.AppDataDire
   `photos/thumbs/` for the lists.
 
 Uninstalling the app deletes all of it. There is no export yet.
+
+### The log file
+
+The app writes its own messages, every warning and any exception that closes it to a small
+file (two of about 256 KB at most). It never leaves the phone by itself: Android's backup
+skips it (`data_extraction_rules.xml` and `backup_rules.xml`). On Android it is on the
+phone's shared storage, so `adb` can read it from a Release build too:
+
+```bash
+adb pull /sdcard/Android/data/com.vmdev.komora/files/logs/komora.log
+```
+
+An older part, if there is one, is beside it as `komora.log.old`.
 
 ### Backup
 
