@@ -16,6 +16,7 @@ a few lead nowhere (`href="#"`), such as "See all" on Home. The font
 | Mockup | App code |
 | --- | --- |
 | `home.html` | `Views/HomePage.xaml` |
+| `startup-error.html` | `Views/StartupErrorPage.xaml`, instead of the tabs when the database did not open or update |
 | `home-empty.html` | the same on first run, with nothing stored |
 | `locations.html` | `Views/LocationsPage.xaml` |
 | `location.html` | `Views/PlacePage.xaml`, `Views/PlaceHeader.xaml` |

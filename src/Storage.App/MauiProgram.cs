@@ -29,6 +29,11 @@ public static class MauiProgram
 #if DEBUG
 		builder.Logging.AddDebug();
 #endif
+		// The only trace a Release build leaves of a failure. The app's own messages and
+		// everyone's warnings; EF Core would otherwise log every query.
+		builder.Logging.AddProvider(new FileLogProvider(Path.Combine(LogDirectory(), "komora.log")));
+		builder.Logging.AddFilter<FileLogProvider>(null, LogLevel.Warning);
+		builder.Logging.AddFilter<FileLogProvider>("Storage", LogLevel.Information);
 
 #if ANDROID
 		// Every text field sits in a FieldSurface box, which is its outline. Android draws
@@ -68,9 +73,13 @@ public static class MauiProgram
 		// A factory, not one shared context: each repository call takes a context of its
 		// own, so pages loading at the same time don't collide on it.
 		builder.Services.AddSingleton<DataChanges>();
+		builder.Services.AddSingleton<DatabaseStartup>();
 		builder.Services.AddDbContextFactory<StorageDbContext>((services, options) =>
 			options
-				.UseSqlite($"Data Source={dbPath}")
+				// One query unless it asks for AsSplitQuery. That is EF's default, but left
+				// unsaid EF warns about it, which would fill the log file with noise.
+				.UseSqlite($"Data Source={dbPath}", sqlite =>
+					sqlite.UseQuerySplittingBehavior(QuerySplittingBehavior.SingleQuery))
 				.AddInterceptors(
 					// Gives every connection the unicode_lower function that search relies
 					// on to ignore case outside the ASCII range.
@@ -125,12 +134,24 @@ public static class MauiProgram
 
 		var app = builder.Build();
 
-		// Apply any pending migrations (creates the SQLite DB on first run)
-		using (var db = app.Services.GetRequiredService<IDbContextFactory<StorageDbContext>>().CreateDbContext())
-		{
-			db.Database.Migrate();
-		}
+		CrashLog.Watch(app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("Storage.App"));
+
+		// Apply any pending migrations (creates the SQLite DB on first run). When that fails,
+		// App shows an error page in place of the tabs.
+		app.Services.GetRequiredService<DatabaseStartup>().TryMigrate();
 
 		return app;
+	}
+
+	// On Android, the app's folder on shared storage: a Release build's private folder
+	// cannot be read with adb, and this one can (see README, "The log file"). Needs no
+	// permission; null while that storage is not mounted.
+	private static string LogDirectory()
+	{
+#if ANDROID
+		if (Android.App.Application.Context.GetExternalFilesDir(null)?.AbsolutePath is { } shared)
+			return Path.Combine(shared, "logs");
+#endif
+		return Path.Combine(FileSystem.AppDataDirectory, "logs");
 	}
 }

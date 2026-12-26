@@ -227,6 +227,18 @@
     <value>Try a different image.</value>
     <comment>Under an error title.</comment>
   </data>
+  <data name="Startup_Title" xml:space="preserve">
+    <value>Komora can't open your data</value>
+    <comment>Title of the page shown instead of the app when its database cannot be opened.</comment>
+  </data>
+  <data name="Startup_Body" xml:space="preserve">
+    <value>Nothing was deleted: your items and photos are still on this phone. Try again, or restart the phone. Don't uninstall Komora or clear its data, as that would delete everything.</value>
+    <comment>Under Startup_Title; the system's reason follows.</comment>
+  </data>
+  <data name="Startup_TryAgain" xml:space="preserve">
+    <value>Try again</value>
+    <comment>Button.</comment>
+  </data>
   <data name="Error_CouldNotImportPhoto" xml:space="preserve">
     <value>Couldn't import photo</value>
     <comment>Error title.</comment>
