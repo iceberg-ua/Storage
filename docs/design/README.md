@@ -131,9 +131,9 @@ soft shadows. The box itself is not drawn.
 - **Splash screen:** the same mark (`splash.svg`, a copy of `appiconfg.svg`) on flat Primary, as
   a splash background can only be one colour. Android 12+ shows it in a circle.
 - **Splash animation (Android 12+):** `Platforms/Android/Resources/drawable/splash_animated.xml`.
-  It starts with the lid open and the compartments empty; the items drop in from above and the
-  lid swings shut, in 1000 ms. The box starts at 60% size, so that the open lid fits in the
-  circle, and grows as the lid closes. It ends on the same drawing as `splash.svg`, so change the two
+  It starts with the lid leaning on the side of the box and the compartments empty; the items
+  drop in from above, then the lid lifts over and settles on top, in 1000 ms. The box starts at
+  80% size, so that the lid beside it fits in the circle, and grows as the lid moves. It ends on the same drawing as `splash.svg`, so change the two
   together. `SplashExit.cs` keeps the splash up until it has run. Older Android versions and iOS
   show the still mark: they have no animated splash.
 - **Themed icon (Android 13+):** `appiconmono.svg`, the mark as one flat shape. Android uses only

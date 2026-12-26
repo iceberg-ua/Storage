@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The splash screen's animation (Android 12+, set in values-v31/styles.xml): the items drop
-     into the open box from above, one after another, then the lid swings shut. The box starts
-     small, to leave room for the open lid, and grows to full size as it closes. It ends on
-     the same drawing as Resources/Splash/splash.svg, which older versions show still; change
-     both together. The whole run is 1000 ms, the longest Android recommends, as
+<!-- The splash screen's animation (Android 12+, set in values-v31/styles.xml): the lid leans
+     on the side of the box while the items drop in from above, one after another, then it
+     lifts over and settles on top. The box starts at 80% size and to the left, to leave room
+     for the lid beside it, and grows to its place as the lid moves. It ends on the same
+     drawing as Resources/Splash/splash.svg, which older versions show still; change both
+     together. The whole run is 1000 ms, the longest Android recommends, as
      windowSplashScreenAnimationDuration says.
 
      Android shows a splash icon through a circle two thirds of its width, which is the same
@@ -26,8 +27,10 @@
                         android:name="scene"
                         android:pivotX="500"
                         android:pivotY="800"
-                        android:scaleX="0.6"
-                        android:scaleY="0.6">
+                        android:scaleX="0.8"
+                        android:scaleY="0.8"
+                        android:translateX="-141"
+                        android:translateY="-66">
                         <path
                             android:pathData="M270 340H504A48 48 0 0 1 552 388V462A48 48 0 0 1 504 510H270A48 48 0 0 1 222 462V388A48 48 0 0 1 270 340Z">
                             <aapt:attr name="android:fillColor">
@@ -84,7 +87,7 @@
                             android:name="item1"
                             android:pivotX="387"
                             android:pivotY="519"
-                            android:translateY="-1350">
+                            android:translateY="-790">
                             <path
                                 android:fillColor="#011D1E"
                                 android:fillAlpha="0.084"
@@ -136,7 +139,7 @@
                             android:name="item2"
                             android:pivotX="317"
                             android:pivotY="805"
-                            android:translateY="-1420">
+                            android:translateY="-1010">
                             <path
                                 android:fillColor="#011D1E"
                                 android:fillAlpha="0.084"
@@ -188,7 +191,7 @@
                             android:name="item3"
                             android:pivotX="610"
                             android:pivotY="805"
-                            android:translateY="-1420">
+                            android:translateY="-1010">
                             <path
                                 android:fillColor="#011D1E"
                                 android:fillAlpha="0.084"
@@ -238,9 +241,11 @@
                         </group>
                         <group
                             android:name="lid"
-                            android:pivotX="790"
-                            android:pivotY="304"
-                            android:rotation="98">
+                            android:pivotX="500"
+                            android:pivotY="252"
+                            android:rotation="62"
+                            android:translateX="428"
+                            android:translateY="260">
                             <path
                                 android:fillColor="#011D1E"
                                 android:fillAlpha="0.084"
@@ -300,20 +305,36 @@
         <aapt:attr name="android:animation">
             <set>
                 <objectAnimator
-                    android:duration="250"
+                    android:duration="390"
                     android:interpolator="@android:interpolator/accelerate_decelerate"
                     android:propertyName="scaleX"
-                    android:startOffset="740"
-                    android:valueFrom="0.6"
+                    android:startOffset="560"
+                    android:valueFrom="0.8"
                     android:valueTo="1"
                     android:valueType="floatType" />
                 <objectAnimator
-                    android:duration="250"
+                    android:duration="390"
                     android:interpolator="@android:interpolator/accelerate_decelerate"
                     android:propertyName="scaleY"
-                    android:startOffset="740"
-                    android:valueFrom="0.6"
+                    android:startOffset="560"
+                    android:valueFrom="0.8"
                     android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="390"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
+                    android:propertyName="translateX"
+                    android:startOffset="560"
+                    android:valueFrom="-141"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="390"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
+                    android:propertyName="translateY"
+                    android:startOffset="560"
+                    android:valueFrom="-66"
+                    android:valueTo="0"
                     android:valueType="floatType" />
             </set>
         </aapt:attr>
@@ -322,18 +343,18 @@
         <aapt:attr name="android:animation">
             <set>
                 <objectAnimator
-                    android:duration="300"
+                    android:duration="280"
                     android:interpolator="@android:interpolator/accelerate_quad"
                     android:propertyName="translateY"
-                    android:startOffset="280"
-                    android:valueFrom="-1350"
+                    android:startOffset="230"
+                    android:valueFrom="-790"
                     android:valueTo="0"
                     android:valueType="floatType" />
                 <objectAnimator
                     android:duration="50"
                     android:interpolator="@android:interpolator/decelerate_quad"
                     android:propertyName="scaleY"
-                    android:startOffset="580"
+                    android:startOffset="510"
                     android:valueFrom="1"
                     android:valueTo="0.88"
                     android:valueType="floatType" />
@@ -341,7 +362,7 @@
                     android:duration="90"
                     android:interpolator="@android:interpolator/accelerate_decelerate"
                     android:propertyName="scaleY"
-                    android:startOffset="630"
+                    android:startOffset="560"
                     android:valueFrom="0.88"
                     android:valueTo="1"
                     android:valueType="floatType" />
@@ -352,18 +373,18 @@
         <aapt:attr name="android:animation">
             <set>
                 <objectAnimator
-                    android:duration="300"
+                    android:duration="280"
                     android:interpolator="@android:interpolator/accelerate_quad"
                     android:propertyName="translateY"
                     android:startOffset="0"
-                    android:valueFrom="-1420"
+                    android:valueFrom="-1010"
                     android:valueTo="0"
                     android:valueType="floatType" />
                 <objectAnimator
                     android:duration="50"
                     android:interpolator="@android:interpolator/decelerate_quad"
                     android:propertyName="scaleY"
-                    android:startOffset="300"
+                    android:startOffset="280"
                     android:valueFrom="1"
                     android:valueTo="0.88"
                     android:valueType="floatType" />
@@ -371,7 +392,7 @@
                     android:duration="90"
                     android:interpolator="@android:interpolator/accelerate_decelerate"
                     android:propertyName="scaleY"
-                    android:startOffset="350"
+                    android:startOffset="330"
                     android:valueFrom="0.88"
                     android:valueTo="1"
                     android:valueType="floatType" />
@@ -382,18 +403,18 @@
         <aapt:attr name="android:animation">
             <set>
                 <objectAnimator
-                    android:duration="300"
+                    android:duration="280"
                     android:interpolator="@android:interpolator/accelerate_quad"
                     android:propertyName="translateY"
-                    android:startOffset="140"
-                    android:valueFrom="-1420"
+                    android:startOffset="115"
+                    android:valueFrom="-1010"
                     android:valueTo="0"
                     android:valueType="floatType" />
                 <objectAnimator
                     android:duration="50"
                     android:interpolator="@android:interpolator/decelerate_quad"
                     android:propertyName="scaleY"
-                    android:startOffset="440"
+                    android:startOffset="395"
                     android:valueFrom="1"
                     android:valueTo="0.88"
                     android:valueType="floatType" />
@@ -401,7 +422,7 @@
                     android:duration="90"
                     android:interpolator="@android:interpolator/accelerate_decelerate"
                     android:propertyName="scaleY"
-                    android:startOffset="490"
+                    android:startOffset="445"
                     android:valueFrom="0.88"
                     android:valueTo="1"
                     android:valueType="floatType" />
@@ -412,27 +433,35 @@
         <aapt:attr name="android:animation">
             <set>
                 <objectAnimator
-                    android:duration="260"
-                    android:interpolator="@android:interpolator/accelerate_quad"
-                    android:propertyName="rotation"
-                    android:startOffset="600"
-                    android:valueFrom="98"
+                    android:duration="390"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
+                    android:propertyName="translateX"
+                    android:startOffset="560"
+                    android:valueFrom="428.0"
                     android:valueTo="0"
                     android:valueType="floatType" />
                 <objectAnimator
-                    android:duration="65"
-                    android:interpolator="@android:interpolator/decelerate_quad"
+                    android:duration="370"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
                     android:propertyName="rotation"
-                    android:startOffset="860"
-                    android:valueFrom="0"
-                    android:valueTo="5"
+                    android:startOffset="560"
+                    android:valueFrom="62"
+                    android:valueTo="0"
                     android:valueType="floatType" />
                 <objectAnimator
-                    android:duration="65"
+                    android:duration="230"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
+                    android:propertyName="translateY"
+                    android:startOffset="530"
+                    android:valueFrom="260.0"
+                    android:valueTo="-95"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="190"
                     android:interpolator="@android:interpolator/accelerate_quad"
-                    android:propertyName="rotation"
-                    android:startOffset="925"
-                    android:valueFrom="5"
+                    android:propertyName="translateY"
+                    android:startOffset="760"
+                    android:valueFrom="-95"
                     android:valueTo="0"
                     android:valueType="floatType" />
             </set>
