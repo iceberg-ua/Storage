@@ -76,7 +76,10 @@ public static class MauiProgram
 		builder.Services.AddSingleton<DatabaseStartup>();
 		builder.Services.AddDbContextFactory<StorageDbContext>((services, options) =>
 			options
-				.UseSqlite($"Data Source={dbPath}")
+				// One query unless it asks for AsSplitQuery. That is EF's default, but left
+				// unsaid EF warns about it, which would fill the log file with noise.
+				.UseSqlite($"Data Source={dbPath}", sqlite =>
+					sqlite.UseQuerySplittingBehavior(QuerySplittingBehavior.SingleQuery))
 				.AddInterceptors(
 					// Gives every connection the unicode_lower function that search relies
 					// on to ignore case outside the ASCII range.

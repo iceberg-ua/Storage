@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backup on Android 11 and older: everything but the log file. Android 12 and later read
+     data_extraction_rules.xml, so change both.
+     Only excludes: one <include> would turn off Android's defaults, and the database and
+     photos would have to be listed by hand. The log is in "external", or in "file" when
+     shared storage was not mounted (MauiProgram.LogDirectory). -->
+<full-backup-content>
+    <exclude domain="external" path="logs" />
+    <exclude domain="file" path="logs" />
+</full-backup-content>

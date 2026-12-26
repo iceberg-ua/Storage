@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Storage.Core.Data;
+using Storage.Core.Models;
 
 namespace Storage.Tests;
 
@@ -42,6 +43,37 @@ public sealed class DatabaseStartupTests : IDisposable
         Assert.True(startup.TryMigrate());
         Assert.True(startup.IsReady);
         Assert.Null(startup.Failure);
+    }
+
+    [Fact]
+    public async Task ALockLeftByAnInterruptedMigrationDoesNotBlockTheNextLaunch()
+    {
+        var factory = new FileFactory(DatabasePath);
+        Assert.True(Create(factory).TryMigrate());
+
+        await using (var context = factory.CreateDbContext())
+        {
+            context.Locations.Add(new Location { Name = "Garage" });
+            await context.SaveChangesAsync();
+            await context.Database.ExecuteSqlAsync(
+                $"INSERT INTO \"__EFMigrationsLock\" (\"Id\", \"Timestamp\") VALUES (1, '2026-12-01 00:00:00')");
+        }
+
+        // Migrate() waits for ever on a lock it finds, so without a limit a regression
+        // would hang the test run instead of failing it.
+        var startup = Create(factory);
+        Assert.True(await Task.Run(startup.TryMigrate).WaitAsync(TimeSpan.FromSeconds(30)));
+
+        await using var after = factory.CreateDbContext();
+        Assert.Equal("Garage", (await after.Locations.SingleAsync()).Name);
+    }
+
+    [Fact]
+    public void AnEmptyDatabaseFileWithoutTheLockTableIsMigrated()
+    {
+        File.WriteAllBytes(DatabasePath, []);
+
+        Assert.True(Create(new FileFactory(DatabasePath)).TryMigrate());
     }
 
     private static DatabaseStartup Create(FileFactory factory) =>

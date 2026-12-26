@@ -133,7 +133,8 @@ Uninstalling the app deletes all of it. There is no export yet.
 ### The log file
 
 The app writes its own messages, every warning and any exception that closes it to a small
-file (two of 256 KB at most). It never leaves the phone by itself. On Android it is on the
+file (two of about 256 KB at most). It never leaves the phone by itself: Android's backup
+skips it (`data_extraction_rules.xml` and `backup_rules.xml`). On Android it is on the
 phone's shared storage, so `adb` can read it from a Release build too:
 
 ```bash
