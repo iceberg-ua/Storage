@@ -84,7 +84,7 @@
                             android:name="item1"
                             android:pivotX="387"
                             android:pivotY="519"
-                            android:translateY="-1300">
+                            android:translateY="-1350">
                             <path
                                 android:fillColor="#011D1E"
                                 android:fillAlpha="0.084"
@@ -136,7 +136,7 @@
                             android:name="item2"
                             android:pivotX="317"
                             android:pivotY="805"
-                            android:translateY="-1350">
+                            android:translateY="-1420">
                             <path
                                 android:fillColor="#011D1E"
                                 android:fillAlpha="0.084"
@@ -188,7 +188,7 @@
                             android:name="item3"
                             android:pivotX="610"
                             android:pivotY="805"
-                            android:translateY="-1350">
+                            android:translateY="-1420">
                             <path
                                 android:fillColor="#011D1E"
                                 android:fillAlpha="0.084"
@@ -326,7 +326,7 @@
                     android:interpolator="@android:interpolator/accelerate_quad"
                     android:propertyName="translateY"
                     android:startOffset="280"
-                    android:valueFrom="-1300"
+                    android:valueFrom="-1350"
                     android:valueTo="0"
                     android:valueType="floatType" />
                 <objectAnimator
@@ -356,7 +356,7 @@
                     android:interpolator="@android:interpolator/accelerate_quad"
                     android:propertyName="translateY"
                     android:startOffset="0"
-                    android:valueFrom="-1350"
+                    android:valueFrom="-1420"
                     android:valueTo="0"
                     android:valueType="floatType" />
                 <objectAnimator
@@ -386,7 +386,7 @@
                     android:interpolator="@android:interpolator/accelerate_quad"
                     android:propertyName="translateY"
                     android:startOffset="140"
-                    android:valueFrom="-1350"
+                    android:valueFrom="-1420"
                     android:valueTo="0"
                     android:valueType="floatType" />
                 <objectAnimator
