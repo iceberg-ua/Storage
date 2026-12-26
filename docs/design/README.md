@@ -78,7 +78,7 @@ Icons are the mockups' own SVG paths, copied into `Controls/Icons.cs` and drawn 
 colours. Shadows are the mockups' box-shadows, as the `…Shadow` resources in `Styles.xaml`.
 
 Type is Plus Jakarta Sans: 30 ExtraBold for tab titles (`Display`), 22 ExtraBold for page
-titles (`Title`), 18 Bold for sections, 13 Bold for field labels, 13 Regular for captions.
+titles and the app's name on Home (`Title`), 18 Bold for sections, 13 Bold for field labels, 13 Regular for captions.
 Jakarta has no Cyrillic, so Ukrainian text is drawn in Manrope at the same weight (Regular,
 SemiBold, Bold, ExtraBold), letter by letter where Jakarta has no glyph
 (`Platforms/Android/CyrillicFallbackFontManager.cs`, Android 10 and later). The mockups
@@ -160,7 +160,8 @@ code and delete the line. An open question (rather than a decided difference) be
   are Android's native alert, which the mockups do not draw.
 
 **Home** (`home.html`)
-- No settings button (there is no settings page yet).
+- No settings button (there is no settings page yet; planned in
+  [VOL-98](https://linear.app/melnyk/issue/VOL-98)).
 
 **Tags** (`tags.html`)
 - Swiping a row left shows Delete, as on Locations. The rows share one card, so there the red

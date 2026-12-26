@@ -18,7 +18,7 @@
                 <VerticalStackLayout Spacing="2">
                     <Label Text="{Binding Summary}" Style="{StaticResource Caption}" FontFamily="JakartaSemiBold" />
                     <Label Text="{x:Static strings:AppResources.App_Name}"
-                           Style="{StaticResource Display}"
+                           Style="{StaticResource Title}"
                            SemanticProperties.HeadingLevel="Level1" />
                 </VerticalStackLayout>
 
