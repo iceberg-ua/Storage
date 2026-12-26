@@ -320,6 +320,12 @@
                     Style="{StaticResource AccentButton}"
                     IsVisible="False"
                     Clicked="OnSettingsClicked" />
+            <!-- For a camera that failed, not one that is missing or not allowed. -->
+            <Button x:Name="RetryButton"
+                    Text="{x:Static strings:AppResources.Camera_TryAgain}"
+                    Style="{StaticResource AccentButton}"
+                    IsVisible="False"
+                    Clicked="OnRetryClicked" />
             <!-- Snap only: a camera that cannot open must not stop a new item. -->
             <Button x:Name="ContinueButton"
                     Text="{x:Static strings:AppResources.Camera_ContinueWithout}"

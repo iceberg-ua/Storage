@@ -715,6 +715,10 @@
     <value>Open app settings</value>
     <comment>Button.</comment>
   </data>
+  <data name="Camera_TryAgain" xml:space="preserve">
+    <value>Try again</value>
+    <comment>Button, after the camera failed to open or to take a photo.</comment>
+  </data>
   <data name="Camera_ContinueWithout" xml:space="preserve">
     <value>Continue without the camera</value>
     <comment>Button.</comment>
@@ -732,7 +736,7 @@
     <comment>Message on the camera screen.</comment>
   </data>
   <data name="Camera_DidNotStart" xml:space="preserve">
-    <value>The camera did not finish starting up. Go back and try again.</value>
+    <value>The camera did not finish starting up.</value>
     <comment>Message on the camera screen.</comment>
   </data>
   <data name="Camera_CouldNotOpen" xml:space="preserve">

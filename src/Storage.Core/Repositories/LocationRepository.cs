@@ -14,13 +14,21 @@ public class LocationRepository : ILocationRepository
         _contextFactory = contextFactory;
     }
 
+    // Sorted here rather than in SQL: SQLite orders by character code, which puts "Єдина"
+    // after "Яма" and "Ä" after "Z". By the rules of the app's language instead, ignoring
+    // case, so every list of locations agrees. Id settles two of the same name.
+    private static List<Location> InNameOrder(IEnumerable<Location> locations) =>
+        locations
+            .OrderBy(l => l.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ThenBy(l => l.Id)
+            .ToList();
+
     public async Task<IEnumerable<Location>> GetAllAsync()
     {
         await using var context = await _contextFactory.CreateDbContextAsync();
-        return await context.Locations
+        return InNameOrder(await context.Locations
             .Include(l => l.Parent)
-            .OrderBy(l => l.Name)
-            .ToListAsync();
+            .ToListAsync());
     }
 
     public async Task<Location?> GetByIdAsync(int id)
@@ -36,21 +44,17 @@ public class LocationRepository : ILocationRepository
     public async Task<IEnumerable<Location>> GetRootLocationsAsync()
     {
         await using var context = await _contextFactory.CreateDbContextAsync();
-        return await context.Locations
+        return InNameOrder(await context.Locations
             .Where(l => l.ParentId == null)
-            // Folded, like the cards and chips, so every list of locations agrees on
-            // where "attic" goes relative to "Garage".
-            .OrderBy(l => StorageDbContext.UnicodeLower(l.Name))
-            .ToListAsync();
+            .ToListAsync());
     }
 
     public async Task<IEnumerable<Location>> GetChildrenAsync(int parentId)
     {
         await using var context = await _contextFactory.CreateDbContextAsync();
-        return await context.Locations
+        return InNameOrder(await context.Locations
             .Where(l => l.ParentId == parentId)
-            .OrderBy(l => StorageDbContext.UnicodeLower(l.Name))
-            .ToListAsync();
+            .ToListAsync());
     }
 
     public Task<IReadOnlyList<PlaceCard>> GetTopLevelCardsAsync() => GetCardsAsync(parentId: null);
@@ -69,10 +73,9 @@ public class LocationRepository : ILocationRepository
         // through every level below it, which one SQL query per card would make slow,
         // and the app holds a few hundred locations at most. The whole tree even for
         // one parent's cards: what is below a child is only known by walking it.
-        var locations = await context.Locations
+        var locations = InNameOrder(await context.Locations
             .AsNoTracking()
-            .OrderBy(l => StorageDbContext.UnicodeLower(l.Name))
-            .ToListAsync();
+            .ToListAsync());
 
         var itemCounts = await context.Items
             .Where(i => i.LocationId != null)
@@ -242,9 +245,7 @@ public class LocationRepository : ILocationRepository
                 EF.Functions.Like(StorageDbContext.UnicodeLower(l.Description)!, pattern, LikePattern.Escape));
         }
 
-        return await locations
-            .OrderBy(l => l.Name)
-            .ToListAsync();
+        return InNameOrder(await locations.ToListAsync());
     }
 
     public async Task<IReadOnlyList<Location>> FindAsync(string? text, int? withinLocationId)
@@ -269,9 +270,7 @@ public class LocationRepository : ILocationRepository
                 EF.Functions.Like(StorageDbContext.UnicodeLower(l.Description)!, pattern, LikePattern.Escape));
         }
 
-        return await locations
-            .OrderBy(l => StorageDbContext.UnicodeLower(l.Name))
-            .ToListAsync();
+        return InNameOrder(await locations.ToListAsync());
     }
 
     public async Task<Location> AddAsync(Location location)
