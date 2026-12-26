@@ -63,6 +63,7 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
     [ObservableProperty]
     private string _locationPath = string.Empty;
 
+    /// <summary>In the phone's time zone, unlike the stored one: the page shows it as a date.</summary>
     [ObservableProperty]
     private DateTime _createdAt;
 
@@ -134,7 +135,7 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
             Name = item.Name;
             Description = item.Description;
             Quantity = item.Quantity;
-            CreatedAt = item.CreatedAt;
+            CreatedAt = item.CreatedAt.ToLocalTime();
             Photos = new ObservableCollection<ItemPhoto>(item.Photos.OrderBy(p => p.SortOrder));
             Tags = new ObservableCollection<Tag>(item.Tags.OrderBy(t => t.Name));
 

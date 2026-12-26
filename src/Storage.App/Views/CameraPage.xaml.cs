@@ -92,6 +92,15 @@ public partial class CameraPage : ContentPage, IQueryAttributable
 
     private Window? _window;
     private bool _previewRunning;
+
+    // Set while the preview starts, and what the camera reported meanwhile: the toolkit
+    // raises most failed starts as ErrorOccurred and returns as if they had worked.
+    private bool _isStarting;
+    private Exception? _startError;
+
+    // The message on show is about the camera permission, so it is out of date once that
+    // has been granted.
+    private bool _needsPermission;
     private bool _isClosing;
 
     public CameraPage(IPhotoService photoService, IImageCompressor compressor, ILocationRepository locationRepository, PlacePicker placePicker)
@@ -105,6 +114,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         BindableLayout.SetItemsSource(SnapStrip, _strip);
         Camera.MediaCaptured += OnMediaCaptured;
         Camera.MediaCaptureFailed += OnMediaCaptureFailed;
+        Camera.ErrorOccurred += OnCameraError;
     }
 
     // "snap" turns on the new-item flow; "locationId" is where the item starts out. Only
@@ -162,6 +172,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         // so a capture callback already in flight cannot land on a dead handler.
         Camera.MediaCaptured -= OnMediaCaptured;
         Camera.MediaCaptureFailed -= OnMediaCaptureFailed;
+        Camera.ErrorOccurred -= OnCameraError;
 
         // StopCameraPreview only *starts* the unbind; it finishes on the platform's own
         // camera thread. Disconnecting the handler in the same breath disposes the native
@@ -218,20 +229,31 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             // "don't ask again" — at that point only app settings can undo it.
             if (Permissions.ShouldShowRationale<Permissions.Camera>())
             {
-                ShowMessage(AppResources.Camera_NeedsAccess, offerGallery: true);
+                ShowMessage(AppResources.Camera_NeedsAccess, offerGallery: true, needsPermission: true);
             }
             else
             {
                 ShowMessage(
                     AppResources.Camera_AccessOff,
                     offerGallery: true,
-                    offerSettings: true);
+                    offerSettings: true,
+                    needsPermission: true);
             }
 
             return;
         }
 
-        var cameras = await Camera.GetAvailableCameras(CancellationToken.None);
+        IReadOnlyList<CameraInfo> cameras;
+        try
+        {
+            cameras = await Camera.GetAvailableCameras(CancellationToken.None);
+        }
+        catch (Exception ex)
+        {
+            ShowCouldNotOpen(ex);
+            return;
+        }
+
         if (cameras.Count == 0)
         {
             ShowMessage(AppResources.Camera_NoCamera, offerGallery: true);
@@ -263,27 +285,67 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             if (_previewRunning || _isClosing)
                 return;
 
+            // Before the handler is there: connecting it can already report a failure.
+            _startError = null;
+            _isStarting = true;
+
             if (!await WaitForHandlerAsync())
             {
                 ShowMessage(
                     AppResources.Camera_DidNotStart,
-                    offerGallery: true);
+                    offerGallery: true,
+                    offerRetry: true);
                 return;
             }
 
             await Camera.StartCameraPreview(CancellationToken.None);
+
+            if (_startError is { } error)
+            {
+                // Nothing may stay bound behind the message.
+                Camera.StopCameraPreview();
+                ShowCouldNotOpen(error);
+                return;
+            }
+
             _previewRunning = true;
         }
         catch (Exception ex)
         {
             // A camera the previous owner has not finished releasing lands here. Say so
             // rather than letting it surface as an unhandled native crash.
-            ShowMessage($"{AppResources.Camera_CouldNotOpen}\n\n{ex.Message}", offerGallery: true);
+            ShowCouldNotOpen(ex);
         }
         finally
         {
+            _isStarting = false;
             _cameraGate.Release();
         }
+    }
+
+    private void ShowCouldNotOpen(Exception ex) =>
+        ShowMessage($"{AppResources.Camera_CouldNotOpen}\n\n{ex.Message}", offerGallery: true, offerRetry: true);
+
+    private void OnCameraError(object? sender, ErrorOccurredEventArgs e)
+    {
+        if (_isClosing)
+            return;
+
+        // The start shows it itself once it returns.
+        if (_isStarting)
+        {
+            _startError = e.Exception;
+            return;
+        }
+
+        // Only over the live preview: a review, or a message already on show (the one about
+        // the permission, say), stays. _previewRunning is left alone, so that Try again
+        // stops whatever is still bound before it starts over.
+        Dispatcher.Dispatch(() =>
+        {
+            if (!_isClosing && LiveLayer.IsVisible)
+                ShowCouldNotOpen(e.Exception);
+        });
     }
 
     // The CameraView lives inside LiveLayer, which starts collapsed, so its handler is
@@ -347,8 +409,15 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         }
     }
 
-    private void ShowMessage(string message, bool offerGallery = false, bool offerSettings = false)
+    private void ShowMessage(
+        string message,
+        bool offerGallery = false,
+        bool offerSettings = false,
+        bool offerRetry = false,
+        bool needsPermission = false)
     {
+        _needsPermission = needsPermission;
+        RetryButton.IsVisible = offerRetry;
         MessageLabel.Text = message;
         GalleryFallbackButton.IsVisible = offerGallery;
         SettingsButton.IsVisible = offerSettings;
@@ -382,7 +451,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
         }
         catch (Exception ex)
         {
-            ShowMessage($"{AppResources.Camera_CouldNotTake}\n\n{ex.Message}", offerGallery: true);
+            ShowMessage($"{AppResources.Camera_CouldNotTake}\n\n{ex.Message}", offerGallery: true, offerRetry: true);
         }
     }
 
@@ -443,7 +512,7 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             return;
 
         Dispatcher.Dispatch(() =>
-            ShowMessage($"{AppResources.Camera_CouldNotTake}\n\n{e.FailureReason}", offerGallery: true));
+            ShowMessage($"{AppResources.Camera_CouldNotTake}\n\n{e.FailureReason}", offerGallery: true, offerRetry: true));
     }
 
     private void ShowReview()
@@ -554,6 +623,17 @@ public partial class CameraPage : ContentPage, IQueryAttributable
             if (LiveLayer.IsVisible)
                 await StartPreviewAsync();
         }
+    }
+
+    // From the start: the camera may have failed with its preview still bound, or before
+    // there was a camera to bind.
+    private async void OnRetryClicked(object? sender, EventArgs e)
+    {
+        if (_isClosing || !MessageLayer.IsVisible)
+            return;
+
+        await StopPreviewAsync();
+        await StartAsync();
     }
 
     private void OnSettingsClicked(object? sender, EventArgs e) => AppInfo.Current.ShowSettingsUI();
@@ -856,8 +936,17 @@ public partial class CameraPage : ContentPage, IQueryAttributable
     {
         // Only the live state owns the camera; a review in progress must survive
         // backgrounding untouched.
-        if (!_isClosing && LiveLayer.IsVisible)
+        if (_isClosing)
+            return;
+
+        if (LiveLayer.IsVisible)
             await ShowLiveAsync();
+
+        // Back from the phone's settings with the permission granted. Only checked, never
+        // asked for here: the prompt would come up on every return to the app.
+        else if (MessageLayer.IsVisible && _needsPermission &&
+                 await Permissions.CheckStatusAsync<Permissions.Camera>() == PermissionStatus.Granted)
+            await StartAsync();
     }
 
     private void SetBusy(bool busy)

@@ -2,6 +2,10 @@ using Storage.Core.Models;
 
 namespace Storage.Core.Repositories;
 
+/// <remarks>
+/// Every list of locations comes in name order, by the rules of the current culture and
+/// ignoring case.
+/// </remarks>
 public interface ILocationRepository
 {
     Task<IEnumerable<Location>> GetAllAsync();

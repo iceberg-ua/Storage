@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using Storage.Core.Data;
 using Storage.Core.Models;
@@ -961,6 +962,51 @@ public class RepositoryTests : IDisposable
         Assert.Equal(
             (await locationRepo.GetTopLevelCardsAsync()).Select(c => c.Location.Name),
             (await locationRepo.GetRootLocationsAsync()).Select(l => l.Name));
+    }
+
+    // By the language's alphabet, not by character code, which gives Гараж, Яма, Єдина,
+    // Інше, Їдальня, Ґанок, and puts Ä after Z.
+    [Theory]
+    [InlineData("uk", "Гараж|ґанок|Єдина|Інше|Їдальня|Яма")]
+    [InlineData("de", "Abstellraum|Ähren|Boden|Öfen|Ordner|Zimmer")]
+    public async Task EveryListOfLocationsSortsByTheLanguage(string language, string inOrder)
+    {
+        var names = inOrder.Split('|');
+        var locationRepo = new LocationRepository(_db);
+        var house = await locationRepo.AddAsync(new Location { Name = "House" });
+        foreach (var name in names.Order(StringComparer.Ordinal))
+            await locationRepo.AddAsync(new Location { Name = name, ParentId = house.Id });
+
+        var before = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(language);
+        try
+        {
+            Assert.Equal(names, (await locationRepo.GetChildCardsAsync(house.Id)).Select(c => c.Location.Name));
+            Assert.Equal(names, (await locationRepo.GetChildrenAsync(house.Id)).Select(l => l.Name));
+            Assert.Equal(names, (await locationRepo.FindAsync(null, house.Id)).Select(l => l.Name));
+
+            // The same at the top level.
+            await locationRepo.DeleteAsync(house.Id);
+            Assert.Equal(names, (await locationRepo.GetTopLevelCardsAsync()).Select(c => c.Location.Name));
+            Assert.Equal(names, (await locationRepo.GetRootLocationsAsync()).Select(l => l.Name));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = before;
+        }
+    }
+
+    // The item page converts it to local time, which a time of unknown kind would get wrong.
+    [Fact]
+    public async Task TheAddedTimeComesBackAsUtc()
+    {
+        var itemRepo = new ItemRepository(_db);
+        var added = await itemRepo.AddAsync(new Item { Name = "Drill" });
+
+        var stored = (await itemRepo.GetByIdAsync(added.Id))!.CreatedAt;
+
+        Assert.Equal(DateTimeKind.Utc, stored.Kind);
+        Assert.Equal(added.CreatedAt, stored);
     }
 
     [Fact]
