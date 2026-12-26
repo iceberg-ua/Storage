@@ -48,6 +48,11 @@ public class ItemRepository : IItemRepository
             .Include(i => i.Photos.OrderBy(p => p.SortOrder))
             .Where(i => i.LocationId == locationId)
             .OrderByDescending(i => i.CreatedAt)
+            // Id breaks ties, as in FindAsync.
+            .ThenByDescending(i => i.Id)
+            // Tags and photos in a query each. Joined into one, an item with 5 tags and
+            // 10 photos comes back as 50 rows, and a location has no paging to limit that.
+            .AsSplitQuery()
             .ToListAsync();
     }
 
