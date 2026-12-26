@@ -633,9 +633,15 @@ public partial class FindViewModel : ObservableObject, IQueryAttributable
             return;
         }
 
-        var name = await Shell.Current.DisplayActionSheetAsync(AppResources.Find_SearchByTag, AppResources.Common_Cancel, null, choices.Select(t => t.Name).ToArray());
-        if (choices.FirstOrDefault(t => t.Name == name) is { } tag)
-            await AddTagFilterAsync(tag);
+        // The sheet answers with the text of the button tapped, Cancel's included, so a tag
+        // of that name is listed as "tag: Cancel" to tell the two apart.
+        var cancel = AppResources.Common_Cancel;
+        var labels = choices.Select(t => t.Name == cancel ? Loc.Format(AppResources.Find_TagFilter, t.Name) : t.Name).ToArray();
+
+        var chosen = await Shell.Current.DisplayActionSheetAsync(AppResources.Find_SearchByTag, cancel, null, labels);
+        var index = Array.IndexOf(labels, chosen);
+        if (index >= 0)
+            await AddTagFilterAsync(choices[index]);
     }
 
     [RelayCommand]
