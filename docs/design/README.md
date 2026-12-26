@@ -35,7 +35,7 @@ a few lead nowhere (`href="#"`), such as "See all" on Home. The font
 | `tags.html` | `Views/TagsPage.xaml` |
 | `edit-tag.html` | `Views/EditTagPage.xaml` |
 | `new-tag.html` | the same for a new tag, with the custom colour open |
-| `app-icon.html` | `Resources/AppIcon/appicon.svg` (teal), `Resources/AppIcon/appiconfg.svg` (the box), `Resources/AppIcon/appiconmono.svg` (themed icon), `Resources/Splash/splash.svg` (the same box) |
+| `app-icon.html` | `Resources/AppIcon/appicon.svg` (teal), `Resources/AppIcon/appiconfg.svg` (the mark), `Resources/AppIcon/appiconmono.svg` (themed icon), `Resources/Splash/splash.svg` (the same mark), `Platforms/Android/Resources/drawable/splash_animated.xml` (its animation) |
 
 Three screens also have a dark-mode version, to review the dark theme against:
 `home-dark.html`, `location-dark.html` and `item-form-dark.html`. The other screens follow the
@@ -118,27 +118,29 @@ its light screen changes.
 
 ## App icon
 
-The **Tile box**: a white organiser box with a lid, its front split into four compartments,
-three of them full and one empty. It is the tile grid from the location cards, made into a box,
-drawn in soft 3D: light from above, coral items set into dark compartments, a shadow under the
-lid and the box.
+**Lid and tiles**: a storage box reduced to its lid and what is in it. A white lid with a
+handle, three coral items of different sizes, and one empty compartment, on plain Primary with
+soft shadows. The box itself is not drawn.
 
-- **App icon:** `appiconfg.svg` is the box, `appicon.svg` the lit teal behind it. Both are drawn
-  on the 108-unit Android adaptive canvas. A device shows only the central 72 units and masks
-  them to a circle, squircle or square; the mockup's previews crop to the same 72 units. The box
+- **App icon:** `appiconfg.svg` is the mark, `appicon.svg` the teal behind it. Both are drawn on
+  the 108-unit Android adaptive canvas. A device shows only the central 72 units and masks them
+  to a circle, squircle or square; the mockup's previews crop to the same 72 units. The mark
   stays inside the 66-unit safe circle, so no mask cuts it.
-- **Depth is gradients only.** No SVG filters (blur, drop shadow): MAUI's build turns the SVGs
-  into PNGs with its own renderer, which may not draw them as a browser does.
-- **Splash screen:** the same box (`splash.svg`, a copy of `appiconfg.svg`; change both together)
-  on flat Primary, as a splash background can only be one colour. Android 12+ shows it in a
-  circle.
-- **Themed icon (Android 13+):** `appiconmono.svg`, the box as one flat shape. Android uses only
-  a drawing's shape and tints it from the wallpaper, so the shaded box would come out as a solid
-  block. Here the dash on the lid, the line under it and the compartments are cut out, and a full
-  compartment has its item inside. The csproj passes it as the icon's `MonochromeFile`.
+- **No SVG filters** (blur, drop shadow): MAUI's build turns the SVGs into PNGs with its own
+  renderer, which may not draw them as a browser does. Shadows are stacked see-through shapes.
+- **Splash screen:** the same mark (`splash.svg`, a copy of `appiconfg.svg`) on flat Primary, as
+  a splash background can only be one colour. Android 12+ shows it in a circle.
+- **Splash animation (Android 12+):** `Platforms/Android/Resources/drawable/splash_animated.xml`.
+  It starts with the lid open and the compartments empty; the items pop in one after another and
+  the lid closes, in 900 ms. It ends on the same drawing as `splash.svg`, so change the two
+  together. `SplashExit.cs` keeps the splash up until it has run. Older Android versions and iOS
+  show the still mark: they have no animated splash.
+- **Themed icon (Android 13+):** `appiconmono.svg`, the mark as one flat shape. Android uses only
+  a drawing's shape and tints it from the wallpaper, so the empty compartment is an outline here
+  and the lid's handle is cut out. The csproj passes it as the icon's `MonochromeFile`.
 
 The mockup loads the app's own SVG files, so it can't drift from them; only the themed previews
-are drawn in it, as they need a tint.
+are drawn in it, as they need a tint. It shows the splash still, as it ends.
 
 ## Known differences
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MAUI's splash theme with the animated icon in place of the still one. The background
+         colour still comes from MauiSplashScreen in the csproj. SplashExit.cs keeps the
+         splash up until the animation has run. -->
+    <style name="Komora.SplashTheme" parent="Maui.SplashTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_animated</item>
+        <item name="android:windowSplashScreenAnimationDuration">900</item>
+    </style>
+</resources>
