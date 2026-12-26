@@ -7,7 +7,7 @@ using Storage.App.Services;
 
 namespace Storage.App;
 
-[Activity(Theme = "@style/Maui.SplashTheme", MainLauncher = true, LaunchMode = LaunchMode.SingleTop, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
+[Activity(Theme = "@style/Komora.SplashTheme", MainLauncher = true, LaunchMode = LaunchMode.SingleTop, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
 public class MainActivity : MauiAppCompatActivity
 {
 	protected override void OnCreate(Bundle? savedInstanceState)
@@ -15,6 +15,9 @@ public class MainActivity : MauiAppCompatActivity
 		ApplyLanguage();
 		base.OnCreate(savedInstanceState);
 		WatchSystemBars();
+
+		if (OperatingSystem.IsAndroidVersionAtLeast(31))
+			SplashScreen.SetOnExitAnimationListener(new SplashExit());
 	}
 
 	// Keeps SystemBars up to date with the space the status bar, the gesture or button bar

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The theme the app starts with (MainActivity). MAUI's own, with a still splash; from
+         Android 12 values-v31/styles.xml animates it. -->
+    <style name="Komora.SplashTheme" parent="Maui.SplashTheme" />
+</resources>

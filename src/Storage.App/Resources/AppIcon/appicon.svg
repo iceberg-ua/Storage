@@ -1,14 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg width="456" height="456" viewBox="0 0 108 108" version="1.1" xmlns="http://www.w3.org/2000/svg">
-    <!-- The teal behind the Tile box: lit from above, with a glow on the floor under the box. -->
-    <defs>
-        <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A8580"/><stop offset="0.5" stop-color="#045F5F"/><stop offset="1" stop-color="#06706D"/></linearGradient>
-        <radialGradient id="top" gradientUnits="userSpaceOnUse" cx="54" cy="0" r="50"><stop offset="0" stop-color="#1CC4B6" stop-opacity="0.95"/><stop offset="1" stop-color="#1CC4B6" stop-opacity="0"/></radialGradient>
-        <radialGradient id="floor" gradientUnits="userSpaceOnUse" cx="54" cy="108" r="50"><stop offset="0" stop-color="#0FA39A" stop-opacity="0.75"/><stop offset="1" stop-color="#0FA39A" stop-opacity="0"/></radialGradient>
-        <radialGradient id="sides" gradientUnits="userSpaceOnUse" cx="54" cy="54" r="52"><stop offset="0" stop-color="#013436" stop-opacity="0"/><stop offset="0.55" stop-color="#013436" stop-opacity="0"/><stop offset="1" stop-color="#013436" stop-opacity="0.7"/></radialGradient>
-    </defs>
-    <rect width="108" height="108" fill="url(#base)"/>
-    <rect width="108" height="108" fill="url(#sides)"/>
-    <rect width="108" height="108" fill="url(#top)"/>
-    <rect width="108" height="108" fill="url(#floor)"/>
+    <!-- The teal behind the mark: Primary, plain. -->
+    <rect width="108" height="108" fill="#0F6E6E"/>
 </svg>
