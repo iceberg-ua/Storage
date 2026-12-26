@@ -138,7 +138,7 @@
                                                 HeightRequest="22"
                                                 StrokeShape="RoundRectangle 11"
                                                 StrokeThickness="2"
-                                                Stroke="{AppThemeBinding Light={StaticResource Hairline}, Dark={StaticResource HairlineDark}}"
+                                                Stroke="{AppThemeBinding Light={StaticResource InkMuted}, Dark={StaticResource InkMutedDark}}"
                                                 VerticalOptions="Center"
                                                 AutomationProperties.IsInAccessibleTree="False">
                                             <Border.Triggers>

@@ -57,7 +57,7 @@
                                         </Grid.GestureRecognizers>
                                         <Grid.Triggers>
                                             <DataTrigger TargetType="Grid" Binding="{Binding IsPrimary}" Value="True">
-                                                <Setter Property="SemanticProperties.Description" Value="Main photo" />
+                                                <Setter Property="SemanticProperties.Description" Value="{x:Static strings:AppResources.ItemForm_MainPhoto}" />
                                             </DataTrigger>
                                         </Grid.Triggers>
                                     <Border WidthRequest="28"
@@ -67,7 +67,7 @@
                                             VerticalOptions="End"
                                             StrokeThickness="0"
                                             StrokeShape="RoundRectangle 14"
-                                            BackgroundColor="#D9FFFFFF"
+                                            BackgroundColor="{StaticResource OnPhotoHeart}"
                                             AutomationProperties.IsInAccessibleTree="False">
                                         <!-- Lifted by the heart's offset: its outline is centred
                                              1.07 grid units below the grid's middle, 0.7 at 16/24. -->
@@ -276,7 +276,7 @@
                                                 VerticalOptions="Center"
                                                 StrokeThickness="0"
                                                 StrokeShape="RoundRectangle 12"
-                                                BackgroundColor="#33FFFFFF">
+                                                BackgroundColor="{StaticResource ChipCross}">
                                             <controls:Icon Glyph="{x:Static controls:Icons.Close}"
                                                            Size="10"
                                                            Weight="3.5"

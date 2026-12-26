@@ -19,17 +19,23 @@
                     <SwipeItems>
                         <SwipeItemView Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LocationsViewModel}}, Path=DeletePlaceCommand}"
                                        CommandParameter="{Binding .}">
-                            <Grid BackgroundColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}"
-                                  WidthRequest="96">
-                                <VerticalStackLayout Spacing="4" HorizontalOptions="Center" VerticalOptions="Center">
-                                    <controls:Icon Glyph="{x:Static controls:Icons.Trash}"
-                                                   Color="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}" />
-                                    <Label Text="{x:Static strings:AppResources.Common_Delete}"
-                                           FontFamily="JakartaBold"
-                                           FontSize="14"
-                                           TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}"
-                                           HorizontalOptions="Center" />
-                                </VerticalStackLayout>
+                            <!-- A card of its own, 8 from the row it belongs to: a square block
+                                 would leave notches beside the row's rounded corners. -->
+                            <Grid WidthRequest="96" Padding="8,0,0,0">
+                                <Border Style="{StaticResource Card}"
+                                        Padding="0"
+                                        StrokeShape="RoundRectangle 22"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}">
+                                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center" VerticalOptions="Center">
+                                        <controls:Icon Glyph="{x:Static controls:Icons.Trash}"
+                                                       Color="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}" />
+                                        <Label Text="{x:Static strings:AppResources.Common_Delete}"
+                                               FontFamily="JakartaBold"
+                                               FontSize="14"
+                                               TextColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}"
+                                               HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
                             </Grid>
                         </SwipeItemView>
                     </SwipeItems>

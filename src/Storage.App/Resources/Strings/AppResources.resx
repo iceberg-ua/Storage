@@ -199,6 +199,10 @@
     <value>one: {0} sub-location | other: {0} sub-locations</value>
     <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. The space after {0} is a no-break space, so the number stays with its word.</comment>
   </data>
+  <data name="Count_ItemsDirectlyHere" xml:space="preserve">
+    <value>one: {0} item directly here | other: {0} items directly here</value>
+    <comment>Counted, as Count_LocationsInside. Read by the screen reader for the Place_ItemsDirectlyHere heading, not shown.</comment>
+  </data>
   <data name="Count_LocationsInside" xml:space="preserve">
     <value>one: {0} location inside | other: {0} locations inside</value>
     <comment>Counted: one form per category, "category: text", separated by "|". English and German need one and other; Ukrainian needs one, few and many. {0} is the number. The space after {0} is a no-break space, so the number stays with its word. Read by the screen reader for the Place_LocationsInside heading, not shown.</comment>
@@ -237,11 +241,11 @@
   </data>
   <data name="Photos_Limit" xml:space="preserve">
     <value>An item takes up to {0} photos.</value>
-    <comment>{0} is the limit (5).</comment>
+    <comment>{0} is the limit (10).</comment>
   </data>
   <data name="Photos_LimitTapNext" xml:space="preserve">
     <value>An item takes up to {0} photos. Tap Next to describe it.</value>
-    <comment>{0} is the limit (5). "Next" is the camera's button.</comment>
+    <comment>{0} is the limit (10). "Next" is the camera's button.</comment>
   </data>
   <data name="Home_OpensFind" xml:space="preserve">
     <value>Opens the Find tab</value>
@@ -310,6 +314,10 @@
   <data name="Place_LocationsInside" xml:space="preserve">
     <value>Locations inside</value>
     <comment>Heading over the locations directly inside this one, shown as tiles.</comment>
+  </data>
+  <data name="Place_ItemsDirectlyHere" xml:space="preserve">
+    <value>Items directly here</value>
+    <comment>Heading over the items stored in this location itself, when its sub-locations hold more.</comment>
   </data>
   <data name="Place_Items" xml:space="preserve">
     <value>Items</value>
@@ -412,11 +420,11 @@
     <comment>Menu choice.</comment>
   </data>
   <data name="Item_DeleteTitle" xml:space="preserve">
-    <value>Delete Item</value>
+    <value>Delete item</value>
     <comment>Question title.</comment>
   </data>
   <data name="Item_DeleteConfirm" xml:space="preserve">
-    <value>Are you sure you want to delete '{0}'?</value>
+    <value>Delete “{0}”?</value>
     <comment>{0} is the item name.</comment>
   </data>
   <data name="Item_CouldNotDelete" xml:space="preserve">
@@ -430,6 +438,10 @@
   <data name="ItemForm_Save" xml:space="preserve">
     <value>Save item</value>
     <comment>Button.</comment>
+  </data>
+  <data name="ItemForm_MainPhoto" xml:space="preserve">
+    <value>Main photo</value>
+    <comment>Read by the screen reader on the main photo's heart, not shown.</comment>
   </data>
   <data name="ItemForm_MakeMainPhoto" xml:space="preserve">
     <value>Make this the main photo</value>
@@ -477,11 +489,11 @@
   </data>
   <data name="ItemForm_PhotosNone" xml:space="preserve">
     <value>Up to {0} photos</value>
-    <comment>Under the photos; {0} is the limit (5).</comment>
+    <comment>Under the photos; {0} is the limit (10).</comment>
   </data>
   <data name="ItemForm_PhotosOne" xml:space="preserve">
     <value>1 of {0} photos</value>
-    <comment>Under the photos; {0} is the limit (5).</comment>
+    <comment>Under the photos; {0} is the limit (10).</comment>
   </data>
   <data name="ItemForm_PhotosSome" xml:space="preserve">
     <value>{0} of {1} photos · the filled heart marks the main photo</value>
@@ -504,7 +516,7 @@
     <comment>Button.</comment>
   </data>
   <data name="LocationForm_AddItemHere" xml:space="preserve">
-    <value>Add item here</value>
+    <value>New item here</value>
     <comment>Button.</comment>
   </data>
   <data name="LocationForm_AddItemHereDescription" xml:space="preserve">
@@ -620,7 +632,7 @@
     <comment>Error title.</comment>
   </data>
   <data name="LocationDelete_Confirm" xml:space="preserve">
-    <value>Delete '{0}'?</value>
+    <value>Delete “{0}”?</value>
     <comment>{0} is a location name.</comment>
   </data>
   <data name="LocationDelete_SubsToTopLevel" xml:space="preserve">
@@ -656,7 +668,7 @@
     <comment>Question title.</comment>
   </data>
   <data name="LocationDelete_SureBody" xml:space="preserve">
-    <value>Are you sure you want to delete '{0}' and its {1}? This can't be undone.</value>
+    <value>Delete “{0}” and its {1}? This can't be undone.</value>
     <comment>{0} is the location, {1} what is inside it.</comment>
   </data>
   <data name="LocationDelete_DeleteAll" xml:space="preserve">
@@ -852,7 +864,7 @@
     <comment>Read by the screen reader, not shown.</comment>
   </data>
   <data name="Find_RemoveLocationFilter" xml:space="preserve">
-    <value>Remove the location filter and search everywhere</value>
+    <value>Remove the location filter {0} and search everywhere</value>
     <comment>Read by the screen reader, not shown.</comment>
   </data>
   <data name="Find_SearchInOneLocation" xml:space="preserve">
@@ -1093,7 +1105,7 @@
   </data>
   <data name="Tag_Save" xml:space="preserve">
     <value>Save tag</value>
-    <comment>Button.</comment>
+    <comment>Button for a new tag; an existing one has Common_SaveChanges.</comment>
   </data>
   <data name="Tag_Delete" xml:space="preserve">
     <value>Delete tag</value>
@@ -1112,7 +1124,7 @@
     <comment>Under the name field.</comment>
   </data>
   <data name="Tag_NameTaken" xml:space="preserve">
-    <value>A tag called '{0}' already exists (names ignore case)</value>
+    <value>A tag called “{0}” already exists (names ignore case)</value>
     <comment>Under the name field.</comment>
   </data>
   <data name="Tag_Colour" xml:space="preserve">
@@ -1144,7 +1156,7 @@
     <comment>Message, when the tag was deleted meanwhile.</comment>
   </data>
   <data name="TagDelete_Confirm" xml:space="preserve">
-    <value>Delete '{0}'? {1}</value>
+    <value>Delete “{0}”? {1}</value>
     <comment>{0} is the tag name, {1} TagDelete_NotOnItems or TagDelete_OnItems.</comment>
   </data>
   <data name="TagDelete_NotOnItems" xml:space="preserve">

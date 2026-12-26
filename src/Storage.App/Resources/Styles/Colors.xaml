@@ -8,32 +8,15 @@
     <Color x:Key="Primary">#0F6E6E</Color>
     <Color x:Key="PrimaryDark">#6FC7C7</Color>
     <Color x:Key="PrimaryDarkText">#242424</Color>
-    <Color x:Key="Secondary">#CFE8E8</Color>
-    <Color x:Key="SecondaryDarkText">#5FA8A8</Color>
-    <Color x:Key="Tertiary">#084A4A</Color>
 
     <!-- Validation messages. The dark-theme shade is lighter so it reads on a dark page. -->
     <Color x:Key="Danger">#B3261E</Color>
     <Color x:Key="DangerDark">#F2B8B5</Color>
 
     <Color x:Key="White">White</Color>
-    <Color x:Key="Black">Black</Color>
-    <Color x:Key="Magenta">#D600AA</Color>
-    <Color x:Key="MidnightBlue">#062E2E</Color>
-    <Color x:Key="OffBlack">#1f1f1f</Color>
-
-    <Color x:Key="Gray100">#E1E1E1</Color>
-    <Color x:Key="Gray200">#C8C8C8</Color>
-    <Color x:Key="Gray300">#ACACAC</Color>
-    <Color x:Key="Gray400">#919191</Color>
-    <Color x:Key="Gray500">#6E6E6E</Color>
-    <Color x:Key="Gray600">#404040</Color>
-    <Color x:Key="Gray900">#212121</Color>
-    <Color x:Key="Gray950">#141414</Color>
 
     <!-- Snapshot redesign tokens. Each role has a light and a dark value; pages bind
-         them with AppThemeBinding Light={StaticResource X}, Dark={StaticResource XDark}.
-         The Gray scale above stays until every page has moved over to these. -->
+         them with AppThemeBinding Light={StaticResource X}, Dark={StaticResource XDark}. -->
 
     <!-- Page ground and the white cards that sit on it. -->
     <Color x:Key="Canvas">#F6F4EF</Color>
@@ -62,18 +45,24 @@
     <Color x:Key="OnPrimarySoft">#0B5555</Color>
     <Color x:Key="OnPrimarySoftDark">#A6E2DC</Color>
 
-    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
-    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
-    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
-    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
-    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+    <!-- Behind the part of a name that matches a search. -->
+    <Color x:Key="Highlight">#FCE7A6</Color>
+    <Color x:Key="HighlightDark">#6B5510</Color>
 
-    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
-    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
-    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
-    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
-    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
-    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
-    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
-    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+    <!-- The disc behind the cross on a location filter: its text colour, faint. -->
+    <Color x:Key="PlaceChipCross">#1F0B5555</Color>
+    <Color x:Key="PlaceChipCrossDark">#33A6E2DC</Color>
+
+    <!-- The same in both themes, as they sit on a photo, a tag's own colour or the camera's
+         dark page. #AARRGGBB where they are see-through. tokens.json lists them as "fixed". -->
+    <Color x:Key="OnPhoto">#EBFFFFFF</Color>
+    <Color x:Key="OnPhotoHeart">#D9FFFFFF</Color>
+    <Color x:Key="PhotoDotsScrim">#66000000</Color>
+    <Color x:Key="PhotoDot">#80FFFFFF</Color>
+    <Color x:Key="ChipCross">#33FFFFFF</Color>
+    <Color x:Key="CameraPanel">#0E0F0F</Color>
+    <Color x:Key="CameraControl">#262A29</Color>
+    <Color x:Key="CameraScrim">#80000000</Color>
+    <Color x:Key="CameraGuide">#CCFFFFFF</Color>
+    <Color x:Key="CameraGuideEdge">#59000000</Color>
 </ResourceDictionary>

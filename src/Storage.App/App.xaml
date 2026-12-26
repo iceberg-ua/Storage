@@ -19,6 +19,7 @@
             <converters:HexToColorConverter x:Key="HexToColorConverter" />
             <converters:HexToTextColorConverter x:Key="HexToTextColorConverter" />
             <converters:GreaterThanOneConverter x:Key="GreaterThanOneConverter" />
+            <converters:ItemDescriptionConverter x:Key="ItemDescriptionConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

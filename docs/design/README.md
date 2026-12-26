@@ -16,19 +16,25 @@ a few lead nowhere (`href="#"`), such as "See all" on Home. The font
 | Mockup | App code |
 | --- | --- |
 | `home.html` | `Views/HomePage.xaml` |
+| `home-empty.html` | the same on first run, with nothing stored |
 | `locations.html` | `Views/LocationsPage.xaml` |
 | `location.html` | `Views/PlacePage.xaml`, `Views/PlaceHeader.xaml` |
 | `location-with-photo.html` | the same, for a location with a photo (`Views/PlaceCover.xaml`) |
+| `location-gone.html` | the same, when the location was deleted while the page was open underneath |
 | `item.html` | `Views/ItemDetailPage.xaml` |
 | `item-form.html` | `Views/ItemForm.xaml` in `CreatePage.xaml` and `AddItemPage.xaml` |
 | `location-form.html` | `Views/LocationForm.xaml` in `CreatePage.xaml` and `AddLocationPage.xaml` |
 | `pick-location.html` | `Views/PickPlacePage.xaml` |
 | `snap.html` | `Views/CameraPage.xaml` (snap mode) |
+| `camera-review.html` | the same, a single photo for a form before it is used |
+| `camera-no-access.html` | the same, without permission to use the camera |
 | the tab bar in `home.html`, `locations.html`, `tags.html` | `Views/AppTabBar.xaml` |
 | `find.html` | `Views/FindPage.xaml`, nothing typed |
 | `find-results.html` | `Views/FindPage.xaml`, with a search |
+| `find-locations.html` | the same, on Locations |
 | `tags.html` | `Views/TagsPage.xaml` |
 | `edit-tag.html` | `Views/EditTagPage.xaml` |
+| `new-tag.html` | the same for a new tag, with the custom colour open |
 | `app-icon.html` | `Resources/AppIcon/appicon.svg` (teal), `Resources/AppIcon/appiconfg.svg` (the box), `Resources/AppIcon/appiconmono.svg` (themed icon), `Resources/Splash/splash.svg` (the same box) |
 
 Three screens also have a dark-mode version, to review the dark theme against:
@@ -43,7 +49,10 @@ app uses instead. `tests/Storage.Tests/DesignTokenTests.cs` checks that:
 
 - every light and dark token matches `src/Storage.App/Resources/Styles/Colors.xaml`, and
   every light token has a `…Dark` partner
+- the `fixed` colours, the same in both themes (over photos, on tags, on the camera page),
+  match `Colors.xaml` too
 - the tag palette matches `TagPalette`
+- no page in `Views/*.xaml` writes a colour directly: it is named in `Colors.xaml` first
 - every colour in `screens/*.html` is one of the listed ones
 
 So a colour change touches `tokens.json` and whichever side it starts on, in the same PR. The
@@ -89,16 +98,19 @@ no dark-only colours. On top of that swap:
 - **The accent gets lighter, so the text on it gets dark.** On a Primary fill (Save, New item
   here, the stepper's +, the camera button) text and icons are PrimaryDarkText, not white.
   On an Ink fill (Edit, New tag) they are Ink.
-- **Photos never change.** No dimming or tint. Neither do tag colours: every tag colour is
-  dark enough for white text in both themes.
+- **Photos never change.** No dimming or tint. Neither do tag colours: they carry the same
+  white text in both themes. Nine of them clear 4.5:1 with it; orange reaches 3.1:1, which is
+  accepted for the bold chip labels (see `TagPalette`). A tag shown only as a small dot gets a
+  1px InkMuted edge in dark mode, where indigo, brown and blue grey would nearly vanish.
+- **The camera page is dark in both themes**, so its accent does not switch either: teal with
+  white text, on Next and on every other accent button there.
 - **Over a photo, the small white heart discs stay white** with Ink inside, as a photo can be
   any colour. Other badges on photos (×4, the remove button) follow the theme.
 - **Shadows don't show on a dark background.** Cards on the page need nothing more: Surface
   on Canvas is enough contrast. A white surface floating over content (the Sub-location
   button) gets a 1px Hairline edge in dark mode instead, as `SurfacePill` does.
 - **The accent glow** under the camera button and a floating primary button stays.
-- **Mockup-only shades** follow the token the app uses for them (see `tokens.json`); the search
-  match highlight is `#FCE7A6` light and `#6B5510` dark.
+- **Mockup-only shades** follow the token the app uses for them (see `tokens.json`).
 
 A new screen or component needs no dark mockup of its own as long as it uses the tokens. Add
 one when it does something the rules above don't cover, and update a `…-dark.html` whenever
@@ -145,6 +157,10 @@ code and delete the line. An open question (rather than a decided difference) be
 **Home** (`home.html`)
 - No settings button (there is no settings page yet).
 
+**Tags** (`tags.html`)
+- Swiping a row left shows Delete, as on Locations. The rows share one card, so there the red
+  block is square and fills the row's height.
+
 **Locations** (`locations.html`)
 - A search button in the header, and the button reads "New" rather than "New location".
 
@@ -161,7 +177,9 @@ code and delete the line. An open question (rather than a decided difference) be
 - The main floating button reads "New item here", not "Snap into Garage". When both labels
   don't fit (under about 394 dp wide, or with large text), Sub-location shows only its icon,
   as a round button.
-- Item tiles show tag dots but not the sub-location name, and hide ×1.
+- "Items directly here" reads just "Items" when nothing is stored further down, as the count
+  beside it is then the same as the one under the name.
+- Item tiles hide ×1.
 - With a photo, the app shows it as a rounded card under the header, not full-bleed under a
   sheet.
 
@@ -181,7 +199,7 @@ code and delete the line. An open question (rather than a decided difference) be
 
 **Location form** (`location-form.html`)
 - The photo row has camera, gallery and Remove buttons instead of Change and Remove.
-- The edit page has "Add item here" but not the "In this location" card with counts and
+- The edit page has "New item here" but not the "In this location" card with counts and
   Sub-location (the Sub-location button lives on the location's page).
 
 **Pick location** (`pick-location.html`)
@@ -198,7 +216,7 @@ code and delete the line. An open question (rather than a decided difference) be
   still mockup does not show.
 - The main-photo badge's heart is the app's own heart glyph, drawn at 17 of the badge's 20 dp,
   so it is larger than the mockup's smaller heart (about 10 dp wide, against 7.5).
-- Taking a single photo for a form (not drawn) uses the same dark panel, with Gallery, the
+- Taking a single photo for a form (only its review is drawn, `camera-review.html`) uses the same dark panel, with Gallery, the
   shutter and Cancel.
 
 **Find** (`find.html`)
@@ -209,7 +227,7 @@ code and delete the line. An open question (rather than a decided difference) be
 - Results hide ×1 (`find-results.html`), as the location page's tiles do.
 
 **Tag page** (`edit-tag.html`)
-- "Custom colour…" opens RGB sliders under the palette; the mockup has the palette only.
+- "Custom colour…" sits under the palette and opens RGB sliders; only `new-tag.html` draws it.
 - When "Used by 7 items" would not fit beside Show items on one line (large text, or
   a longer language such as Ukrainian), the button moves under it.
 
