@@ -5,6 +5,6 @@
          splash up until the animation has run. -->
     <style name="Komora.SplashTheme" parent="Maui.SplashTheme">
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_animated</item>
-        <item name="android:windowSplashScreenAnimationDuration">900</item>
+        <item name="android:windowSplashScreenAnimationDuration">1000</item>
     </style>
 </resources>
