@@ -2,6 +2,9 @@ namespace Storage.Core.Models;
 
 public class Item
 {
+    /// <summary>The most the app lets a quantity be set to: beyond any real count, well short of overflowing.</summary>
+    public const int MaxQuantity = 999_999;
+
     public int Id { get; set; }
     public required string Name { get; set; }
     public string? Description { get; set; }
