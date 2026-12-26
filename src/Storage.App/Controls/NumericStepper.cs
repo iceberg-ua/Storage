@@ -1,5 +1,6 @@
 using System.Globalization;
 using Storage.App.Resources.Strings;
+using Storage.Core.Models;
 
 namespace Storage.App.Controls;
 
@@ -30,7 +31,7 @@ public class NumericStepper : ContentView
         nameof(Maximum),
         typeof(int),
         typeof(NumericStepper),
-        int.MaxValue,
+        Item.MaxQuantity,
         propertyChanged: OnLimitChanged);
 
     private readonly Entry _entry;

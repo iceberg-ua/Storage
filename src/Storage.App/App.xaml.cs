@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Storage.App.Converters;
+using Storage.App.Views;
 using Storage.Core.Data;
 using Storage.Core.Services;
 
@@ -29,13 +30,21 @@ public partial class App : Application
 		// both paths meant a reordering could silently stop migrations applying.
 
 		// Files left behind by a crash get swept up on launch. The sweep spares anything
-		// written in the last few minutes, so a capture racing it is safe.
-		_ = CleanupOrphanPhotosAsync();
+		// written in the last few minutes, so a capture racing it is safe. Not with a
+		// database that did not open or update: it decides which photos are orphans.
+		if (serviceProvider.GetRequiredService<DatabaseStartup>().IsReady)
+			_ = CleanupOrphanPhotosAsync();
 	}
 
 	protected override Window CreateWindow(IActivationState? activationState)
 	{
-		return new Window(new AppShell());
+		var database = _serviceProvider.GetRequiredService<DatabaseStartup>();
+		if (database.IsReady)
+			return new Window(new AppShell());
+
+		var window = new Window();
+		window.Page = new StartupErrorPage(database, onReady: () => window.Page = new AppShell());
+		return window;
 	}
 
 	private async Task CleanupOrphanPhotosAsync()

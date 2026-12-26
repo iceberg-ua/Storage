@@ -44,10 +44,14 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanDecrease))]
+    [NotifyPropertyChangedFor(nameof(CanIncrease))]
     [NotifyCanExecuteChangedFor(nameof(DecreaseQuantityCommand))]
+    [NotifyCanExecuteChangedFor(nameof(IncreaseQuantityCommand))]
     private int _quantity = 1;
 
     public bool CanDecrease => Quantity > 1;
+
+    public bool CanIncrease => Quantity < Item.MaxQuantity;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasLocation))]
@@ -59,6 +63,7 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
     [ObservableProperty]
     private string _locationPath = string.Empty;
 
+    /// <summary>In the phone's time zone, unlike the stored one: the page shows it as a date.</summary>
     [ObservableProperty]
     private DateTime _createdAt;
 
@@ -130,7 +135,7 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
             Name = item.Name;
             Description = item.Description;
             Quantity = item.Quantity;
-            CreatedAt = item.CreatedAt;
+            CreatedAt = item.CreatedAt.ToLocalTime();
             Photos = new ObservableCollection<ItemPhoto>(item.Photos.OrderBy(p => p.SortOrder));
             Tags = new ObservableCollection<Tag>(item.Tags.OrderBy(t => t.Name));
 
@@ -150,7 +155,7 @@ public partial class ItemDetailViewModel : ObservableObject, IQueryAttributable
 
     // Concurrent, so every tap counts: by default a command ignores taps while its last
     // run is still going, and a quick +++ would add one. The gate queues the writes.
-    [RelayCommand(AllowConcurrentExecutions = true)]
+    [RelayCommand(CanExecute = nameof(CanIncrease), AllowConcurrentExecutions = true)]
     private Task IncreaseQuantityAsync() => SaveQuantityAsync(Quantity + 1);
 
     [RelayCommand(CanExecute = nameof(CanDecrease), AllowConcurrentExecutions = true)]

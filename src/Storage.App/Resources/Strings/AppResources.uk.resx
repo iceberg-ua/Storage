@@ -180,6 +180,15 @@
   <data name="Error_TryDifferentImage" xml:space="preserve">
     <value>Спробуйте інше зображення.</value>
   </data>
+  <data name="Startup_Title" xml:space="preserve">
+    <value>Комора не може відкрити ваші дані</value>
+  </data>
+  <data name="Startup_Body" xml:space="preserve">
+    <value>Нічого не видалено: ваші предмети й фото досі на цьому телефоні. Спробуйте ще раз або перезапустіть телефон. Не видаляйте Комору і не очищуйте її дані, бо це зітре все.</value>
+  </data>
+  <data name="Startup_TryAgain" xml:space="preserve">
+    <value>Спробувати ще раз</value>
+  </data>
   <data name="Error_CouldNotImportPhoto" xml:space="preserve">
     <value>Не вдалося імпортувати фото</value>
   </data>
@@ -546,6 +555,9 @@
   <data name="Camera_OpenSettings" xml:space="preserve">
     <value>Відкрити налаштування</value>
   </data>
+  <data name="Camera_TryAgain" xml:space="preserve">
+    <value>Спробувати ще раз</value>
+  </data>
   <data name="Camera_ContinueWithout" xml:space="preserve">
     <value>Продовжити без камери</value>
   </data>
@@ -559,7 +571,7 @@
     <value>На цьому пристрої не знайдено камери.</value>
   </data>
   <data name="Camera_DidNotStart" xml:space="preserve">
-    <value>Камера не встигла запуститися. Поверніться й спробуйте ще раз.</value>
+    <value>Камера не встигла запуститися.</value>
   </data>
   <data name="Camera_CouldNotOpen" xml:space="preserve">
     <value>Не вдалося відкрити камеру.</value>

@@ -16,6 +16,7 @@ a few lead nowhere (`href="#"`), such as "See all" on Home. The font
 | Mockup | App code |
 | --- | --- |
 | `home.html` | `Views/HomePage.xaml` |
+| `startup-error.html` | `Views/StartupErrorPage.xaml`, instead of the tabs when the database did not open or update |
 | `home-empty.html` | the same on first run, with nothing stored |
 | `locations.html` | `Views/LocationsPage.xaml` |
 | `location.html` | `Views/PlacePage.xaml`, `Views/PlaceHeader.xaml` |
@@ -28,6 +29,7 @@ a few lead nowhere (`href="#"`), such as "See all" on Home. The font
 | `snap.html` | `Views/CameraPage.xaml` (snap mode) |
 | `camera-review.html` | the same, a single photo for a form before it is used |
 | `camera-no-access.html` | the same, without permission to use the camera |
+| `camera-failed.html` | the same, when the camera did not open or take the photo |
 | the tab bar in `home.html`, `locations.html`, `tags.html` | `Views/AppTabBar.xaml` |
 | `find.html` | `Views/FindPage.xaml`, nothing typed |
 | `find-results.html` | `Views/FindPage.xaml`, with a search |

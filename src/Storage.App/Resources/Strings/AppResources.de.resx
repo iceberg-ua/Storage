@@ -180,6 +180,15 @@
   <data name="Error_TryDifferentImage" xml:space="preserve">
     <value>Versuch ein anderes Bild.</value>
   </data>
+  <data name="Startup_Title" xml:space="preserve">
+    <value>Komora kann deine Daten nicht öffnen</value>
+  </data>
+  <data name="Startup_Body" xml:space="preserve">
+    <value>Es wurde nichts gelöscht: Deine Artikel und Fotos sind noch auf diesem Handy. Versuch es noch einmal oder starte das Handy neu. Deinstalliere Komora nicht und lösche nicht die App-Daten, denn damit wäre alles weg.</value>
+  </data>
+  <data name="Startup_TryAgain" xml:space="preserve">
+    <value>Noch einmal versuchen</value>
+  </data>
   <data name="Error_CouldNotImportPhoto" xml:space="preserve">
     <value>Foto konnte nicht importiert werden</value>
   </data>
@@ -546,6 +555,9 @@
   <data name="Camera_OpenSettings" xml:space="preserve">
     <value>App-Einstellungen öffnen</value>
   </data>
+  <data name="Camera_TryAgain" xml:space="preserve">
+    <value>Noch einmal versuchen</value>
+  </data>
   <data name="Camera_ContinueWithout" xml:space="preserve">
     <value>Ohne Kamera weiter</value>
   </data>
@@ -559,7 +571,7 @@
     <value>Auf diesem Gerät wurde keine Kamera gefunden.</value>
   </data>
   <data name="Camera_DidNotStart" xml:space="preserve">
-    <value>Die Kamera konnte nicht vollständig starten. Geh zurück und versuch es noch einmal.</value>
+    <value>Die Kamera konnte nicht vollständig starten.</value>
   </data>
   <data name="Camera_CouldNotOpen" xml:space="preserve">
     <value>Die Kamera konnte nicht geöffnet werden.</value>
